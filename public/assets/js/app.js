@@ -3941,6 +3941,98 @@ document.addEventListener('DOMContentLoaded', async () => {
       .replace(/\s+/g, ' ');
   }
 
+  function renderToolSubToolsEditor(subTools = []) {
+    const list = document.getElementById('toolFormSubToolsList');
+    if (!list) return;
+    if (!Array.isArray(subTools) || subTools.length === 0) {
+      list.innerHTML = '<div style="padding: 10px; text-align: center; color: #64748b; background: #fff; border: 1px dashed #cbd5e1; border-radius: 8px; font-size: 12px;">لا توجد مقاسات مضافة. اضغط «إضافة مقاس» لإضافة خيارات داخل هذا المنتج.</div>';
+      return;
+    }
+
+    list.innerHTML = subTools.map((subTool, index) => `
+      <div class="tool-subtool-row" data-index="${index}" style="padding: 10px; border: 1px solid #dbe3ee; border-radius: 9px; background: #fff;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+          <strong style="font-size: 12px; color: #334155;">الخيار ${index + 1}</strong>
+          <button type="button" class="tool-subtool-remove btn-danger" data-index="${index}" style="font-size: 11px; padding: 4px 8px;">حذف</button>
+        </div>
+        <input type="hidden" class="tool-subtool-id" value="${escapeHtml(String(subTool.id || ''))}" />
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px;">
+          <input type="text" class="form-control tool-subtool-name" style="grid-column: 1 / -1; min-width: 0;" value="${escapeHtml(String(subTool.name || ''))}" required placeholder="اسم المقاس/الخيار" aria-label="اسم المقاس أو الخيار" />
+          <input type="number" min="0.01" step="0.01" class="form-control tool-subtool-price" style="min-width: 0;" value="${escapeHtml(String(subTool.price ?? ''))}" required placeholder="السعر" aria-label="سعر الخيار" />
+          <input type="number" min="0" step="1" class="form-control tool-subtool-quantity" style="min-width: 0;" value="${escapeHtml(String(subTool.quantity ?? 0))}" placeholder="الكمية" aria-label="كمية الخيار" />
+        </div>
+        <textarea class="form-control tool-subtool-description" rows="2" style="margin-top: 8px;" placeholder="وصف أو تفاصيل إضافية (اختياري)">${escapeHtml(String(subTool.description || ''))}</textarea>
+      </div>
+    `).join('');
+  }
+
+  function collectToolSubToolsEditorRows() {
+    const list = document.getElementById('toolFormSubToolsList');
+    if (!list) return [];
+    return Array.from(list.querySelectorAll('.tool-subtool-row')).map(row => ({
+      id: row.querySelector('.tool-subtool-id')?.value.trim() || '',
+      name: row.querySelector('.tool-subtool-name')?.value.trim() || '',
+      priceText: row.querySelector('.tool-subtool-price')?.value.trim() || '',
+      quantityText: row.querySelector('.tool-subtool-quantity')?.value.trim() || '',
+      description: row.querySelector('.tool-subtool-description')?.value.trim() || ''
+    }));
+  }
+
+  function parseToolFormNumber(value) {
+    if (window.ShatiriApi && typeof window.ShatiriApi.parseLocalizedNumber === 'function') {
+      return window.ShatiriApi.parseLocalizedNumber(value);
+    }
+    const parsed = parseFloat(String(value || '').replace(',', '.'));
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+
+  const toolSubToolsList = document.getElementById('toolFormSubToolsList');
+  const toolSubToolsAddButton = document.getElementById('toolFormAddSubToolBtn');
+  const toolMainPriceInput = document.getElementById('toolFormPrice');
+
+  if (toolSubToolsAddButton) {
+    toolSubToolsAddButton.addEventListener('click', () => {
+      const rows = collectToolSubToolsEditorRows();
+      rows.push({ id: '', name: '', priceText: '', quantityText: '0', description: '' });
+      renderToolSubToolsEditor(rows.map(row => ({
+        ...row,
+        price: row.priceText,
+        quantity: row.quantityText
+      })));
+      const addedRow = toolSubToolsList?.lastElementChild;
+      addedRow?.querySelector('.tool-subtool-name')?.focus();
+    });
+  }
+
+  if (toolSubToolsList) {
+    toolSubToolsList.addEventListener('click', (event) => {
+      const removeButton = event.target.closest('.tool-subtool-remove');
+      if (!removeButton) return;
+      const rows = collectToolSubToolsEditorRows();
+      rows.splice(parseInt(removeButton.dataset.index, 10), 1);
+      renderToolSubToolsEditor(rows.map(row => ({
+        ...row,
+        price: row.priceText,
+        quantity: row.quantityText
+      })));
+      const firstPrice = toolSubToolsList.querySelector('.tool-subtool-price');
+      if (firstPrice && toolMainPriceInput) toolMainPriceInput.value = firstPrice.value;
+    });
+
+    toolSubToolsList.addEventListener('input', (event) => {
+      if (event.target.matches('.tool-subtool-price') && event.target.closest('.tool-subtool-row')?.dataset.index === '0' && toolMainPriceInput) {
+        toolMainPriceInput.value = event.target.value;
+      }
+    });
+  }
+
+  if (toolMainPriceInput && toolSubToolsList) {
+    toolMainPriceInput.addEventListener('input', () => {
+      const firstPrice = toolSubToolsList.querySelector('.tool-subtool-row[data-index="0"] .tool-subtool-price');
+      if (firstPrice) firstPrice.value = toolMainPriceInput.value;
+    });
+  }
+
   function openAddOrEditToolModal(tool = null) {
     editingToolId = tool ? tool.id : null;
     const formIdInput = document.getElementById('toolFormId');
@@ -4061,6 +4153,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('toolFormPrice').value = tool ? tool.price : '';
     document.getElementById('toolFormCost').value = tool && tool.costPrice ? tool.costPrice : '';
     document.getElementById('toolFormQuantity').value = tool && tool.quantity != null ? tool.quantity : '';
+    renderToolSubToolsEditor(tool && Array.isArray(tool.subTools) ? tool.subTools : []);
+    const firstSubToolPrice = toolSubToolsList?.querySelector('.tool-subtool-price');
+    if (firstSubToolPrice && toolMainPriceInput) toolMainPriceInput.value = firstSubToolPrice.value;
     
     // Populate Companies Dropdown
     const companySelect = document.getElementById('toolFormCompany');
@@ -4263,7 +4358,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const name = document.getElementById('toolFormName').value.trim();
         const descField = document.getElementById('toolFormDescription');
         const description = descField ? descField.value.trim() : '';
-        const price = (window.ShatiriApi && typeof window.ShatiriApi.parseLocalizedNumber === 'function')
+        let price = (window.ShatiriApi && typeof window.ShatiriApi.parseLocalizedNumber === 'function')
           ? window.ShatiriApi.parseLocalizedNumber(document.getElementById('toolFormPrice').value)
           : parseFloat(document.getElementById('toolFormPrice').value);
         const costVal = document.getElementById('toolFormCost').value;
@@ -4272,6 +4367,26 @@ document.addEventListener('DOMContentLoaded', async () => {
           : parseFloat(costVal)) : null;
         const quantityVal = document.getElementById('toolFormQuantity').value;
         const quantity = quantityVal !== '' ? parseInt(quantityVal, 10) : null;
+
+        const rawSubTools = collectToolSubToolsEditorRows();
+        const subTools = rawSubTools.map((subTool, index) => {
+          const subToolPrice = parseToolFormNumber(subTool.priceText);
+          const parsedQuantity = subTool.quantityText === '' ? 0 : parseToolFormNumber(subTool.quantityText);
+          if (!subTool.name) throw new Error(`أدخل اسم المقاس أو الخيار رقم ${index + 1}.`);
+          if (!Number.isFinite(subToolPrice) || subToolPrice <= 0) throw new Error(`أدخل سعرًا صحيحًا للخيار رقم ${index + 1}.`);
+          if (!Number.isInteger(parsedQuantity) || parsedQuantity < 0) throw new Error(`أدخل كمية صحيحة للخيار رقم ${index + 1}.`);
+          return {
+            id: subTool.id || `web-${Date.now()}-${index}-${Math.random().toString(36).slice(2, 8)}`,
+            name: subTool.name,
+            price: subToolPrice,
+            description: subTool.description,
+            quantity: parsedQuantity
+          };
+        });
+        if (subTools.length > 0) {
+          price = subTools[0].price;
+          document.getElementById('toolFormPrice').value = price.toFixed(2);
+        }
         
         let companyName = '';
         if (toolCompanySelect) {
@@ -4344,6 +4459,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           images: imagesToSave,
           category,
           extraCategories,
+          subTools,
           bestSeller: isBest
         };
 

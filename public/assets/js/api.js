@@ -486,10 +486,10 @@
 
     let updatedSubTools = null;
     if (existingDoc && Array.isArray(existingDoc.subTools) && existingDoc.subTools.length > 0) {
-      updatedSubTools = existingDoc.subTools.map(st => ({
-        ...st,
-        price: numericPrice
-      }));
+      // The main price represents the first option; preserve prices for the remaining options.
+      updatedSubTools = existingDoc.subTools.map((st, index) => index === 0
+        ? { ...st, price: numericPrice }
+        : st);
       fields.subTools = toFirestoreField(updatedSubTools);
       updateMasks.push('updateMask.fieldPaths=subTools');
     }
@@ -573,7 +573,8 @@
     if (Array.isArray(toolData.colors)) {
       docPayload.colors = toolData.colors;
     }
-    if (subToolsList.length > 0) {
+    // Include an empty array when the admin intentionally removes all options.
+    if (Array.isArray(toolData.subTools)) {
       docPayload.subTools = subToolsList;
     }
 
