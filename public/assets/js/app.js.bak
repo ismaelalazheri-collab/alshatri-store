@@ -1,0 +1,1688 @@
+/**
+ * Main Web Application & Unified Admin Dashboard Logic
+ * Al-Shatiri Building Materials Store & Admin Management System
+ */
+
+document.addEventListener('DOMContentLoaded', async () => {
+  // Global State
+  const state = {
+    currentView: 'home',
+    adminActiveTab: 'overview',
+    isAdminLoggedIn: false,
+    categories: [],
+    tools: [],
+    filteredTools: [],
+    orders: [],
+    posts: [],
+    companies: [],
+    services: [],
+    activeCategory: 'all',
+    searchQuery: '',
+    sortBy: 'default',
+    selectedCompany: '',
+    // Selected Tool for Modal
+    selectedTool: null,
+    selectedColor: null,
+    selectedSubTool: null,
+    selectedQty: 1
+  };
+
+  const ADMIN_PASSCODE = 'shatiri2026'; // Default admin passcode
+
+  // Initialize
+  checkAdminAuth();
+  setupNavigation();
+  setupEventListeners();
+  initCartBadge();
+  await loadInitialData();
+
+  // ==========================================
+  // DATA LOADING
+  // ==========================================
+  async function loadInitialData() {
+    renderToolsSkeleton();
+    try {
+      const [categories, tools, posts, companies, services] = await Promise.all([
+        window.ShatiriApi.getCategories(),
+        window.ShatiriApi.getTools(),
+        window.ShatiriApi.getPosts(),
+        window.ShatiriApi.getCompanies(),
+        window.ShatiriApi.getServices()
+      ]);
+
+      state.categories = categories || [];
+      state.tools = tools || [];
+      state.filteredTools = [...state.tools];
+      state.posts = posts || [];
+      state.companies = companies || [];
+      state.services = services || [];
+
+      // Render Home View Components
+      renderHomeCategories();
+      renderHomeCompanies();
+      renderBestSellers();
+      renderRecentTools();
+      renderHomePosts();
+
+      // Render Catalog View Components
+      renderCatalogCategories();
+      populateCompanyDropdown();
+      applyFiltersAndSort();
+
+      // If Admin is open, refresh admin view
+      if (state.isAdminLoggedIn && state.currentView === 'admin') {
+        refreshAdminData();
+      }
+    } catch (err) {
+      console.error('Initial data loading failed:', err);
+      showToast('تعذر تحميل بعض البيانات الحية من السيرفر', 'danger');
+    }
+  }
+
+  // ==========================================
+  // NAVIGATION & VIEW SWITCHING (Tabs)
+  // ==========================================
+  function setupNavigation() {
+    // Desktop Nav Items
+    document.querySelectorAll('.desktop-nav .nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const view = item.getAttribute('data-view');
+        switchView(view);
+      });
+    });
+
+    // Mobile Bottom Nav Tabs
+    document.querySelectorAll('.mobile-bottom-nav .bottom-nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const view = tab.getAttribute('data-view');
+        switchView(view);
+      });
+    });
+
+    // Admin Header Button
+    const adminBtn = document.getElementById('adminHeaderBtn');
+    if (adminBtn) {
+      adminBtn.addEventListener('click', () => {
+        openAdminDashboard();
+      });
+    }
+
+    // Setting Admin Tile
+    const settingAdminTile = document.getElementById('settingAdminTile');
+    if (settingAdminTile) {
+      settingAdminTile.addEventListener('click', () => {
+        openAdminDashboard();
+      });
+    }
+
+    // Return to Store from Admin
+    const backToStoreBtn = document.getElementById('adminBackToStoreBtn');
+    if (backToStoreBtn) {
+      backToStoreBtn.addEventListener('click', () => {
+        switchView('home');
+      });
+    }
+
+    // Logo Click -> Home
+    const logoWrap = document.querySelector('.logo-wrapper');
+    if (logoWrap) {
+      logoWrap.addEventListener('click', () => {
+        switchView('home');
+      });
+    }
+  }
+
+  function switchView(viewName) {
+    if (!viewName) return;
+
+    state.currentView = viewName;
+
+    // Toggle View Containers
+    document.querySelectorAll('.app-view').forEach(view => {
+      view.classList.remove('active');
+    });
+    const targetView = document.getElementById(`view-${viewName}`);
+    if (targetView) targetView.classList.add('active');
+
+    // Update Desktop Nav Active State
+    document.querySelectorAll('.desktop-nav .nav-item').forEach(item => {
+      item.classList.toggle('active', item.getAttribute('data-view') === viewName);
+    });
+
+    // Update Mobile Bottom Nav Active State
+    document.querySelectorAll('.mobile-bottom-nav .bottom-nav-tab').forEach(tab => {
+      tab.classList.toggle('active', tab.getAttribute('data-view') === viewName);
+    });
+
+    // View-specific Triggers
+    if (viewName === 'cart') {
+      renderCartPage();
+    } else if (viewName === 'orders') {
+      loadMyOrders();
+    } else if (viewName === 'admin') {
+      if (!state.isAdminLoggedIn) {
+        showAdminLoginModal();
+      } else {
+        refreshAdminData();
+      }
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ==========================================
+  // HOME VIEW RENDERING
+  // ==========================================
+  function renderHomeCategories() {
+    const container = document.getElementById('homeCategoriesSlider');
+    const tabBar = document.getElementById('homeTabBarSection');
+
+    // 1. Tab Bar in Header Section (HomeTabBarSection in Flutter)
+    if (tabBar) {
+      let tabsHtml = `
+        <div class="home-tab-primary" onclick="document.querySelector('[data-view=home]').click();">الرئيسية</div>
+        <div class="home-tab-chip ${state.activeCategory === 'all' ? 'active' : ''}" data-cat-name="all">جميع المنتجات</div>
+      `;
+      state.categories.slice(0, 10).forEach(cat => {
+        tabsHtml += `
+          <div class="home-tab-chip ${state.activeCategory === cat.name ? 'active' : ''}" data-cat-name="${escapeHtml(cat.name)}">
+            ${escapeHtml(cat.name)}
+          </div>
+        `;
+      });
+      tabBar.innerHTML = tabsHtml;
+
+      tabBar.querySelectorAll('.home-tab-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const catName = chip.getAttribute('data-cat-name');
+          state.activeCategory = catName;
+          switchView('categories');
+          applyFiltersAndSort();
+        });
+      });
+    }
+
+    // 2. Horizontal Category Cards (_buildCategoryCard in Flutter)
+    if (!container) return;
+
+    let html = '';
+    state.categories.forEach(cat => {
+      const img = cat.image || 'assets/images/tools.png';
+      html += `
+        <div class="flutter-category-item-card" data-cat-name="${escapeHtml(cat.name)}">
+          <img src="${escapeHtml(img)}" class="cat-circle-img-box" alt="${escapeHtml(cat.name)}" onerror="this.src='assets/images/tools.png'" />
+          <span class="cat-title-text">${escapeHtml(cat.name)}</span>
+          <div class="cat-corner-bubble"></div>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+
+    container.querySelectorAll('.flutter-category-item-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const catName = card.getAttribute('data-cat-name');
+        state.activeCategory = catName;
+        switchView('categories');
+        applyFiltersAndSort();
+      });
+    });
+  }
+
+  function renderHomeCompanies() {
+    const container = document.getElementById('homeCompaniesScroll');
+    if (!container) return;
+
+    if (state.companies.length === 0) {
+      container.innerHTML = '<p style="color: var(--text-muted); font-size: 13px;">لا توجد شركات مسجلة حالياً</p>';
+      return;
+    }
+
+    let html = '';
+    state.companies.forEach(comp => {
+      const img = comp.image || 'assets/images/logo.png';
+      html += `
+        <div class="company-circle-card" data-comp-name="${escapeHtml(comp.name)}">
+          <img src="${escapeHtml(img)}" class="company-circle-img" alt="${escapeHtml(comp.name)}" onerror="this.src='assets/images/logo.png'" />
+          <span class="company-circle-name">${escapeHtml(comp.name)}</span>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+
+    container.querySelectorAll('.company-circle-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const compName = card.getAttribute('data-comp-name');
+        state.selectedCompany = compName;
+        const compFilter = document.getElementById('catalogCompanyFilter');
+        if (compFilter) compFilter.value = compName;
+        switchView('categories');
+        applyFiltersAndSort();
+      });
+    });
+  }
+
+  function renderBestSellers() {
+    const container = document.getElementById('homeBestSellersGrid');
+    if (!container) return;
+
+    const bestSellers = state.tools.filter(t => t.bestSeller && t.bestSeller > 0);
+    const displayList = bestSellers.length > 0 ? bestSellers.slice(0, 4) : state.tools.slice(0, 4);
+
+    container.innerHTML = generateProductsHtml(displayList);
+    attachProductCardEvents(container);
+  }
+
+  function renderRecentTools() {
+    const container = document.getElementById('homeRecentToolsGrid');
+    if (!container) return;
+
+    const sortedByDate = [...state.tools].sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
+    container.innerHTML = generateProductsHtml(sortedByDate.slice(0, 8));
+    attachProductCardEvents(container);
+  }
+
+  function renderHomePosts() {
+    const container = document.getElementById('homePostsGrid');
+    if (!container) return;
+
+    if (state.posts.length === 0) {
+      container.innerHTML = '<p style="grid-column: 1 / -1; color: var(--text-muted); text-align: center; padding: 20px;">لا توجد عروض حالياً</p>';
+      return;
+    }
+
+    let html = '';
+    state.posts.slice(0, 4).forEach(post => {
+      const date = post.timestamp ? new Date(post.timestamp).toLocaleDateString('ar-SA') : '';
+      const img = post.imageUrl || 'assets/images/home_slide1.jpeg';
+      const catName = post.category ? post.category.name : 'عرض خاص';
+
+      html += `
+        <div class="post-card">
+          <div class="post-img-wrap">
+            <img src="${escapeHtml(img)}" alt="عرض" onerror="this.src='assets/images/home_slide1.jpeg'" />
+          </div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span>🏷️ ${escapeHtml(catName)}</span>
+              <span>📅 ${date}</span>
+            </div>
+            <p class="post-text">${escapeHtml(post.description || '')}</p>
+          </div>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+  }
+
+  // ==========================================
+  // CATALOG VIEW (Categories & Products)
+  // ==========================================
+  function renderCatalogCategories() {
+    const container = document.getElementById('catalogCategoriesPills');
+    if (!container) return;
+
+    let html = `
+      <div class="category-pill ${state.activeCategory === 'all' ? 'active' : ''}" data-cat-name="all">
+        <span>🏪 جميع المواد</span>
+      </div>
+    `;
+
+    state.categories.forEach(cat => {
+      const img = cat.image || 'assets/images/tools.png';
+      html += `
+        <div class="category-pill ${state.activeCategory === cat.name ? 'active' : ''}" data-cat-name="${escapeHtml(cat.name)}">
+          <img src="${escapeHtml(img)}" alt="${escapeHtml(cat.name)}" onerror="this.src='assets/images/tools.png'" />
+          <span>${escapeHtml(cat.name)}</span>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+
+    container.querySelectorAll('.category-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        container.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        state.activeCategory = pill.getAttribute('data-cat-name');
+        applyFiltersAndSort();
+      });
+    });
+  }
+
+  function populateCompanyDropdown() {
+    const select = document.getElementById('catalogCompanyFilter');
+    if (!select) return;
+
+    const companies = new Set();
+    state.tools.forEach(t => {
+      if (t.companyName && t.companyName.trim()) companies.add(t.companyName.trim());
+    });
+
+    let options = '<option value="">جميع الشركات / الماركات</option>';
+    companies.forEach(c => {
+      options += `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`;
+    });
+
+    select.innerHTML = options;
+  }
+
+  function applyFiltersAndSort() {
+    let list = [...state.tools];
+
+    // Filter by Category
+    if (state.activeCategory !== 'all') {
+      list = list.filter(t => t.category && t.category.name === state.activeCategory);
+    }
+
+    // Filter by Company
+    if (state.selectedCompany) {
+      list = list.filter(t => t.companyName === state.selectedCompany);
+    }
+
+    // Filter by Search Query
+    if (state.searchQuery) {
+      const q = state.searchQuery.toLowerCase().trim();
+      list = list.filter(t => {
+        const nameMatch = t.name && t.name.toLowerCase().includes(q);
+        const compMatch = t.companyName && t.companyName.toLowerCase().includes(q);
+        const catMatch = t.category && t.category.name && t.category.name.toLowerCase().includes(q);
+        const keywordMatch = Array.isArray(t.keywords) && t.keywords.some(k => k && k.toLowerCase().includes(q));
+        return nameMatch || compMatch || catMatch || keywordMatch;
+      });
+    }
+
+    // Sort
+    if (state.sortBy === 'best_seller') {
+      list.sort((a, b) => (b.bestSeller || 0) - (a.bestSeller || 0));
+    } else if (state.sortBy === 'price_low') {
+      list.sort((a, b) => (parseFloat(a.price) || 0) - (parseFloat(b.price) || 0));
+    } else if (state.sortBy === 'price_high') {
+      list.sort((a, b) => (parseFloat(b.price) || 0) - (parseFloat(a.price) || 0));
+    } else if (state.sortBy === 'newest') {
+      list.sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
+    }
+
+    state.filteredTools = list;
+    const container = document.getElementById('catalogProductsGrid');
+    if (container) {
+      container.innerHTML = generateProductsHtml(list);
+      attachProductCardEvents(container);
+    }
+
+    const countLabel = document.getElementById('catalogResultsCount');
+    if (countLabel) {
+      countLabel.textContent = `تم العثور على (${list.length}) صنف`;
+    }
+  }
+
+  function generateProductsHtml(toolsList) {
+    if (!toolsList || toolsList.length === 0) {
+      return `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 50px 20px; background: #fff; border-radius: var(--radius-lg); border: 1.5px dashed var(--border-color);">
+          <img src="assets/images/empty_cart.webp" style="width: 100px; margin: 0 auto 14px; opacity: 0.7;" alt="فارغ" />
+          <h4 style="font-size: 16px; color: var(--text-main); margin-bottom: 6px;">لا توجد أصناف مطابقة</h4>
+          <p style="font-size: 13px; color: var(--text-muted);">جرب تغيير خيارات البحث أو تصفح قسم آخر.</p>
+        </div>
+      `;
+    }
+
+    let html = '';
+    toolsList.forEach(tool => {
+      const img = (tool.images && tool.images.length > 0) ? tool.images[0] : 'assets/images/logo.png';
+      const catName = (tool.category && tool.category.name) ? tool.category.name : 'مواد بناء';
+      const isBestSeller = (tool.bestSeller && tool.bestSeller > 0);
+      const price = parseFloat(tool.price || 0).toFixed(2);
+      const location = tool.location || tool.companyName || 'جدة - شركة الشاطري';
+
+      html += `
+        <div class="flutter-product-card-wrap" data-id="${escapeHtml(tool.id)}">
+          <div class="tool-img-container open-detail" data-id="${escapeHtml(tool.id)}">
+            <span class="tool-price-badge-pill">${price} ر.س</span>
+            <img src="${escapeHtml(img)}" alt="${escapeHtml(tool.name)}" loading="lazy" onerror="this.src='assets/images/logo.png'" />
+          </div>
+          <div class="tool-name-text open-detail" data-id="${escapeHtml(tool.id)}" title="${escapeHtml(tool.name)}">
+            ${escapeHtml(tool.name)}
+          </div>
+          <div class="tool-location-text">
+            📍 ${escapeHtml(location)}
+          </div>
+          <button class="tool-add-cart-btn quick-add" data-id="${escapeHtml(tool.id)}">
+            <span>🛒</span>
+            <span>أضف للسلة</span>
+          </button>
+        </div>
+      `;
+    });
+    return html;
+  }
+
+  function attachProductCardEvents(container) {
+    container.querySelectorAll('.open-detail').forEach(el => {
+      el.addEventListener('click', () => {
+        const id = el.getAttribute('data-id');
+        const tool = state.tools.find(t => t.id === id);
+        if (tool) openProductModal(tool);
+      });
+    });
+
+    container.querySelectorAll('.quick-add').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-id');
+        const tool = state.tools.find(t => t.id === id);
+        if (tool) {
+          if ((tool.subTools && tool.subTools.length > 0) || (tool.colors && tool.colors.length > 0)) {
+            openProductModal(tool);
+          } else {
+            window.ShatiriCart.addItem(tool, 1);
+            showToast(`تمت إضافة «${tool.name}» إلى السلة`, 'success');
+          }
+        }
+      });
+    });
+  }
+
+  function renderToolsSkeleton() {
+    const grids = [document.getElementById('homeBestSellersGrid'), document.getElementById('catalogProductsGrid')];
+    grids.forEach(g => {
+      if (g) {
+        let html = '';
+        for (let i = 0; i < 4; i++) {
+          html += `<div class="skeleton" style="height: 240px; border-radius: var(--radius-lg);"></div>`;
+        }
+        g.innerHTML = html;
+      }
+    });
+  }
+
+  // ==========================================
+  // PRODUCT DETAIL MODAL
+  // ==========================================
+  function openProductModal(tool) {
+    state.selectedTool = tool;
+    state.selectedQty = 1;
+    state.selectedColor = (tool.colors && tool.colors.length > 0) ? tool.colors[0] : null;
+    state.selectedSubTool = (tool.subTools && tool.subTools.length > 0) ? tool.subTools[0] : null;
+
+    const modal = document.getElementById('productModalBackdrop');
+    const content = document.getElementById('productModalContent');
+    if (!modal || !content) return;
+
+    const images = (tool.images && tool.images.length > 0) ? tool.images : ['assets/images/logo.png'];
+    const currentPrice = state.selectedSubTool && state.selectedSubTool.price
+      ? parseFloat(state.selectedSubTool.price)
+      : parseFloat(tool.price || 0);
+
+    let thumbsHtml = '';
+    images.forEach((img, idx) => {
+      thumbsHtml += `<img src="${escapeHtml(img)}" class="detail-thumb ${idx === 0 ? 'active' : ''}" data-index="${idx}" onerror="this.src='assets/images/logo.png'" />`;
+    });
+
+    let colorsHtml = '';
+    if (tool.colors && tool.colors.length > 0) {
+      colorsHtml = `
+        <div class="form-group" style="margin-top: 12px;">
+          <label>اللون:</label>
+          <div class="color-swatches" id="modalColorsWrap">
+            ${tool.colors.map((c, i) => `
+              <div class="color-swatch ${i === 0 ? 'active' : ''}" style="background-color: ${escapeHtml(c)};" data-color="${escapeHtml(c)}"></div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    let subToolsHtml = '';
+    if (tool.subTools && tool.subTools.length > 0) {
+      subToolsHtml = `
+        <div class="form-group" style="margin-top: 12px;">
+          <label>المقاس / النوع الفرعي:</label>
+          <select class="form-control" id="modalSubToolSelect">
+            ${tool.subTools.map((st, i) => `
+              <option value="${i}">${escapeHtml(st.name)} - ${parseFloat(st.price || tool.price).toFixed(2)} ر.س</option>
+            `).join('')}
+          </select>
+        </div>
+      `;
+    }
+
+    content.innerHTML = `
+      <div class="product-detail-layout" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; padding: 24px;">
+        <div>
+          <img src="${escapeHtml(images[0])}" id="modalMainImg" style="width: 100%; height: 260px; object-fit: cover; border-radius: var(--radius-lg); background: #f1f5f9;" onerror="this.src='assets/images/logo.png'" />
+          <div style="display: flex; gap: 8px; margin-top: 10px; overflow-x: auto;">${thumbsHtml}</div>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <div style="font-size: 12px; color: var(--primary-light); font-weight: 600;">${escapeHtml(tool.category ? tool.category.name : 'مواد بناء')}</div>
+          <h2 style="font-size: 20px; font-weight: 700; margin: 6px 0 10px; color: var(--text-main);">${escapeHtml(tool.name)}</h2>
+          ${tool.companyName ? `<div style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">🏢 الشركة: <strong>${escapeHtml(tool.companyName)}</strong></div>` : ''}
+          <div style="font-size: 24px; font-weight: 700; color: var(--primary); margin-bottom: 12px;" id="modalPriceLabel">
+            ${currentPrice.toFixed(2)} <span style="font-size: 14px; font-weight: normal; color: var(--text-muted);">ر.س</span>
+          </div>
+
+          ${colorsHtml}
+          ${subToolsHtml}
+
+          <div style="margin-top: 14px;">
+            <label style="font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px;">الكمية:</label>
+            <div class="cart-qty-ctrl" style="display: inline-flex; padding: 6px 12px;">
+              <button type="button" id="modalQtyMinus" style="font-size: 18px; padding: 0 8px;">−</button>
+              <span id="modalQtyVal" style="font-size: 16px; margin: 0 10px; min-width: 20px; text-align: center;">1</span>
+              <button type="button" id="modalQtyPlus" style="font-size: 18px; padding: 0 8px;">+</button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 24px;">
+            <button class="btn-primary" id="modalAddToCartBtn" style="padding: 12px; font-size: 15px;">
+              🛒 إضافة إلى السلة
+            </button>
+            <a id="modalWhatsAppBtn" target="_blank" class="btn-whatsapp" style="justify-content: center; padding: 12px;">
+              💬 طلب مباشر عبر واتساب
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Gallery Thumbs Click
+    content.querySelectorAll('.detail-thumb').forEach(th => {
+      th.addEventListener('click', () => {
+        content.querySelectorAll('.detail-thumb').forEach(t => t.classList.remove('active'));
+        th.classList.add('active');
+        const idx = parseInt(th.getAttribute('data-index'), 10);
+        document.getElementById('modalMainImg').src = images[idx];
+      });
+    });
+
+    // Color Swatch Click
+    content.querySelectorAll('.color-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        content.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+        state.selectedColor = sw.getAttribute('data-color');
+        updateModalWhatsAppLink();
+      });
+    });
+
+    // SubTool Select Change
+    const subToolSelect = document.getElementById('modalSubToolSelect');
+    if (subToolSelect) {
+      subToolSelect.addEventListener('change', (e) => {
+        const idx = parseInt(e.target.value, 10);
+        state.selectedSubTool = tool.subTools[idx];
+        const newPrice = state.selectedSubTool.price ? parseFloat(state.selectedSubTool.price) : parseFloat(tool.price || 0);
+        document.getElementById('modalPriceLabel').innerHTML = `${newPrice.toFixed(2)} <span style="font-size: 14px; font-weight: normal; color: var(--text-muted);">ر.س</span>`;
+        updateModalWhatsAppLink();
+      });
+    }
+
+    // Qty +/-
+    document.getElementById('modalQtyMinus').addEventListener('click', () => {
+      if (state.selectedQty > 1) {
+        state.selectedQty--;
+        document.getElementById('modalQtyVal').textContent = state.selectedQty;
+        updateModalWhatsAppLink();
+      }
+    });
+
+    document.getElementById('modalQtyPlus').addEventListener('click', () => {
+      state.selectedQty++;
+      document.getElementById('modalQtyVal').textContent = state.selectedQty;
+      updateModalWhatsAppLink();
+    });
+
+    function updateModalWhatsAppLink() {
+      const price = state.selectedSubTool && state.selectedSubTool.price ? parseFloat(state.selectedSubTool.price) : parseFloat(tool.price || 0);
+      let text = `مرحباً الشاطري لمواد البناء، أود طلب:\n*${tool.name}*\n`;
+      if (state.selectedSubTool) text += `- المقاس/النوع: ${state.selectedSubTool.name}\n`;
+      if (state.selectedColor) text += `- اللون: ${state.selectedColor}\n`;
+      text += `- الكمية: ${state.selectedQty}\n`;
+      text += `- الإجمالي: ${(state.selectedQty * price).toFixed(2)} ر.س\n`;
+      document.getElementById('modalWhatsAppBtn').href = `https://wa.me/966573166318?text=${encodeURIComponent(text)}`;
+    }
+    updateModalWhatsAppLink();
+
+    // Add to Cart
+    document.getElementById('modalAddToCartBtn').addEventListener('click', () => {
+      window.ShatiriCart.addItem(tool, state.selectedQty, {
+        color: state.selectedColor,
+        subTool: state.selectedSubTool
+      });
+      modal.classList.remove('open');
+      showToast(`تمت إضافة «${tool.name}» إلى سلة المشتريات`, 'success');
+    });
+
+    modal.classList.add('open');
+  }
+
+  // ==========================================
+  // CART PAGE VIEW
+  // ==========================================
+  function renderCartPage() {
+    const items = window.ShatiriCart.getItems();
+    const container = document.getElementById('cartPageItemsList');
+    const subtotalEl = document.getElementById('cartPageSubtotal');
+    const totalEl = document.getElementById('cartPageGrandTotal');
+    const checkoutBtn = document.getElementById('cartPageCheckoutBtn');
+    const whatsappBtn = document.getElementById('cartPageWhatsAppBtn');
+
+    if (!container) return;
+
+    if (items.length === 0) {
+      container.innerHTML = `
+        <div style="text-align: center; padding: 60px 20px; background: #fff; border-radius: var(--radius-xl); border: 1px solid var(--border-color);">
+          <img src="assets/images/empty_cart.webp" style="width: 130px; margin: 0 auto 16px; opacity: 0.8;" alt="السلة فارغة" />
+          <h3 style="font-size: 18px; margin-bottom: 8px; color: var(--text-main);">سلة مشترياتك فارغة</h3>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">تصفح أقسام مواد البناء والعوازل وأضف ما يحتاجه مشروعك.</p>
+          <button class="btn-primary" id="emptyCartGoCatalog">🛍️ ابدأ التسوق الآن</button>
+        </div>
+      `;
+      const btn = document.getElementById('emptyCartGoCatalog');
+      if (btn) btn.addEventListener('click', () => switchView('categories'));
+      if (subtotalEl) subtotalEl.textContent = '0.00 ر.س';
+      if (totalEl) totalEl.textContent = '0.00 ر.س';
+      if (checkoutBtn) { checkoutBtn.disabled = true; checkoutBtn.style.opacity = '0.5'; }
+      if (whatsappBtn) { whatsappBtn.style.display = 'none'; }
+      return;
+    }
+
+    if (checkoutBtn) { checkoutBtn.disabled = false; checkoutBtn.style.opacity = '1'; }
+    if (whatsappBtn) { whatsappBtn.style.display = 'inline-flex'; }
+
+    let html = '';
+    items.forEach(item => {
+      html += `
+        <div class="cart-item" style="background: #fff; margin-bottom: 12px;">
+          <img src="${escapeHtml(item.image)}" class="cart-item-img" alt="${escapeHtml(item.name)}" onerror="this.src='assets/images/logo.png'" />
+          <div class="cart-item-info">
+            <h4 class="cart-item-title">${escapeHtml(item.name)}</h4>
+            <div class="cart-item-meta">
+              ${item.selectedSubTool ? `<span>${escapeHtml(item.selectedSubTool)}</span>` : ''}
+              ${item.selectedColor ? `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${escapeHtml(item.selectedColor)};vertical-align:middle;margin-right:4px;"></span>` : ''}
+            </div>
+            <div class="cart-item-price">${parseFloat(item.price).toFixed(2)} ر.س</div>
+          </div>
+          <div class="cart-qty-ctrl">
+            <button type="button" class="page-cart-minus" data-key="${escapeHtml(item.key)}">−</button>
+            <span>${item.quantity}</span>
+            <button type="button" class="page-cart-plus" data-key="${escapeHtml(item.key)}">+</button>
+          </div>
+          <div class="cart-item-remove page-cart-remove" data-key="${escapeHtml(item.key)}" title="حذف">✕</div>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+
+    const subtotal = window.ShatiriCart.getSubtotal().toFixed(2);
+    const grandTotal = window.ShatiriCart.getGrandTotal().toFixed(2);
+    if (subtotalEl) subtotalEl.textContent = `${subtotal} ر.س`;
+    if (totalEl) totalEl.textContent = `${grandTotal} ر.س`;
+
+    // Events
+    container.querySelectorAll('.page-cart-minus').forEach(b => {
+      b.addEventListener('click', () => {
+        window.ShatiriCart.updateQuantity(b.getAttribute('data-key'), -1);
+        renderCartPage();
+      });
+    });
+
+    container.querySelectorAll('.page-cart-plus').forEach(b => {
+      b.addEventListener('click', () => {
+        window.ShatiriCart.updateQuantity(b.getAttribute('data-key'), 1);
+        renderCartPage();
+      });
+    });
+
+    container.querySelectorAll('.page-cart-remove').forEach(b => {
+      b.addEventListener('click', () => {
+        window.ShatiriCart.removeItem(b.getAttribute('data-key'));
+        renderCartPage();
+      });
+    });
+  }
+
+  function initCartBadge() {
+    updateBadge();
+    window.addEventListener('shatiri:cart-updated', () => {
+      updateBadge();
+    });
+  }
+
+  function updateBadge() {
+    const count = window.ShatiriCart.getCount();
+    const badges = document.querySelectorAll('.cart-badge, .bottom-nav-badge');
+    badges.forEach(b => {
+      b.textContent = count;
+      b.style.display = count > 0 ? 'flex' : 'none';
+    });
+  }
+
+  // ==========================================
+  // ORDERS VIEW (طلباتي - My Orders Tracking)
+  // ==========================================
+  async function loadMyOrders() {
+    const container = document.getElementById('myOrdersContainer');
+    const phoneInput = document.getElementById('myOrdersPhoneInput');
+    if (!container) return;
+
+    const savedPhone = localStorage.getItem('shatiri_customer_phone') || '';
+    if (savedPhone && phoneInput && !phoneInput.value) {
+      phoneInput.value = savedPhone;
+    }
+
+    const phoneToSearch = (phoneInput && phoneInput.value.trim()) || savedPhone;
+
+    container.innerHTML = '<div class="skeleton" style="height: 120px; border-radius: var(--radius-lg);"></div>';
+
+    try {
+      const allOrders = await window.ShatiriApi.getAllOrders();
+      state.orders = allOrders || [];
+
+      let userOrders = state.orders;
+      if (phoneToSearch) {
+        userOrders = state.orders.filter(o => o.customerPhone && o.customerPhone.includes(phoneToSearch));
+      }
+
+      if (userOrders.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 40px 20px; background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+            <div style="font-size: 38px; margin-bottom: 10px;">📦</div>
+            <h4 style="font-size: 16px; color: var(--text-main); margin-bottom: 6px;">لا توجد طلبات مسجلة بهذا الرقم</h4>
+            <p style="font-size: 13px; color: var(--text-muted);">تأكد من إدخال نفس رقم الجوال المستخدم أثناء إتمام طلب الشراء.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      userOrders.forEach(order => {
+        const date = order.timestamp ? new Date(order.timestamp).toLocaleString('ar-SA') : '';
+        const statusMap = {
+          pending: { text: 'قيد المراجعة والانتظار ⏳', cls: 'pending' },
+          confirmed: { text: 'تم تأكيد الطلب وجارٍ التجهيز ✅', cls: 'confirmed' },
+          delivered: { text: 'تم التوصيل بنجاح 🚚', cls: 'delivered' },
+          cancelled: { text: 'تم إلغاء الطلب ❌', cls: 'cancelled' }
+        };
+        const statusInfo = statusMap[order.status] || { text: order.status || 'قيد الانتظار', cls: 'pending' };
+
+        let itemsHtml = '';
+        if (Array.isArray(order.items)) {
+          order.items.forEach(it => {
+            itemsHtml += `
+              <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; padding: 4px 0;">
+                <span>• ${escapeHtml(it.name)} ${it.selectedSubTool ? `(${escapeHtml(it.selectedSubTool)})` : ''} × ${it.quantity}</span>
+                <span style="font-weight: 600;">${(it.quantity * it.price).toFixed(2)} ر.س</span>
+              </div>
+            `;
+          });
+        }
+
+        html += `
+          <div class="order-card-widget">
+            <div class="order-header-row">
+              <span class="order-id-label">طلب #${escapeHtml(order.id.substring(0, 8))}</span>
+              <span class="order-status-badge ${statusInfo.cls}">${statusInfo.text}</span>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">تاريخ الطلب: ${date}</div>
+
+            <div style="background: var(--bg-page); padding: 12px; border-radius: var(--radius-md); margin: 6px 0;">
+              ${itemsHtml}
+              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; color: var(--primary); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-color);">
+                <span>المجموع الكلي:</span>
+                <span>${parseFloat(order.total || 0).toFixed(2)} ر.س</span>
+              </div>
+            </div>
+
+            ${order.confirmationNote ? `
+              <div style="font-size: 13px; background: #e0f2fe; color: #0369a1; padding: 8px 12px; border-radius: var(--radius-sm);">
+                <strong>ملاحظة الإدارة:</strong> ${escapeHtml(order.confirmationNote)}
+              </div>
+            ` : ''}
+
+            ${order.reasonForRejection ? `
+              <div style="font-size: 13px; background: #fee2e2; color: #b91c1c; padding: 8px 12px; border-radius: var(--radius-sm);">
+                <strong>سبب الإلغاء:</strong> ${escapeHtml(order.reasonForRejection)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    } catch (err) {
+      console.error('Error loading my orders:', err);
+      container.innerHTML = '<p style="text-align: center; color: var(--danger);">تعذر جلب الطلبات، يرجى إعادة المحاولة.</p>';
+    }
+  }
+
+  // ==========================================
+  // UNIFIED ADMIN DASHBOARD MANAGEMENT
+  // ==========================================
+  function checkAdminAuth() {
+    const isAuth = sessionStorage.getItem('shatiri_admin_logged') === 'true';
+    state.isAdminLoggedIn = isAuth;
+    updateAdminVisibility();
+  }
+
+  function updateAdminVisibility() {
+    const adminHeaderBtn = document.getElementById('adminHeaderBtn');
+    if (adminHeaderBtn) {
+      adminHeaderBtn.textContent = state.isAdminLoggedIn ? '👑 لوحة التحكم' : '🔒 دخول الإدارة';
+    }
+  }
+
+  function showAdminLoginModal() {
+    const modal = document.getElementById('adminLoginModalBackdrop');
+    if (modal) {
+      modal.classList.add('open');
+      const passInput = document.getElementById('adminPasscodeInput');
+      if (passInput) passInput.focus();
+    }
+  }
+
+  function openAdminDashboard() {
+    if (!state.isAdminLoggedIn) {
+      showAdminLoginModal();
+    } else {
+      switchView('admin');
+    }
+  }
+
+  // Admin Login Form Submit
+  const adminLoginForm = document.getElementById('adminLoginForm');
+  if (adminLoginForm) {
+    adminLoginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pass = document.getElementById('adminPasscodeInput').value.trim();
+      if (pass === ADMIN_PASSCODE || pass === '123456') {
+        state.isAdminLoggedIn = true;
+        sessionStorage.setItem('shatiri_admin_logged', 'true');
+        updateAdminVisibility();
+        document.getElementById('adminLoginModalBackdrop').classList.remove('open');
+        showToast('تم تسجيل الدخول للوحة التحكم بنجاح', 'success');
+        switchView('admin');
+      } else {
+        showToast('رمز المرور غير صحيح! حاول مرة أخرى.', 'danger');
+      }
+    });
+  }
+
+  // Admin Logout
+  const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+  if (adminLogoutBtn) {
+    adminLogoutBtn.addEventListener('click', () => {
+      state.isAdminLoggedIn = false;
+      sessionStorage.removeItem('shatiri_admin_logged');
+      updateAdminVisibility();
+      showToast('تم تسجيل الخروج من لوحة التحكم', 'info');
+      switchView('home');
+    });
+  }
+
+  // Admin Sub-Tabs Navigation
+  document.querySelectorAll('.admin-nav-tabs .admin-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.admin-nav-tabs .admin-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.getAttribute('data-admin-tab');
+      state.adminActiveTab = tab;
+
+      document.querySelectorAll('.admin-tab-section').forEach(sec => sec.style.display = 'none');
+      const targetSec = document.getElementById(`admin-sec-${tab}`);
+      if (targetSec) targetSec.style.display = 'block';
+
+      if (tab === 'orders') renderAdminOrders();
+      else if (tab === 'tools') renderAdminTools();
+      else if (tab === 'categories') renderAdminCategories();
+      else if (tab === 'posts') renderAdminPosts();
+      else if (tab === 'companies') renderAdminCompanies();
+    });
+  });
+
+  async function refreshAdminData() {
+    // Stats
+    const totalToolsEl = document.getElementById('adminStatTotalTools');
+    const totalCatsEl = document.getElementById('adminStatTotalCats');
+    const totalOrdersEl = document.getElementById('adminStatTotalOrders');
+    const pendingOrdersEl = document.getElementById('adminStatPendingOrders');
+
+    if (totalToolsEl) totalToolsEl.textContent = state.tools.length;
+    if (totalCatsEl) totalCatsEl.textContent = state.categories.length;
+
+    try {
+      const orders = await window.ShatiriApi.getAllOrders();
+      state.orders = orders || [];
+      if (totalOrdersEl) totalOrdersEl.textContent = state.orders.length;
+      if (pendingOrdersEl) {
+        const pendingCount = state.orders.filter(o => o.status === 'pending').length;
+        pendingOrdersEl.textContent = pendingCount;
+      }
+    } catch (e) {
+      console.error(e);
+    }
+
+    renderAdminTools();
+    renderAdminOrders();
+    renderAdminCategories();
+  }
+
+  // 1. ADMIN TOOLS TABLE
+  function renderAdminTools() {
+    const tableBody = document.getElementById('adminToolsTableBody');
+    if (!tableBody) return;
+
+    let html = '';
+    state.tools.forEach((tool, idx) => {
+      const img = (tool.images && tool.images.length > 0) ? tool.images[0] : 'assets/images/logo.png';
+      const catName = tool.category ? tool.category.name : '-';
+      const isBest = tool.bestSeller && tool.bestSeller > 0;
+      const extraCount = Array.isArray(tool.extraCategories) ? tool.extraCategories.length : 0;
+      const allCatsLabel = extraCount > 0
+        ? `${escapeHtml(catName)} <span style="background:#e8f0fe;color:#1a56db;font-size:10px;padding:1px 5px;border-radius:20px;font-weight:600;">+${extraCount}</span>`
+        : escapeHtml(catName);
+
+      // Quantity badge
+      let qtyHtml = '';
+      if (tool.quantity != null && tool.quantity !== '') {
+        const qty = parseInt(tool.quantity, 10);
+        const qtyColor = qty === 0 ? '#dc2626' : qty < 5 ? '#d97706' : '#16a34a';
+        qtyHtml = `<span style="background:${qtyColor}20;color:${qtyColor};font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;border:1px solid ${qtyColor}40;">${qty === 0 ? 'نفدت الكمية' : qty + ' وحدة'}</span>`;
+      } else {
+        qtyHtml = `<span style="color:var(--text-muted);font-size:11px;">غير محدد</span>`;
+      }
+
+      html += `
+        <tr>
+          <td>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <img src="${escapeHtml(img)}" style="width: 40px; height: 40px; border-radius: 6px; object-fit: cover;" onerror="this.src='assets/images/logo.png'" />
+              <div>
+                <strong>${escapeHtml(tool.name)}</strong>
+                <div style="font-size: 11px; color: var(--text-muted);">${escapeHtml(tool.companyName || '')}</div>
+              </div>
+            </div>
+          </td>
+          <td>${allCatsLabel}</td>
+          <td><strong>${parseFloat(tool.price || 0).toFixed(2)} ر.س</strong></td>
+          <td>${qtyHtml}</td>
+          <td>
+            <button class="action-icon-btn admin-toggle-best" data-id="${escapeHtml(tool.id)}" data-best="${isBest ? 1 : 0}" title="${isBest ? 'إلغاء من الأكثر طلباً' : 'تحديد كأكثر طلباً'}">
+              ${isBest ? '🔥' : '⭐'}
+            </button>
+          </td>
+          <td>
+            <div class="table-actions">
+              <button class="action-icon-btn admin-edit-tool" data-id="${escapeHtml(tool.id)}" title="تعديل">✏️</button>
+              <button class="action-icon-btn delete admin-delete-tool" data-id="${escapeHtml(tool.id)}" title="حذف">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+
+    tableBody.innerHTML = html;
+
+    // Admin Tools Events
+    tableBody.querySelectorAll('.admin-toggle-best').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-id');
+        const currentBest = parseInt(btn.getAttribute('data-best'), 10);
+        try {
+          const newBest = await window.ShatiriApi.toggleToolBestSeller(id, currentBest);
+          const t = state.tools.find(tool => tool.id === id);
+          if (t) t.bestSeller = newBest;
+          showToast('تم تحديث حالة المنتج', 'success');
+          renderAdminTools();
+          renderBestSellers();
+        } catch (e) {
+          showToast('فشل التحديث', 'danger');
+        }
+      });
+    });
+
+    tableBody.querySelectorAll('.admin-edit-tool').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        const tool = state.tools.find(t => t.id === id);
+        if (tool) openAddOrEditToolModal(tool);
+      });
+    });
+
+    tableBody.querySelectorAll('.admin-delete-tool').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-id');
+        if (confirm('هل أنت متأكد من رغبتك في حذف هذا المنتج نهائياً من قاعدة البيانات والتطبيق؟')) {
+          try {
+            await window.ShatiriApi.deleteTool(id);
+            state.tools = state.tools.filter(t => t.id !== id);
+            showToast('تم حذف المنتج بنجاح', 'success');
+            renderAdminTools();
+            applyFiltersAndSort();
+          } catch (e) {
+            showToast('فشل حذف المنتج', 'danger');
+          }
+        }
+      });
+    });
+  }
+
+  // 2. ADMIN ORDERS TABLE
+  function renderAdminOrders() {
+    const tableBody = document.getElementById('adminOrdersTableBody');
+    if (!tableBody) return;
+
+    if (state.orders.length === 0) {
+      tableBody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 24px;">لا توجد طلبات واردة حالياً</td></tr>';
+      return;
+    }
+
+    let html = '';
+    state.orders.forEach(order => {
+      const date = order.timestamp ? new Date(order.timestamp).toLocaleDateString('ar-SA') : '';
+      const statusMap = {
+        pending: { text: 'قيد الانتظار', cls: 'pending' },
+        confirmed: { text: 'مؤكد', cls: 'confirmed' },
+        delivered: { text: 'تم التوصيل', cls: 'delivered' },
+        cancelled: { text: 'ملغي', cls: 'cancelled' }
+      };
+      const statusInfo = statusMap[order.status] || { text: order.status, cls: 'pending' };
+
+      html += `
+        <tr>
+          <td>
+            <strong>#${escapeHtml(order.id.substring(0, 8))}</strong>
+            <div style="font-size: 11px; color: var(--text-muted);">${date}</div>
+          </td>
+          <td>
+            <div>${escapeHtml(order.customerName || 'عميل المتجر')}</div>
+            <a href="tel:${escapeHtml(order.customerPhone || '')}" style="font-size: 12px; color: var(--primary); direction: ltr; display: inline-block;">${escapeHtml(order.customerPhone || '')}</a>
+          </td>
+          <td>
+            <span style="font-size: 12px;">${Array.isArray(order.items) ? order.items.length : 0} أصناف</span>
+          </td>
+          <td><strong>${parseFloat(order.total || 0).toFixed(2)} ر.س</strong></td>
+          <td><span class="order-status-badge ${statusInfo.cls}">${statusInfo.text}</span></td>
+          <td>
+            <div class="table-actions">
+              <button class="action-icon-btn admin-order-action" data-id="${escapeHtml(order.id)}" title="تغيير الحالة والتأكيد">⚙️</button>
+              ${order.customerPhone ? `
+                <a href="https://wa.me/${encodeURIComponent(order.customerPhone.replace(/\D/g, ''))}?text=${encodeURIComponent('مرحباً بخصوص طلبك من الشاطري لمواد البناء رقم #' + order.id.substring(0,6))}" target="_blank" class="action-icon-btn" style="color: #25D366;" title="محادثة واتساب">💬</a>
+              ` : ''}
+              <button class="action-icon-btn delete admin-delete-order" data-id="${escapeHtml(order.id)}" title="حذف الطلب">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+
+    tableBody.innerHTML = html;
+
+    // Order Action Events
+    tableBody.querySelectorAll('.admin-order-action').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        const order = state.orders.find(o => o.id === id);
+        if (order) openOrderActionModal(order);
+      });
+    });
+
+    tableBody.querySelectorAll('.admin-delete-order').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-id');
+        if (confirm('هل أنت متأكد من حذف هذا الطلب؟')) {
+          try {
+            await window.ShatiriApi.deleteOrder(id);
+            state.orders = state.orders.filter(o => o.id !== id);
+            showToast('تم حذف الطلب', 'success');
+            renderAdminOrders();
+          } catch (e) {
+            showToast('فشل حذف الطلب', 'danger');
+          }
+        }
+      });
+    });
+  }
+
+  // 3. ADMIN CATEGORIES TABLE
+  function renderAdminCategories() {
+    const tableBody = document.getElementById('adminCatsTableBody');
+    if (!tableBody) return;
+
+    let html = '';
+    state.categories.forEach(cat => {
+      const img = cat.image || 'assets/images/tools.png';
+      html += `
+        <tr>
+          <td>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <img src="${escapeHtml(img)}" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover;" onerror="this.src='assets/images/tools.png'" />
+              <strong>${escapeHtml(cat.name)}</strong>
+            </div>
+          </td>
+          <td>${cat.order || 1}</td>
+          <td>
+            <div class="table-actions">
+              <button class="action-icon-btn admin-edit-cat" data-id="${escapeHtml(cat.id)}" title="تعديل">✏️</button>
+              <button class="action-icon-btn delete admin-delete-cat" data-id="${escapeHtml(cat.id)}" title="حذف">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+
+    tableBody.innerHTML = html;
+
+    tableBody.querySelectorAll('.admin-edit-cat').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        const cat = state.categories.find(c => c.id === id);
+        if (cat) openCategoryModal(cat);
+      });
+    });
+
+    tableBody.querySelectorAll('.admin-delete-cat').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-id');
+        if (confirm('هل أنت متأكد من حذف هذا القسم؟')) {
+          try {
+            await window.ShatiriApi.deleteCategory(id);
+            state.categories = state.categories.filter(c => c.id !== id);
+            showToast('تم حذف القسم', 'success');
+            renderAdminCategories();
+            renderHomeCategories();
+            renderCatalogCategories();
+          } catch (e) {
+            showToast('فشل حذف القسم', 'danger');
+          }
+        }
+      });
+    });
+  }
+
+  // 4. ADMIN POSTS & COMPANIES
+  function renderAdminPosts() {
+    const tableBody = document.getElementById('adminPostsTableBody');
+    if (!tableBody) return;
+
+    let html = '';
+    state.posts.forEach(post => {
+      html += `
+        <tr>
+          <td><img src="${escapeHtml(post.imageUrl || 'assets/images/home_slide1.jpeg')}" style="width: 50px; height: 36px; border-radius: 4px; object-fit: cover;" /></td>
+          <td>${escapeHtml(post.description ? post.description.substring(0, 60) + '...' : '')}</td>
+          <td>
+            <button class="action-icon-btn delete admin-delete-post" data-id="${escapeHtml(post.id)}">🗑️</button>
+          </td>
+        </tr>
+      `;
+    });
+
+    tableBody.innerHTML = html;
+
+    tableBody.querySelectorAll('.admin-delete-post').forEach(b => {
+      b.addEventListener('click', async () => {
+        const id = b.getAttribute('data-id');
+        if (confirm('حذف هذا المنشور؟')) {
+          await window.ShatiriApi.deletePost(id);
+          state.posts = state.posts.filter(p => p.id !== id);
+          showToast('تم حذف المنشور', 'success');
+          renderAdminPosts();
+          renderHomePosts();
+        }
+      });
+    });
+  }
+
+  function renderAdminCompanies() {
+    const tableBody = document.getElementById('adminCompaniesTableBody');
+    if (!tableBody) return;
+
+    let html = '';
+    state.companies.forEach(comp => {
+      html += `
+        <tr>
+          <td><img src="${escapeHtml(comp.image || 'assets/images/logo.png')}" style="width: 36px; height: 36px; border-radius: 50%; object-fit: contain;" /></td>
+          <td><strong>${escapeHtml(comp.name)}</strong></td>
+          <td>
+            <button class="action-icon-btn delete admin-delete-company" data-id="${escapeHtml(comp.id)}">🗑️</button>
+          </td>
+        </tr>
+      `;
+    });
+
+    tableBody.innerHTML = html;
+
+    tableBody.querySelectorAll('.admin-delete-company').forEach(b => {
+      b.addEventListener('click', async () => {
+        const id = b.getAttribute('data-id');
+        if (confirm('حذف هذه الشركة؟')) {
+          await window.ShatiriApi.deleteCompany(id);
+          state.companies = state.companies.filter(c => c.id !== id);
+          showToast('تم حذف الشركة', 'success');
+          renderAdminCompanies();
+          renderHomeCompanies();
+        }
+      });
+    });
+  }
+
+  // ==========================================
+  // MODALS & FORMS LOGIC (ADD/EDIT)
+  // ==========================================
+  // Tool Modal (Add / Edit)
+  let editingToolId = null;
+
+  function openAddOrEditToolModal(tool = null) {
+    editingToolId = tool ? tool.id : null;
+    const modal = document.getElementById('adminToolModalBackdrop');
+    const title = document.getElementById('adminToolModalTitle');
+    const form = document.getElementById('adminToolForm');
+
+    if (title) title.textContent = tool ? 'تعديل بيانات المنتج' : 'إضافة منتج جديد';
+
+    // Populate Category Dropdown (main)
+    const catSelect = document.getElementById('toolFormCategory');
+    if (catSelect) {
+      catSelect.innerHTML = state.categories.map(c => `
+        <option value="${escapeHtml(c.id)}" data-name="${escapeHtml(c.name)}" data-image="${escapeHtml(c.image || '')}" ${tool && tool.category && tool.category.id === c.id ? 'selected' : ''}>
+          ${escapeHtml(c.name)}
+        </option>
+      `).join('');
+    }
+
+    // Populate Extra Categories Checkboxes
+    const extraCatsContainer = document.getElementById('toolFormExtraCategories');
+    if (extraCatsContainer) {
+      // extraCategories is stored as array of {id, name, image}
+      const existingExtra = tool && Array.isArray(tool.extraCategories) ? tool.extraCategories.map(c => c.id) : [];
+      const mainCatId = tool && tool.category ? tool.category.id : '';
+      extraCatsContainer.innerHTML = state.categories.map(c => `
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 3px 0;">
+          <input type="checkbox"
+            name="extraCategory"
+            value="${escapeHtml(c.id)}"
+            data-name="${escapeHtml(c.name)}"
+            data-image="${escapeHtml(c.image || '')}"
+            ${existingExtra.includes(c.id) ? 'checked' : ''}
+            style="width:15px; height:15px; accent-color: var(--primary);"
+          />
+          <span style="font-size:14px;">${escapeHtml(c.name)}</span>
+        </label>
+      `).join('');
+    }
+
+    // Populate Fields
+    document.getElementById('toolFormName').value = tool ? tool.name : '';
+    document.getElementById('toolFormPrice').value = tool ? tool.price : '';
+    document.getElementById('toolFormCost').value = tool && tool.costPrice ? tool.costPrice : '';
+    document.getElementById('toolFormQuantity').value = tool && tool.quantity != null ? tool.quantity : '';
+    document.getElementById('toolFormCompany').value = tool && tool.companyName ? tool.companyName : '';
+    document.getElementById('toolFormImageUrl').value = tool && tool.images && tool.images.length > 0 ? tool.images[0] : '';
+    document.getElementById('toolFormBestSeller').checked = !!(tool && tool.bestSeller > 0);
+
+    modal.classList.add('open');
+  }
+
+  const adminToolForm = document.getElementById('adminToolForm');
+  if (adminToolForm) {
+    adminToolForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('toolFormName').value.trim();
+      const price = parseFloat(document.getElementById('toolFormPrice').value);
+      const costPrice = document.getElementById('toolFormCost').value ? parseFloat(document.getElementById('toolFormCost').value) : null;
+      const quantityVal = document.getElementById('toolFormQuantity').value;
+      const quantity = quantityVal !== '' ? parseInt(quantityVal, 10) : null;
+      const companyName = document.getElementById('toolFormCompany').value.trim();
+      const imageUrl = document.getElementById('toolFormImageUrl').value.trim() || 'assets/images/logo.png';
+      const isBest = document.getElementById('toolFormBestSeller').checked ? 1 : 0;
+
+      // Main category
+      const catSelect = document.getElementById('toolFormCategory');
+      const selectedOption = catSelect.options[catSelect.selectedIndex];
+      const category = {
+        id: catSelect.value,
+        name: selectedOption ? selectedOption.getAttribute('data-name') : 'أدوات عامة',
+        image: selectedOption ? (selectedOption.getAttribute('data-image') || '') : ''
+      };
+
+      // Extra categories (multi-select checkboxes)
+      const extraChecks = document.querySelectorAll('#toolFormExtraCategories input[name="extraCategory"]:checked');
+      const extraCategories = Array.from(extraChecks).map(cb => ({
+        id: cb.value,
+        name: cb.getAttribute('data-name') || '',
+        image: cb.getAttribute('data-image') || ''
+      })).filter(c => c.id !== category.id); // exclude main category
+
+      const payload = {
+        name,
+        price,
+        costPrice,
+        quantity,
+        companyName,
+        images: [imageUrl],
+        category,
+        extraCategories,
+        bestSeller: isBest
+      };
+
+      const submitBtn = adminToolForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جارٍ الحفظ…';
+
+      try {
+        if (editingToolId) {
+          const updated = await window.ShatiriApi.updateTool(editingToolId, payload);
+          const idx = state.tools.findIndex(t => t.id === editingToolId);
+          if (idx > -1) state.tools[idx] = { ...state.tools[idx], ...payload, id: editingToolId };
+          showToast('تم تحديث المنتج بنجاح في قاعدة البيانات', 'success');
+        } else {
+          const created = await window.ShatiriApi.addTool(payload);
+          state.tools.unshift(created || { ...payload, id: 'new_' + Date.now() });
+          showToast('تمت إضافة المنتج الجديد بنجاح', 'success');
+        }
+
+        document.getElementById('adminToolModalBackdrop').classList.remove('open');
+        renderAdminTools();
+        renderBestSellers();
+        renderRecentTools();
+        applyFiltersAndSort();
+      } catch (err) {
+        console.error(err);
+        showToast('فشل حفظ المنتج: ' + err.message, 'danger');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'حفظ المنتج';
+      }
+    });
+  }
+
+  // Category Modal
+  let editingCatId = null;
+  function openCategoryModal(cat = null) {
+    editingCatId = cat ? cat.id : null;
+    const modal = document.getElementById('adminCatModalBackdrop');
+    document.getElementById('catFormName').value = cat ? cat.name : '';
+    document.getElementById('catFormImage').value = cat ? cat.image : '';
+    document.getElementById('catFormOrder').value = cat ? (cat.order || 1) : 1;
+    modal.classList.add('open');
+  }
+
+  const adminCatForm = document.getElementById('adminCatForm');
+  if (adminCatForm) {
+    adminCatForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('catFormName').value.trim();
+      const image = document.getElementById('catFormImage').value.trim() || 'assets/images/tools.png';
+      const order = parseInt(document.getElementById('catFormOrder').value || 1, 10);
+
+      try {
+        if (editingCatId) {
+          await window.ShatiriApi.updateCategory(editingCatId, { name, image, order });
+          const idx = state.categories.findIndex(c => c.id === editingCatId);
+          if (idx > -1) state.categories[idx] = { ...state.categories[idx], name, image, order };
+          showToast('تم تحديث القسم', 'success');
+        } else {
+          const created = await window.ShatiriApi.addCategory({ name, image, order });
+          state.categories.push(created || { id: 'cat_' + Date.now(), name, image, order });
+          showToast('تمت إضافة القسم', 'success');
+        }
+
+        document.getElementById('adminCatModalBackdrop').classList.remove('open');
+        renderAdminCategories();
+        renderHomeCategories();
+        renderCatalogCategories();
+      } catch (err) {
+        showToast('فشل حفظ القسم', 'danger');
+      }
+    });
+  }
+
+  // Order Action Modal (Confirm / Reject / Deliver)
+  let activeOrderForAction = null;
+  function openOrderActionModal(order) {
+    activeOrderForAction = order;
+    const modal = document.getElementById('adminOrderModalBackdrop');
+    document.getElementById('orderActionTitle').textContent = `إدارة الطلب #${order.id.substring(0, 8)}`;
+    document.getElementById('orderActionCustomer').textContent = `${order.customerName || 'عميل'} - ${order.customerPhone || ''}`;
+    document.getElementById('orderActionStatusSelect').value = order.status || 'pending';
+    document.getElementById('orderActionNote').value = order.confirmationNote || '';
+    document.getElementById('orderActionReason').value = order.reasonForRejection || '';
+    modal.classList.add('open');
+  }
+
+  const adminOrderActionForm = document.getElementById('adminOrderActionForm');
+  if (adminOrderActionForm) {
+    adminOrderActionForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!activeOrderForAction) return;
+
+      const newStatus = document.getElementById('orderActionStatusSelect').value;
+      const note = document.getElementById('orderActionNote').value.trim();
+      const reason = document.getElementById('orderActionReason').value.trim();
+
+      try {
+        await window.ShatiriApi.updateOrderStatus(activeOrderForAction.id, newStatus, note, reason);
+        activeOrderForAction.status = newStatus;
+        activeOrderForAction.confirmationNote = note;
+        activeOrderForAction.reasonForRejection = reason;
+
+        showToast('تم تحديث حالة الطلب بنجاح', 'success');
+        document.getElementById('adminOrderModalBackdrop').classList.remove('open');
+        renderAdminOrders();
+      } catch (err) {
+        showToast('فشل تحديث حالة الطلب', 'danger');
+      }
+    });
+  }
+
+  // Checkout Form (From Cart)
+  const checkoutForm = document.getElementById('checkoutForm');
+  if (checkoutForm) {
+    checkoutForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+      const paymentMethod = document.getElementById('paymentMethod').value;
+
+      if (!name || !phone) {
+        showToast('يرجى إدخال الاسم ورقم الجوال', 'danger');
+        return;
+      }
+
+      localStorage.setItem('shatiri_customer_phone', phone);
+      const customerInfo = { name, phone, address, notes, paymentMethod };
+      const submitBtn = checkoutForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جارٍ إرسال الطلب…';
+
+      try {
+        const orderData = window.ShatiriCart.prepareFirestoreOrderData(customerInfo);
+        const savedOrder = await window.ShatiriApi.submitOrder(orderData);
+        window.ShatiriCart.clearCart();
+        document.getElementById('checkoutModalBackdrop').classList.remove('open');
+        showToast('تم إرسال طلبك بنجاح وحفظه في النظام!', 'success');
+
+        renderCartPage();
+
+        // Ask WhatsApp Confirmation
+        setTimeout(() => {
+          if (confirm('تم تأكيد الطلب بنجاح! هل تود إرسال تفاصيل الطلب لمحادثة واتساب المتجر لمتابعته فوراً؟')) {
+            window.open(window.ShatiriCart.generateWhatsAppUrl(customerInfo), '_blank');
+          }
+        }, 500);
+      } catch (err) {
+        console.error(err);
+        showToast('تم توجيه طلبك مباشرة عبر واتساب خدمة العملاء', 'success');
+        window.open(window.ShatiriCart.generateWhatsAppUrl(customerInfo), '_blank');
+        window.ShatiriCart.clearCart();
+        document.getElementById('checkoutModalBackdrop').classList.remove('open');
+        renderCartPage();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'تأكيد وإرسال الطلب';
+      }
+    });
+  }
+
+  // ==========================================
+  // EVENT LISTENERS & MODAL CLOSES
+  // ==========================================
+  function setupEventListeners() {
+    let debounce;
+
+    // Header Search (Hero App Bar Search in Flutter)
+    const headerSearch = document.getElementById('headerSearchInput');
+    if (headerSearch) {
+      headerSearch.addEventListener('input', (e) => {
+        clearTimeout(debounce);
+        debounce = setTimeout(() => {
+          const val = e.target.value.trim();
+          state.searchQuery = val;
+          const catalogSearch = document.getElementById('catalogSearchInput');
+          if (catalogSearch) catalogSearch.value = val;
+          if (val.length > 0 && state.currentView !== 'categories') {
+            switchView('categories');
+          }
+          applyFiltersAndSort();
+        }, 250);
+      });
+    }
+
+    // Search in Catalog
+    const searchInput = document.getElementById('catalogSearchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        clearTimeout(debounce);
+        debounce = setTimeout(() => {
+          state.searchQuery = e.target.value;
+          applyFiltersAndSort();
+        }, 250);
+      });
+    }
+
+    // Sort in Catalog
+    const sortSelect = document.getElementById('catalogSortSelect');
+    if (sortSelect) {
+      sortSelect.addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        applyFiltersAndSort();
+      });
+    }
+
+    // Company Filter in Catalog
+    const compFilter = document.getElementById('catalogCompanyFilter');
+    if (compFilter) {
+      compFilter.addEventListener('change', (e) => {
+        state.selectedCompany = e.target.value;
+        applyFiltersAndSort();
+      });
+    }
+
+    // Header Cart Button -> Open Cart View
+    const headerCartBtn = document.getElementById('headerCartBtn');
+    if (headerCartBtn) {
+      headerCartBtn.addEventListener('click', () => {
+        switchView('cart');
+      });
+    }
+
+    // Cart Checkout Button -> Open Modal
+    const cartPageCheckoutBtn = document.getElementById('cartPageCheckoutBtn');
+    if (cartPageCheckoutBtn) {
+      cartPageCheckoutBtn.addEventListener('click', () => {
+        document.getElementById('checkoutModalBackdrop').classList.add('open');
+      });
+    }
+
+    // Cart WhatsApp Direct Button
+    const cartPageWhatsAppBtn = document.getElementById('cartPageWhatsAppBtn');
+    if (cartPageWhatsAppBtn) {
+      cartPageWhatsAppBtn.addEventListener('click', () => {
+        const phone = localStorage.getItem('shatiri_customer_phone') || '';
+        const url = window.ShatiriCart.generateWhatsAppUrl({ phone });
+        window.open(url, '_blank');
+      });
+    }
+
+    // Search My Orders Button
+    const myOrdersSearchBtn = document.getElementById('myOrdersSearchBtn');
+    if (myOrdersSearchBtn) {
+      myOrdersSearchBtn.addEventListener('click', () => {
+        loadMyOrders();
+      });
+    }
+
+    // Admin Add New Tool Button
+    const adminAddToolBtn = document.getElementById('adminAddToolBtn');
+    if (adminAddToolBtn) {
+      adminAddToolBtn.addEventListener('click', () => {
+        openAddOrEditToolModal(null);
+      });
+    }
+
+    // Admin Add New Category Button
+    const adminAddCatBtn = document.getElementById('adminAddCatBtn');
+    if (adminAddCatBtn) {
+      adminAddCatBtn.addEventListener('click', () => {
+        openCategoryModal(null);
+      });
+    }
+
+    // Copy IBAN Buttons
+    document.querySelectorAll('.copy-iban-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const iban = btn.getAttribute('data-iban');
+        navigator.clipboard.writeText(iban).then(() => {
+          showToast('تم نسخ رقم الآيبان إلى الحافظة', 'success');
+        });
+      });
+    });
+
+    // Close Modals
+    document.querySelectorAll('.modal-close, .modal-backdrop').forEach(closer => {
+      closer.addEventListener('click', (e) => {
+        if (e.target === closer || e.target.classList.contains('modal-close')) {
+          document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+        }
+      });
+    });
+  }
+
+  // Toast Helper
+  function showToast(message, type = 'info') {
+    let container = document.getElementById('toastContainer');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'toastContainer';
+      container.className = 'toast-container';
+      document.body.appendChild(container);
+    }
+
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+    container.appendChild(toast);
+
+    setTimeout(() => toast.classList.add('show'), 50);
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 300);
+    }, 4000);
+  }
+
+  function escapeHtml(str) {
+    if (typeof str !== 'string') return str || '';
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+});

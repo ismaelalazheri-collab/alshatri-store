@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+   <!--START Localized Application Name  -->
+    <string name="app_name">متجر مواد عزل جدة</string>
+   <!--END Localized Application Name  -->
+
+    <string name="default_notification_channel_id" translatable="false">com.app.building_materials</string>
+    <!--
+        This is the name that users will see when interacting with this channel.
+        It should describe the category of notifications that will be sent through this channel
+     -->
+    <!-- [START fcm_default_icon_string] -->
+    <string name="default_notification_channel_name" translatable="true">building_materials</string>
+    <!-- [END fcm_default_icon_string] -->
+</resources>

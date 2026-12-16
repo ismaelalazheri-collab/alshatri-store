@@ -1,0 +1,109 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/> -->
+    <!-- <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/> -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <!-- <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/> -->
+    
+
+    <!--This for choose default image notification icons -->
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_launcher"/>
+    <!-- [START: fcm_default_channel] -->
+
+        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="@string/default_notification_channel_id"/>
+    <!-- [END: fcm_default_channel] -->
+
+    <!--This for add backgroundColor for notification icons ....  
+        path file color is ====>  ``` android/app/src/main/res/values/colors.xml `` -->
+        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/background_color"/>
+        
+    <!-- START: url_launcher -->
+    <!-- Provide required visibility configuration for API level 30 and above -->
+    <queries>
+    <!-- If your app checks for SMS support -->
+    <intent>
+    <action android:name="android.intent.action.VIEW"/>
+    <data android:scheme="sms"/>
+    </intent>
+    <!-- If your app checks for call support -->
+    <intent>
+    <action android:name="android.intent.action.VIEW"/>
+    <data android:scheme="tel"/>
+    </intent>
+    <!-- فتح تطبيق واتساب مباشرة (package visibility API 30+) -->
+    <intent>
+    <action android:name="android.intent.action.VIEW"/>
+    <data android:scheme="whatsapp"/>
+    </intent>
+    <package android:name="com.whatsapp"/>
+    <package android:name="com.whatsapp.w4b"/>
+    <!-- If your application checks for inAppBrowserView launch mode support -->
+    <intent>
+    <action android:name="android.support.customtabs.action.CustomTabsService"/>
+    </intent>
+    </queries>
+<!-- END: url_launcher -->
+    <application android:label="الشاطري لمواد البناء" android:name="${applicationName}" android:allowBackup="false" android:fullBackupOnly="false" android:requestLegacyExternalStorage="true" android:icon="@mipmap/ic_launcher">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:taskAffinity="" android:theme="@style/LaunchTheme" android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode" android:hardwareAccelerated="true" android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme"/>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+
+            <!-- ============== START: Deep Linking (App Links) ============== -->
+            <!-- يفتح روابط https://building-equipment.web.app/post/* مباشرةً داخل التطبيق.
+                 الملف /.well-known/assetlinks.json منشور على Firebase Hosting
+                 (راجع firebase.json + public/.well-known/). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="building-equipment.web.app" android:pathPrefix="/post"/>
+                <data android:scheme="https" android:host="building-equipment.firebaseapp.com" android:pathPrefix="/post"/>
+            </intent-filter>
+
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="building-equipment.web.app" android:pathPrefix="/tool"/>
+                <data android:scheme="https" android:host="building-equipment.firebaseapp.com" android:pathPrefix="/tool"/>
+            </intent-filter>
+<!-- 
+
+
+adb shell 'am start -a android.intent.action.VIEW \
+    -c android.intent.category.BROWSABLE \
+    -d "http://<web-domain>/details"' \com.app.building_materials
+ -->
+            <!-- مخطّط مخصّص (Custom Scheme) كاحتياط للاختبار أو لو تعذّر التحقق من App Links. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="shatiri" android:host="post"/>
+            </intent-filter>
+            <!-- ============== END: Deep Linking (App Links) ============== -->
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data android:name="flutterEmbedding" android:value="2"/>
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

@@ -1,0 +1,234 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "building-equipment",
+          "appId": "1:308594910412:android:3e406978e4a9942495ce69",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "building-equipment",
+          "appId": "1:308594910412:ios:3e1a99f7393c5d9595ce69",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "building-equipment",
+          "configurations": {
+            "android": "1:308594910412:android:3e406978e4a9942495ce69",
+            "ios": "1:308594910412:ios:3e1a99f7393c5d9595ce69"
+          }
+        }
+      }
+    }
+  },
+  "hosting": [
+    {
+      "site": "shatiri-sa",
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "headers": [
+        {
+          "source": "/.well-known/apple-app-site-association",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json" },
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/apple-app-site-association",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json" },
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/.well-known/assetlinks.json",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json" },
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/sitemap.xml",
+          "headers": [
+            { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+            { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" },
+            { "key": "X-Content-Type-Options", "value": "nosniff" }
+          ]
+        },
+        {
+          "source": "/sitemap-test.xml",
+          "headers": [
+            { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+            { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=300" },
+            { "key": "X-Content-Type-Options", "value": "nosniff" }
+          ]
+        },
+        {
+          "source": "/google-product-feed.xml",
+          "headers": [
+            { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+            { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" },
+            { "key": "X-Content-Type-Options", "value": "nosniff" }
+          ]
+        },
+        {
+          "source": "/data/**",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+            { "key": "Access-Control-Allow-Origin", "value": "*" }
+          ]
+        },
+        {
+          "source": "/assets/js/**",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/**/*.{html,htm}",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/{admin,dashboard,control}**",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        }
+      ],
+      "rewrites": [
+        { "source": "/post/**", "destination": "/post/index.html" },
+        { "source": "/tool/**", "destination": "/tool/index.html" },
+        { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
+        { "source": "/robots.txt", "destination": "/robots.txt" },
+        { "source": "/google-product-feed.xml", "destination": "/google-product-feed.xml" },
+        { "source": "/googleb5c186593144d9f0.html", "destination": "/googleb5c186593144d9f0.html" },
+        { "source": "/search", "destination": "/index.html" },
+        { "source": "/search/**", "destination": "/index.html" },
+        { "source": "/company/**", "destination": "/index.html" },
+        { "source": "/categories", "destination": "/index.html" },
+        { "source": "**", "destination": "/index.html" }
+      ]
+    },
+    {
+      "site": "alshatiri-store-2026",
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "headers": [
+        {
+          "source": "/.well-known/apple-app-site-association",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json" },
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/apple-app-site-association",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json" },
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/.well-known/assetlinks.json",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json" },
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/sitemap.xml",
+          "headers": [
+            { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+            { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" },
+            { "key": "X-Content-Type-Options", "value": "nosniff" }
+          ]
+        },
+        {
+          "source": "/sitemap-test.xml",
+          "headers": [
+            { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+            { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=300" },
+            { "key": "X-Content-Type-Options", "value": "nosniff" }
+          ]
+        },
+        {
+          "source": "/google-product-feed.xml",
+          "headers": [
+            { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+            { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" },
+            { "key": "X-Content-Type-Options", "value": "nosniff" }
+          ]
+        },
+        {
+          "source": "/data/**",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+            { "key": "Access-Control-Allow-Origin", "value": "*" }
+          ]
+        },
+        {
+          "source": "/assets/js/**",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/**/*.{html,htm}",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/{admin,dashboard,control}**",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        }
+      ],
+      "rewrites": [
+        { "source": "/post/**", "destination": "/post/index.html" },
+        { "source": "/tool/**", "destination": "/tool/index.html" },
+        { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
+        { "source": "/robots.txt", "destination": "/robots.txt" },
+        { "source": "/google-product-feed.xml", "destination": "/google-product-feed.xml" },
+        { "source": "/googleb5c186593144d9f0.html", "destination": "/googleb5c186593144d9f0.html" },
+        { "source": "/search", "destination": "/index.html" },
+        { "source": "/search/**", "destination": "/index.html" },
+        { "source": "/company/**", "destination": "/index.html" },
+        { "source": "/categories", "destination": "/index.html" },
+        { "source": "**", "destination": "/index.html" }
+      ]
+    }
+  ]
+}

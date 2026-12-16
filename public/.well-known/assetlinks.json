@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.app.building_materials",
+      "sha256_cert_fingerprints": [
+        "6E:88:5B:AB:6E:9B:14:9B:B2:8B:B0:C8:72:62:2A:B1:7A:BE:93:06:D8:BF:3B:D3:B2:49:56:6E:D6:4C:F9:98",
+        "D9:88:07:B5:5D:BC:F9:B5:37:05:BF:98:3D:89:81:1C:94:0A:8B:91:9C:0F:C0:21:91:DE:B6:EF:FF:EC:D3:DD",
+        "2F:D9:30:1E:7F:3A:E5:4E:60:D7:3A:09:7B:D9:AF:C3:3A:A3:90:5C:32:23:F7:AB:0C:C2:9C:80:42:3C:25:39"
+      ]
+    }
+  }
+]

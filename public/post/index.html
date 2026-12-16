@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>
+    if (location.hostname === 'www.alshatri.online' || location.hostname === 'shatiri-sa.web.app' || location.hostname === 'alshatiri-store-2026.web.app' || location.hostname === 'alshatiri-store-2026.firebaseapp.com') {
+      location.replace('https://alshatri.online' + location.pathname + location.search + location.hash);
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منشور من الشاطري لمواد البناء</title>
+  <link rel="canonical" href="https://alshatri.online/post/">
+  <meta property="og:title" content="منشور وعروض الشاطري لمواد البناء">
+  <meta property="og:description" content="عروض وخصومات مميزة على مواد البناء والعوازل من شركة علي الشاطري التجارية">
+  <meta property="og:type" content="article">
+  <meta name="apple-itunes-app" content="app-id=6758062056">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+    }
+    .deep-header {
+      background: #fff;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .deep-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .deep-logo img {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+    }
+    .deep-logo h1 {
+      font-size: 16px;
+      color: var(--primary);
+    }
+    .mobile-banner {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .deep-container {
+      max-width: 680px;
+      margin: 30px auto;
+      padding: 0 20px;
+      width: 100%;
+      flex: 1;
+    }
+    .post-view-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+    .post-cover-img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      background: #f1f5f9;
+    }
+    .post-content-wrap {
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="deep-header">
+    <div class="deep-logo">
+      <a href="/" style="display: flex; align-items: center; gap: 10px;">
+        <img src="../assets/images/logo.png" alt="لوجو الشاطري" />
+        <div>
+          <h1>الشاطري لمواد البناء</h1>
+        </div>
+      </a>
+    </div>
+    <div>
+      <a href="/" class="btn-secondary" style="font-size: 13px;">🏪 المتجر الرئيسي</a>
+    </div>
+  </header>
+
+  <!-- Mobile App Banner -->
+  <div class="mobile-banner" id="mobileBanner">
+    <div>
+      <strong>تطبيق الشاطري لمواد البناء</strong>
+      <div style="font-size: 11px; opacity: 0.9;">تابع أحدث العروض والمنشورات داخل التطبيق</div>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <a class="btn-primary" id="openAppBtn" style="padding: 6px 14px; font-size: 12px; background: #fff; color: var(--primary);" href="#">فتح بالتطبيق</a>
+      <a class="btn-secondary" id="storeBtn" style="padding: 6px 12px; font-size: 12px; color: #fff; border-color: rgba(255,255,255,0.6);" href="#">تنزيل</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="deep-container">
+    <div class="post-view-card">
+      <img src="../assets/images/home_slide1.jpeg" id="postImg" class="post-cover-img" alt="صورة المنشور" />
+      <div class="post-content-wrap">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 13px; color: var(--text-muted);">
+          <span id="postCategory" style="color: var(--primary); font-weight: 600;">🏷️ عروض وخصومات</span>
+          <span id="postDate">📅 حديثاً</span>
+        </div>
+        <p id="postDescription" style="font-size: 16px; line-height: 1.8; color: var(--text-main); margin-bottom: 24px; white-space: pre-line;">
+          جارٍ جلب تفاصيل المنشور…
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <a href="/" class="btn-primary" style="justify-content: center; padding: 12px;">
+            🛍️ تصفح كافة منتجات ومواد البناء
+          </a>
+          <a href="https://wa.me/966573166318" target="_blank" class="btn-whatsapp" style="justify-content: center; padding: 12px;">
+            💬 تواصل مع خدمة العملاء
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer style="background: #fff; border-top: 1px solid var(--border-color); padding: 16px; text-align: center; font-size: 12px; color: var(--text-muted);">
+    جميع الحقوق محفوظة © شركة علي الشاطري التجارية لمواد البناء والعوازل
+  </footer>
+
+  <script src="../assets/js/firebase-config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script>
+    (async function () {
+      var path = window.location.pathname || '';
+      var match = path.match(/\/post\/([^\/?#]+)/);
+      var searchParams = new URLSearchParams(window.location.search);
+      var postId = (match ? decodeURIComponent(match[1]) : '') || searchParams.get('id') || '';
+
+      var ua = navigator.userAgent || '';
+      var isAndroid = /android/i.test(ua);
+      var isIOS = /iphone|ipad|ipod/i.test(ua);
+      var playStore = 'https://play.google.com/store/apps/details?id=com.app.building_materials';
+      var appStore = 'https://apps.apple.com/sa/app/id6758062056';
+      var customScheme = postId ? 'shatiri://post/' + postId : 'shatiri://';
+
+      var openBtn = document.getElementById('openAppBtn');
+      var storeBtn = document.getElementById('storeBtn');
+
+      if (openBtn) openBtn.href = customScheme;
+      if (storeBtn) storeBtn.href = isIOS ? appStore : playStore;
+
+      if (isAndroid || isIOS) {
+        setTimeout(function () {
+          window.location.href = customScheme;
+        }, 500);
+      }
+
+      if (postId) {
+        try {
+          var post = await window.ShatiriApi.getPostById(postId);
+          if (post) {
+            document.title = 'منشور — الشاطري لمواد البناء';
+            if (post.description) {
+              document.getElementById('postDescription').textContent = post.description;
+            }
+            if (post.imageUrl) {
+              document.getElementById('postImg').src = post.imageUrl;
+            }
+            if (post.category && post.category.name) {
+              document.getElementById('postCategory').textContent = '🏷️ ' + post.category.name;
+            }
+            if (post.timestamp) {
+              document.getElementById('postDate').textContent = '📅 ' + new Date(post.timestamp).toLocaleDateString('ar-SA');
+            }
+          }
+        } catch (e) {
+          console.error('Error fetching post:', e);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

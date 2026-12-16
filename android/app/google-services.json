@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "308594910412",
+    "project_id": "building-equipment",
+    "storage_bucket": "building-equipment.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:308594910412:android:3e406978e4a9942495ce69",
+        "android_client_info": {
+          "package_name": "com.app.building_materials"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "308594910412-1rgmdblt6as3nd2vfc1leobdsb0qkutf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.building_materials",
+            "certificate_hash": "b37a203269659e3e49c6c742d82e7f241dd7a6ec"
+          }
+        },
+        {
+          "client_id": "308594910412-t411ha8l2kli5ote7ke0i96nva5vk688.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.building_materials",
+            "certificate_hash": "90b548673d88aaf78a8e680dad6f3b2345403e56"
+          }
+        },
+        {
+          "client_id": "308594910412-dhn34amv0nlaej9fmls4ka96cnqe965n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZgVsbZfRi0Kp6TENLAj_iQiVegBpTiKE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "308594910412-dhn34amv0nlaej9fmls4ka96cnqe965n.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "308594910412-ept5pcmndt6okf4kq5ilbh5rjsmeg2ti.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.app.buildingMaterials"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

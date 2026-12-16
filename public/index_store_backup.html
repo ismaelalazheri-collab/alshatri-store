@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>الشاطري لمواد البناء والعوازل | المنصة الموحدة</title>
+  <meta name="description" content="المتجر الرسمي والمنصة الموحدة لشركة علي الشاطري التجارية - مواد بناء، عوازل، إيبوكسيات، سباكة، كهرباء، وجبس بورد بجدة والمملكة.">
+  <meta name="theme-color" content="#01417E">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="الشاطري لمواد البناء والعوازل">
+  <meta property="og:description" content="تسوق كافة مواد البناء والعوازل بالجملة والتجزئة - تطبيق وموقع الشاطري لمواد البناء">
+  <meta property="og:image" content="/assets/images/logo.png">
+  <meta name="apple-itunes-app" content="app-id=6758062056">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/assets/images/logo.png">
+  <link rel="apple-touch-icon" href="/assets/images/logo.png">
+
+  <!-- FontAwesome 6 Official Icons Library -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Preload Catalog Data & Preconnect Storage -->
+  <link rel="preload" href="/data/catalog.json" as="fetch" crossorigin="anonymous">
+  <link rel="preconnect" href="https://firebasestorage.googleapis.com">
+  <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=4.5">
+</head>
+<body>
+
+  <!-- Flutter Native Style Curved Hero App Bar (HomeAppBar & BaseAppBarClipper) -->
+  <header class="flutter-app-bar">
+    <div class="ambient-circle-1"></div>
+    <div class="ambient-circle-2"></div>
+    <div class="ambient-circle-3"></div>
+
+    <div class="container">
+      <!-- Desktop Navigation Bar (for wide screens) -->
+      <div style="display: flex; justify-content: flex-end; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 8px; margin-bottom: 12px;">
+        <ul class="desktop-nav" style="margin: 0; padding: 0;">
+          <li class="nav-item active" data-view="home" style="color: #fff;"><i class="fa-solid fa-house" style="margin-left: 6px;"></i>الرئيسية</li>
+          <li class="nav-item" data-view="categories" style="color: rgba(255,255,255,0.85);"><a href="/products/" style="color: inherit; text-decoration: none;"><i class="fa-solid fa-boxes-stacked" style="margin-left: 6px;"></i>جميع المنتجات</a></li>
+          <li class="nav-item" data-view="categories" style="color: rgba(255,255,255,0.85);"><i class="fa-solid fa-layer-group" style="margin-left: 6px;"></i>الأقسام والمواد</li>
+          <li class="nav-item" data-view="cart" style="color: rgba(255,255,255,0.85);"><i class="fa-solid fa-cart-shopping" style="margin-left: 6px;"></i>السلة</li>
+          <li class="nav-item" data-view="orders" style="color: rgba(255,255,255,0.85);"><i class="fa-solid fa-receipt" style="margin-left: 6px;"></i>طلباتي</li>
+          <li class="nav-item" data-view="settings" style="color: rgba(255,255,255,0.85);"><i class="fa-solid fa-gear" style="margin-left: 6px;"></i>الإعدادات</li>
+        </ul>
+      </div>
+
+      <!-- Main App Bar Row: User Avatar + Welcome + Services + Chat -->
+      <div class="app-bar-top-row">
+        <div class="app-bar-user-box">
+          <div class="app-bar-avatar-wrap">
+            <img src="/assets/images/logo.png" alt="الشاطري" onerror="this.src='/assets/images/profile.png'" />
+          </div>
+          <div class="app-bar-user-text">
+            <h2>الشاطري لمواد البناء</h2>
+            <p>مرحباً بك عزيزي 👋</p>
+          </div>
+        </div>
+
+        <div class="app-bar-actions-row">
+          <div class="app-bar-icon-action" onclick="document.querySelector('[data-view=categories]').click();">
+            <i class="fa-solid fa-screwdriver-wrench" style="font-size: 16px;"></i>
+            <span>الخدمات</span>
+          </div>
+          <a href="https://wa.me/966573166318?text=مرحباً%20الشاطري،%20أود%20الاستفسار" target="_blank" class="app-bar-icon-action">
+            <i class="fa-brands fa-whatsapp" style="font-size: 18px; color: #25D366;"></i>
+            <span>المحادثات</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Integrated Stadium Search Box (ToolSearchFormField in Flutter) -->
+      <div class="app-bar-search-box">
+        <span class="app-bar-search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+        <input type="text" id="headerSearchInput" class="app-bar-search-input" placeholder="ابحث عن الأدوات، العوازل، أو المواد..." />
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       VIEW 1: HOME (Flutter HomeView Replica)
+       ========================================================================== -->
+  <main class="app-view active" id="view-home">
+    <div class="container">
+
+      <!-- 1. Contact Sales Banner (ContactSales in Flutter) -->
+      <div class="flutter-contact-sales-bar" id="homeContactSalesBar" onclick="window.open('https://wa.me/966573166318?text=مرحباً%20مبيعات%20المشاريع%20الشاطري', '_blank');">
+        <div class="contact-sales-content">
+          <i class="fa-solid fa-headset" style="font-size: 18px; margin-left: 8px;"></i>
+          <span>تواصل مع إدارة مبيعات المشاريع (اضغط هنا)</span>
+        </div>
+        <div class="contact-sales-dismiss" onclick="event.stopPropagation(); document.getElementById('homeContactSalesBar').style.display='none';" title="إغلاق">
+          ✕
+        </div>
+      </div>
+
+      <!-- 2. Home Tab Bar Section (HomeTabBarSection in Flutter) -->
+      <div class="flutter-home-tab-bar" id="homeTabBarSection">
+        <div class="home-tab-primary" onclick="document.querySelector('[data-view=home]').click();">الرئيسية</div>
+        <div class="home-tab-chip active" onclick="document.querySelector('[data-view=categories]').click();">جميع المنتجات</div>
+        <!-- Injected via JS with category names -->
+      </div>
+
+      <!-- 3. Home Image Carousel Slider (Matching Flutter HomeImageSlider 100%) -->
+      <div class="flutter-slider-card" id="homeImageSliderCard">
+        <div class="flutter-slider-slides" id="homeSliderSlides">
+          <!-- Slide 1 -->
+          <div class="flutter-slide active">
+            <img src="/assets/images/home_slide1.jpeg" alt="شركة علي الشاطري التجارية" />
+            <div class="flutter-slider-overlay">
+              <a href="https://wa.me/966573166318?text=مرحباً%20شركة%20الشاطري،%20أود%20الاستفسار%20عن%20المواد" target="_blank" class="flutter-slider-btn">
+                اعرف المزيد
+              </a>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="flutter-slide">
+            <img src="/assets/images/home_slide2.jpeg" alt="عوازل ومواد بناء الشاطري" />
+            <div class="flutter-slider-overlay">
+              <a href="https://wa.me/966573166318?text=مرحباً%20شركة%20الشاطري،%20أود%20طلب%20تسعيرة%20لمشروعي" target="_blank" class="flutter-slider-btn">
+                اعرف المزيد
+              </a>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="flutter-slide">
+            <img src="/assets/images/home_slide3.jpeg" alt="عروض شركة الشاطري" />
+            <div class="flutter-slider-overlay">
+              <a href="https://wa.me/966573166318?text=مرحباً%20شركة%20الشاطري،%20أود%20معرفة%20أحدث%20العروض" target="_blank" class="flutter-slider-btn">
+                اعرف المزيد
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Dots (Indicators) -->
+        <div class="flutter-slider-dots" id="homeSliderDots">
+          <span class="slider-dot active" data-index="0"></span>
+          <span class="slider-dot" data-index="1"></span>
+          <span class="slider-dot" data-index="2"></span>
+        </div>
+      </div>
+
+      <!-- 4. Company Info Section (CompanyInfoSection in Flutter) -->
+      <div class="flutter-company-info-card">
+        <h3>شركة علي الشاطري التجارية</h3>
+        <p>
+          المتجر والمنصة المعتمدة لتوريد مواد البناء والتشييد، العوازل المائية والحرارية، الإيبوكسيات، ومستلزمات المشاريع بجدة وكافة مناطق المملكة.
+        </p>
+        <div class="flutter-social-icons-row">
+          <a href="https://wa.me/966573166318" target="_blank" class="flutter-social-icon-btn" title="واتساب"><i class="fa-brands fa-whatsapp" style="font-size: 22px; color: #25D366;"></i></a>
+          <a href="https://facebook.com" target="_blank" class="flutter-social-icon-btn" title="فيسبوك"><i class="fa-brands fa-facebook" style="font-size: 20px; color: #1877F2;"></i></a>
+          <a href="https://tiktok.com" target="_blank" class="flutter-social-icon-btn" title="تيك توك"><i class="fa-brands fa-tiktok" style="font-size: 19px; color: #000;"></i></a>
+          <a href="https://instagram.com" target="_blank" class="flutter-social-icon-btn" title="انستغرام"><i class="fa-brands fa-instagram" style="font-size: 20px; color: #E1306C;"></i></a>
+          <a href="https://snapchat.com" target="_blank" class="flutter-social-icon-btn" title="سناب شات"><i class="fa-brands fa-snapchat" style="font-size: 20px; color: #FFFC00; -webkit-text-stroke: 1px #333;"></i></a>
+          <a href="tel:+966573166318" class="flutter-social-icon-btn" title="اتصل بنا"><i class="fa-solid fa-phone" style="font-size: 17px; color: #01417E;"></i></a>
+          <a href="mailto:najeebaslan2019@gmail.com" class="flutter-social-icon-btn" title="البريد الإلكتروني"><i class="fa-solid fa-envelope" style="font-size: 17px; color: #EA4335;"></i></a>
+        </div>
+      </div>
+
+      <!-- 5. Instant Price Quote Banner (HomeImageSlider showTitles in Flutter) -->
+      <div class="flutter-quote-banner">
+        <h3>احصل على عرض أسعار مباشرة</h3>
+        <p>يمكنك الآن إرسال قائمة طلباتك بالمواصفات والكميات لفريق المبيعات عبر واتساب</p>
+        <a href="https://wa.me/966573166318?text=مرحباً%20فريق%20المبيعات،%20أود%20طلب%20عرض%20أسعار%20لمشروعي" target="_blank" class="flutter-quote-btn">
+          <i class="fa-brands fa-whatsapp" style="font-size: 20px; margin-left: 8px;"></i>
+          <span>للتواصل واتساب اضغط هنا</span>
+        </a>
+      </div>
+
+      <!-- 6. Categories Section (CategoriesSection in Flutter) -->
+      <div class="show-more-header">
+        <h3>الأقسام</h3>
+        <a href="/products/" class="show-more-btn" style="text-decoration: none; color: inherit;">عرض المزيد ❯</a>
+      </div>
+      <div class="flutter-categories-scroll-row" id="homeCategoriesSlider">
+        <!-- Injected via JS: Cards matching Flutter _buildCategoryCard -->
+      </div>
+
+      <!-- 7. Companies Section (HomeCompaniesSection in Flutter) -->
+      <div class="show-more-header">
+        <h3>الشركات</h3>
+        <a href="/products/" class="show-more-btn" style="text-decoration: none; color: inherit;">عرض المزيد ❯</a>
+      </div>
+      <div class="companies-scroll" id="homeCompaniesScroll">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- 8. Best Seller Tools (BestSellerTools in Flutter) -->
+      <div class="show-more-header">
+        <h3>المنتجات الأكثر مبيعاً</h3>
+        <a href="/products/" class="show-more-btn" style="text-decoration: none; color: inherit;">عرض المزيد ❯</a>
+      </div>
+      <div class="flutter-products-scroll-row" id="homeBestSellersGrid">
+        <!-- Injected via JS: Cards matching Flutter ToolRecentlyAddedCard -->
+      </div>
+
+      <!-- 9. Tools Added Recently (ToolsAddedRecently in Flutter) -->
+      <div class="show-more-header">
+        <h3>أدوات تم إضافتها مؤخراً</h3>
+        <a href="/products/" class="show-more-btn" style="text-decoration: none; color: inherit;">عرض المزيد ❯</a>
+      </div>
+      <div class="products-grid" id="homeRecentToolsGrid">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- 10. Posts & Offers (PostsMostLikes in Flutter) -->
+      <div class="show-more-header">
+        <h3>العروض الأكثر إعجاباً</h3>
+        <a href="/products/" class="show-more-btn" style="text-decoration: none; color: inherit;">عرض المزيد ❯</a>
+      </div>
+      <div class="products-grid" id="homePostsGrid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-bottom: 40px;">
+        <!-- Injected via JS -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       VIEW 2: CATEGORIES & CATALOG (الأقسام والمواد)
+       ========================================================================== -->
+  <main class="app-view" id="view-categories">
+    <div class="container" style="padding-top: 16px;">
+
+      <!-- Category Navigation Breadcrumb & Back Button -->
+      <div id="categoryBreadcrumbBar" style="display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1.5px solid var(--border-color); border-radius: var(--radius-lg); padding: 12px 18px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
+        <div id="categoryBreadcrumbPath" style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--primary); font-size: 15px; flex-wrap: wrap;">
+          <i class="fa-solid fa-layer-group" style="color: var(--primary);"></i>
+          <span id="breadcrumbRoot" style="cursor: pointer; text-decoration: underline;">الأقسام الرئيسية</span>
+          <span id="breadcrumbSeparator" style="display: none; color: var(--text-muted); font-size: 13px;">❮</span>
+          <span id="breadcrumbMainCat" style="display: none; color: var(--primary); cursor: pointer;"></span>
+          <span id="breadcrumbSubSeparator" style="display: none; color: var(--text-muted); font-size: 13px;">❮</span>
+          <span id="breadcrumbSubCat" style="display: none; color: #10b981;"></span>
+        </div>
+        <button id="categoryBackToMainBtn" class="btn-secondary" style="display: none; font-size: 12.5px; padding: 6px 14px; gap: 6px; align-items: center;">
+          <i class="fa-solid fa-arrow-right"></i>
+          <span>العودة للأقسام</span>
+        </button>
+      </div>
+
+      <!-- 1. Main Categories Grid Section (Level 1) -->
+      <div id="mainCategoriesSection">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <div>
+            <h3 style="font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 4px;">🗂️ الأقسام وفئات المواد</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin: 0;">اضغط على أي قسم لعرض الأقسام الفرعية ومواد البناء المتخصصة</p>
+          </div>
+        </div>
+        <div id="mainCategoriesGrid" class="main-categories-grid">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+      <!-- 2. Subcategories Grid Section (Level 2 - Matching SubcategoriesView in Flutter) -->
+      <div id="subCategoriesSection" style="display: none; margin-bottom: 26px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h3 id="currentMainCatTitle" style="font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 4px;">الأقسام الفرعية</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin: 0;">اختر القسم الفرعي لتصفح المواد والمستلزمات الخاصة به</p>
+          </div>
+          <button id="viewAllInMainCatBtn" class="btn-primary" style="font-size: 13px; padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <span>عرض كل مواد هذا القسم</span>
+          </button>
+        </div>
+        <div id="subCategoriesGrid" class="sub-categories-grid">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+      <!-- 3. Controls, Search & Filter -->
+      <div class="catalog-controls" style="background: #fff; padding: 16px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); margin-bottom: 20px;">
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+          <div style="flex: 1; min-width: 240px; position: relative;">
+            <input type="text" id="catalogSearchInput" class="form-control" placeholder="🔍 ابحث بالاسم، الماركة، أو القسم (مثال: عازل، سيليكون)..." />
+          </div>
+          <select id="catalogCompanyFilter" class="form-control" style="width: auto; min-width: 180px;">
+            <option value="">جميع الشركات / الماركات</option>
+          </select>
+          <select id="catalogSortSelect" class="form-control" style="width: auto; min-width: 160px;">
+            <option value="default">الترتيب الافتراضي</option>
+            <option value="best_seller">الأكثر طلباً 🔥</option>
+            <option value="price_low">السعر: الأقل أولاً</option>
+            <option value="price_high">السعر: الأعلى أولاً</option>
+            <option value="newest">أحدث المواد المضافة</option>
+          </select>
+        </div>
+
+        <!-- Filter Category Pills (Scrollable chips) -->
+        <div class="categories-chips-scroll" id="catalogCategoriesPills">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 id="catalogHeaderTitle" style="font-size: 18px; font-weight: 700; color: var(--primary);">كافة مواد وأدوات البناء المتاحة</h3>
+        <span id="catalogResultsCount" style="font-size: 13px; color: var(--text-muted);"></span>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="catalogProductsGrid" style="margin-bottom: 50px;">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       VIEW 3: CART (السلة)
+       ========================================================================== -->
+  <main class="app-view" id="view-cart">
+    <div class="container" style="max-width: 760px; padding-top: 20px; margin-bottom: 60px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+        <h2 style="font-size: 22px; font-weight: 700; color: var(--primary);">🛒 سلة المشتريات</h2>
+      </div>
+
+      <div id="cartPageItemsList">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Cart Summary -->
+      <div style="background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; margin-top: 20px;">
+        <div style="display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); margin-bottom: 8px;">
+          <span>المجموع الفرعي:</span>
+          <span id="cartPageSubtotal">0.00 ر.س</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; color: var(--primary); padding-top: 12px; border-top: 1px dashed var(--border-color); margin-bottom: 20px;">
+          <span>المجموع الإجمالي:</span>
+          <span id="cartPageGrandTotal">0.00 ر.س</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <button class="btn-primary" id="cartPageCheckoutBtn" style="padding: 13px; font-size: 15px; width: 100%;">
+            💳 تأكيد الطلب وتحديد موقع التوصيل
+          </button>
+          <button class="btn-whatsapp" id="cartPageWhatsAppBtn" style="justify-content: center; padding: 12px; width: 100%;">
+            💬 طلب فوري ومباشر عبر واتساب
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       VIEW 4: ORDERS (طلباتي - تتبع الطلبات)
+       ========================================================================== -->
+  <main class="app-view" id="view-orders">
+    <div class="container" style="max-width: 760px; padding-top: 20px; margin-bottom: 60px;">
+      <h2 style="font-size: 22px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">📦 طلباتي وتتبع الشحن</h2>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+        يمكنك تتبع حالة طلباتك الحالية والسابقة فورياً عبر إدخال رقم جوالك المسجل.
+      </p>
+
+      <div style="display: flex; gap: 10px; margin-bottom: 24px;">
+        <input type="tel" id="myOrdersPhoneInput" class="form-control" placeholder="أدخل رقم الجوال المستخدم في الطلب (مثال: 05xxxxxxxx)" style="direction: ltr; text-align: right;" />
+        <button class="btn-primary" id="myOrdersSearchBtn" style="white-space: nowrap;">استعلام</button>
+      </div>
+
+      <div id="myOrdersContainer">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       VIEW 5: SETTINGS (الإعدادات - Flutter SettingView Replica)
+       ========================================================================== -->
+  <main class="app-view" id="view-settings">
+    <div class="container" style="max-width: 680px; padding-top: 10px; margin-bottom: 60px;">
+
+      <!-- Flutter Settings Curved Hero Header (SettingsAppBar in Flutter) -->
+      <div class="flutter-settings-header">
+        <div class="ambient-circle-1"></div>
+        <div class="settings-avatar-circle">
+          <img src="/assets/images/logo.png" alt="الشاطري" onerror="this.src='/assets/images/profile.png'" />
+        </div>
+        <h2 style="font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 3px;">الشاطري لمواد البناء</h2>
+        <p style="font-size: 13px; color: rgba(255,255,255,0.85); margin: 0;">شركة علي الشاطري التجارية — المنصة الرسمية</p>
+      </div>
+
+      <!-- App Info & Legal Tiles -->
+      <div class="settings-section-card">
+        <div class="list-tile-setting" onclick="alert('الشاطري لمواد البناء والعوازل - الإصدار الموحد 3.4.11+15');">
+          <div class="tile-leading">
+            <div class="tile-icon-box">ℹ️</div>
+            <div class="tile-title">عن التطبيق والمنصة</div>
+          </div>
+          <div class="tile-trailing">❯</div>
+        </div>
+
+        <div class="list-tile-setting" onclick="document.querySelector('[data-view=orders]').click();">
+          <div class="tile-leading">
+            <div class="tile-icon-box">📄</div>
+            <div class="tile-title">سجل طلباتي ومشترياتي</div>
+          </div>
+          <div class="tile-trailing">❯</div>
+        </div>
+
+        <div class="list-tile-setting" onclick="document.getElementById('companyInfoModal').classList.add('open');">
+          <div class="tile-leading">
+            <div class="tile-icon-box">🏢</div>
+            <div class="tile-title">عن شركة علي الشاطري التجارية</div>
+          </div>
+          <div class="tile-trailing">❯</div>
+        </div>
+
+        <div class="list-tile-setting" onclick="document.getElementById('bankDetailsModal').classList.add('open');">
+          <div class="tile-leading">
+            <div class="tile-icon-box">🏦</div>
+            <div class="tile-title">الحسابات البنكية والسجل التجاري</div>
+          </div>
+          <div class="tile-trailing">❯</div>
+        </div>
+
+        <div class="list-tile-setting" onclick="document.getElementById('privacyModal').classList.add('open');">
+          <div class="tile-leading">
+            <div class="tile-icon-box">🔒</div>
+            <div class="tile-title">سياسة الخصوصية وشروط الخدمة</div>
+          </div>
+          <div class="tile-trailing">❯</div>
+        </div>
+
+        <div class="list-tile-setting" onclick="window.open('https://wa.me/966573166318?text=مرحباً%20إدارة%20الشاطري', '_blank');">
+          <div class="tile-leading">
+            <div class="tile-icon-box">💬</div>
+            <div class="tile-title">تواصل مع إدارة الشاطري مباشرة</div>
+          </div>
+          <div class="tile-trailing">❯</div>
+        </div>
+
+        <!-- Direct Admin Dashboard Link Tile -->
+        <div class="list-tile-setting" id="settingAdminTile" onclick="openAdminDashboard();" style="border: 1.5px dashed #01417E; background: rgba(1, 65, 126, 0.05); margin-top: 10px;">
+          <div class="tile-leading">
+            <div class="tile-icon-box" style="background: #01417E; color: #fff;">👑</div>
+            <div>
+              <div class="tile-title" style="font-weight: 700; color: #01417E;">لوحة التحكم والإدارة</div>
+              <div style="font-size: 11px; color: #64748b; margin-top: 2px;">الرابط المباشر: shatiri-sa.web.app/admin</div>
+            </div>
+          </div>
+          <div class="tile-trailing" style="color: #01417E; font-weight: 700;">دخول ❯</div>
+        </div>
+      </div>
+
+      <!-- App Download Card -->
+      <div style="background: linear-gradient(135deg, #013465, #0166c2); color: #fff; padding: 24px; border-radius: var(--radius-xl); text-align: center;">
+        <h3 style="font-size: 18px; margin-bottom: 8px;">حمّل تطبيق الشاطري على هاتفك</h3>
+        <p style="font-size: 13px; opacity: 0.9; margin-bottom: 18px;">متوفر مجاناً على متجر تطبيقات أبل وأندرويد</p>
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <a href="https://apps.apple.com/sa/app/%D8%A7%D9%84%D8%B4%D8%A7%D8%B7%D8%B1%D9%8A-%D9%84%D9%85%D9%88%D8%A7%D8%AF-%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1/id6758062056" target="_blank" class="btn-primary" style="background: #fff; color: var(--primary); font-size: 13px;">
+            🍏 App Store (iOS)
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.app.building_materials" target="_blank" class="btn-primary" style="background: #fff; color: var(--primary); font-size: 13px;">
+            🤖 Google Play
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       VIEW 6: UNIFIED ADMIN DASHBOARD (لوحة التحكم الموحدة)
+       ========================================================================== -->
+  <main class="app-view" id="view-admin">
+    <div class="container" style="padding-top: 20px; margin-bottom: 60px;">
+      <div class="admin-dashboard-container">
+
+        <!-- Admin Top Banner -->
+        <div class="admin-top-bar">
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <span style="font-size: 24px;">👑</span>
+            <div>
+              <h2 style="font-size: 18px; font-weight: 700; margin: 0;">لوحة تحكم إدارة الشاطري لمواد البناء</h2>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #94a3b8; margin-top: 2px;">
+                <span>قاعدة بيانات Firebase المشتركة مع التطبيق</span>
+                <span class="admin-conn-status" id="adminConnStatus" title="حالة الاتصال بالخادم">
+                  <span class="conn-dot online"></span>
+                  <span id="adminConnStatusText">متصل (Realtime)</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <!-- Notifications Bell Icon with Badge -->
+            <div class="admin-notif-wrapper" style="position: relative;">
+              <button type="button" class="admin-notif-bell-btn" id="adminNotifBellBtn" title="تنبيهات وإشعارات الطلبات">
+                <i class="fa-solid fa-bell"></i>
+                <span class="admin-notif-badge" id="adminNotifBadge" style="display: none;">0</span>
+              </button>
+
+              <!-- Notifications Dropdown Popup -->
+              <div class="admin-notif-dropdown" id="adminNotifDropdown">
+                <div class="notif-dropdown-header">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 16px;">🔔</span>
+                    <strong>تنبيهات الطلبات</strong>
+                    <span class="notif-unread-count-pill" id="notifDropdownUnreadCount">0 جديد</span>
+                  </div>
+                  <div style="display: flex; gap: 6px;">
+                    <button type="button" class="notif-action-btn" id="markAllNotifsReadBtn" title="تحديد الكل كمقروء">
+                      <i class="fa-solid fa-check-double"></i>
+                    </button>
+                    <button type="button" class="notif-action-btn" id="clearNotifsBtn" title="مسح السجل">
+                      <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="notif-dropdown-list" id="adminNotifList">
+                  <div class="notif-empty-state">
+                    <i class="fa-regular fa-bell-slash"></i>
+                    <p>لا توجد تنبيهات جديدة حالياً</p>
+                  </div>
+                </div>
+                <div class="notif-dropdown-footer">
+                  <button type="button" id="notifViewAllTabBtn" class="notif-view-all-link">
+                    عرض سجل الإشعارات الكامل ❯
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-secondary" id="adminBackToStoreBtn" style="font-size: 13px; background: #334155; color: #fff; border: none;">
+              🏪 العودة للمتجر
+            </button>
+            <button class="btn-danger" id="adminLogoutBtn" style="font-size: 13px;">
+              🚪 تسجيل خروج
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <div class="admin-nav-tabs">
+          <button class="admin-tab-btn active" data-admin-tab="overview">📊 الإحصائيات العامة</button>
+          <button class="admin-tab-btn" data-admin-tab="tools">📦 إدارة المنتجات والأدوات</button>
+          <button class="admin-tab-btn" data-admin-tab="orders">
+            🛍️ إدارة الطلبات الواردة
+            <span class="admin-tab-badge" id="adminOrdersTabBadge" style="display: none;">0</span>
+          </button>
+          <button class="admin-tab-btn" data-admin-tab="categories">🗂️ إدارة الأقسام</button>
+          <button class="admin-tab-btn" data-admin-tab="posts">📢 إدارة العروض</button>
+          <button class="admin-tab-btn" data-admin-tab="companies">🏢 إدارة الشركات</button>
+          <button class="admin-tab-btn" data-admin-tab="notifications">
+            🔔 سجل التنبيهات
+            <span class="admin-tab-badge red" id="adminNotifsTabBadge" style="display: none;">0</span>
+          </button>
+        </div>
+
+        <div class="admin-body">
+
+          <!-- 1. Overview Tab -->
+          <div class="admin-tab-section" id="admin-sec-overview">
+            <div class="admin-section-search-bar" style="margin-bottom: 18px;">
+              <div class="admin-search-box">
+                <span class="admin-search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" id="adminSearchOverview" class="admin-search-input" placeholder="🔍 بحث سريع في المنتجات، الطلبات، أو الأقسام..." />
+                <button type="button" class="admin-search-clear" id="adminClearOverview" style="display: none;">✕</button>
+              </div>
+              <div class="admin-search-results-info" id="adminResultsOverview" style="display: none;"></div>
+            </div>
+
+            <div class="admin-stats-grid">
+              <div class="stat-widget">
+                <div class="stat-widget-icon">📦</div>
+                <div>
+                  <div class="stat-widget-val" id="adminStatTotalTools">0</div>
+                  <div class="stat-widget-label">إجمالي المنتجات</div>
+                </div>
+              </div>
+              <div class="stat-widget">
+                <div class="stat-widget-icon">🛍️</div>
+                <div>
+                  <div class="stat-widget-val" id="adminStatTotalOrders">0</div>
+                  <div class="stat-widget-label">إجمالي الطلبات</div>
+                </div>
+              </div>
+              <div class="stat-widget">
+                <div class="stat-widget-icon" style="background: #fef3c7; color: #b45309;">⏳</div>
+                <div>
+                  <div class="stat-widget-val" id="adminStatPendingOrders">0</div>
+                  <div class="stat-widget-label">طلبات بانتظار التأكيد</div>
+                </div>
+              </div>
+              <div class="stat-widget">
+                <div class="stat-widget-icon">🗂️</div>
+                <div>
+                  <div class="stat-widget-val" id="adminStatTotalCats">0</div>
+                  <div class="stat-widget-label">إجمالي الأقسام</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background: var(--bg-page); padding: 18px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); font-size: 14px; line-height: 1.8;">
+              <h4 style="font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">ملاحظة هامة للمدير:</h4>
+              <p>أي إضافة أو تعديل أو حذف تقوم به في لوحة التحكم هنا يتم تحديثه فورياً في <strong>قاعدة بيانات التطبيق الحية</strong>، وبالتالي يظهر التغيير مباشرة لكافة مستخدمي تطبيق الهواتف (Android و iPhone) ولزوار الموقع في نفس اللحظة.</p>
+            </div>
+          </div>
+
+          <!-- 2. Tools Tab -->
+          <div class="admin-tab-section" id="admin-sec-tools" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+              <h3 style="font-size: 18px; font-weight: 700; color: var(--primary); margin: 0;">قائمة منتجات ومواد البناء</h3>
+              <button class="btn-primary" id="adminAddToolBtn">➕ إضافة منتج جديد</button>
+            </div>
+
+            <!-- Tools Search Bar -->
+            <div class="admin-section-search-bar" style="margin-bottom: 16px;">
+              <div class="admin-search-box">
+                <span class="admin-search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" id="adminSearchTools" class="admin-search-input" placeholder="🔍 ابحث في المنتجات بالاسم، معرّف المنتج (ID)، الشركة، أو القسم..." />
+                <button type="button" class="admin-search-clear" id="adminClearTools" style="display: none;">✕</button>
+              </div>
+              <div class="admin-search-results-info" id="adminResultsTools"></div>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>المنتج</th>
+                    <th>القسم / الأقسام</th>
+                    <th>السعر</th>
+                    <th>الكمية</th>
+                    <th>الأكثر طلباً</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="adminToolsTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3. Orders Tab -->
+          <div class="admin-tab-section" id="admin-sec-orders" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+              <h3 style="font-size: 18px; font-weight: 700; color: var(--primary); margin: 0;">إدارة الطلبات ومتابعة التوصيل</h3>
+            </div>
+
+            <!-- Orders Search Bar -->
+            <div class="admin-section-search-bar" style="margin-bottom: 16px;">
+              <div class="admin-search-box">
+                <span class="admin-search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" id="adminSearchOrders" class="admin-search-input" placeholder="🔍 ابحث في الطلبات برقم الطلب، اسم العميل، الجوال، العنوان، أو الحالة..." />
+                <button type="button" class="admin-search-clear" id="adminClearOrders" style="display: none;">✕</button>
+              </div>
+              <div class="admin-search-results-info" id="adminResultsOrders"></div>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>رقم الطلب والتاريخ</th>
+                    <th>العميل ورقم الجوال</th>
+                    <th>العناصر</th>
+                    <th>الإجمالي</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOrdersTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 4. Categories Tab -->
+          <div class="admin-tab-section" id="admin-sec-categories" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+              <h3 style="font-size: 18px; font-weight: 700; color: var(--primary); margin: 0;">أقسام وفئات المواد</h3>
+              <button class="btn-primary" id="adminAddCatBtn">➕ إضافة قسم جديد</button>
+            </div>
+
+            <!-- Categories Search Bar -->
+            <div class="admin-section-search-bar" style="margin-bottom: 16px;">
+              <div class="admin-search-box">
+                <span class="admin-search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" id="adminSearchCats" class="admin-search-input" placeholder="🔍 ابحث عن قسم بالاسم أو المعرّف..." />
+                <button type="button" class="admin-search-clear" id="adminClearCats" style="display: none;">✕</button>
+              </div>
+              <div class="admin-search-results-info" id="adminResultsCats"></div>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>اسم القسم</th>
+                    <th>الترتيب</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="adminCatsTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 5. Posts Tab -->
+          <div class="admin-tab-section" id="admin-sec-posts" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+              <h3 style="font-size: 18px; font-weight: 700; color: var(--primary); margin: 0;">العروض والمنشورات الإعلانية</h3>
+              <button class="btn-primary" id="adminAddPostBtn">➕ إضافة عرض جديد</button>
+            </div>
+
+            <!-- Posts Search Bar -->
+            <div class="admin-section-search-bar" style="margin-bottom: 16px;">
+              <div class="admin-search-box">
+                <span class="admin-search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" id="adminSearchPosts" class="admin-search-input" placeholder="🔍 ابحث في العروض بالوصف أو القسم..." />
+                <button type="button" class="admin-search-clear" id="adminClearPosts" style="display: none;">✕</button>
+              </div>
+              <div class="admin-search-results-info" id="adminResultsPosts"></div>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>الصورة</th>
+                    <th>الوصف</th>
+                    <th>حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="adminPostsTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 6. Companies Tab -->
+          <div class="admin-tab-section" id="admin-sec-companies" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+              <h3 style="font-size: 18px; font-weight: 700; color: var(--primary); margin: 0;">الشركات المصنعة والموردة</h3>
+              <button class="btn-primary" id="adminAddCompanyBtn">➕ إضافة شركة جديدة</button>
+            </div>
+
+            <!-- Companies Search Bar -->
+            <div class="admin-section-search-bar" style="margin-bottom: 16px;">
+              <div class="admin-search-box">
+                <span class="admin-search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" id="adminSearchCompanies" class="admin-search-input" placeholder="🔍 ابحث في الشركات بالاسم..." />
+                <button type="button" class="admin-search-clear" id="adminClearCompanies" style="display: none;">✕</button>
+              </div>
+              <div class="admin-search-results-info" id="adminResultsCompanies"></div>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>الشعار</th>
+                    <th>اسم الشركة</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="adminCompaniesTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 7. Notifications Tab -->
+          <div class="admin-tab-section" id="admin-sec-notifications" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+              <div>
+                <h3 style="font-size: 18px; font-weight: 700; color: var(--primary); margin: 0;">سجل تنبيهات وإشعارات الطلبات</h3>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">تنبيهات فورية عند وصول طلبات جديدة أو تحديث حالاتها</div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-secondary" id="notifSecMarkAllReadBtn" style="font-size: 13px;">✓ تحديد الكل كمقروء</button>
+                <button class="btn-danger" id="notifSecClearBtn" style="font-size: 13px;">🗑️ مسح السجل</button>
+              </div>
+            </div>
+
+            <!-- Notifications Search Bar -->
+            <div class="admin-section-search-bar" style="margin-bottom: 16px;">
+              <div class="admin-search-box">
+                <span class="admin-search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" id="adminSearchNotifs" class="admin-search-input" placeholder="🔍 ابحث في الإشعارات برقم الطلب، النص، أو الحدث..." />
+                <button type="button" class="admin-search-clear" id="adminClearNotifs" style="display: none;">✕</button>
+              </div>
+              <div class="admin-search-results-info" id="adminResultsNotifs"></div>
+            </div>
+
+            <div class="notif-history-container" id="adminNotifHistoryList">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       MOBILE BOTTOM NAVIGATION BAR (Flutter NavigationBarContent Replica)
+       ========================================================================== -->
+  <nav class="mobile-bottom-nav">
+    <div class="bottom-nav-tab active" data-view="home">
+      <span class="tab-icon"><i class="fa-solid fa-house"></i></span>
+      <span>الرئيسية</span>
+    </div>
+    <div class="bottom-nav-tab" data-view="categories">
+      <span class="tab-icon"><i class="fa-solid fa-layer-group"></i></span>
+      <span>الأقسام</span>
+    </div>
+    <div class="bottom-nav-tab" data-view="cart">
+      <span class="tab-icon"><i class="fa-solid fa-cart-shopping"></i></span>
+      <span class="bottom-nav-badge" style="display: none;">0</span>
+      <span>السلة</span>
+    </div>
+    <div class="bottom-nav-tab" data-view="orders">
+      <span class="tab-icon"><i class="fa-solid fa-receipt"></i></span>
+      <span>طلباتي</span>
+    </div>
+    <div class="bottom-nav-tab" data-view="settings">
+      <span class="tab-icon"><i class="fa-solid fa-gear"></i></span>
+      <span>الإعدادات</span>
+    </div>
+  </nav>
+
+  <!-- Floating Action Button (WhatsApp) -->
+  <a href="https://wa.me/966573166318?text=مرحباً%20الشاطري%20لمواد%20البناء،%20أود%20الاستفسار" target="_blank" class="fab-btn whatsapp" style="position: fixed; bottom: 84px; left: 20px; z-index: 99; width: 52px; height: 52px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 4px 16px rgba(37,211,102,0.4);" title="تواصل مباشر عبر واتساب">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- ==========================================================================
+       MODALS & DIALOGS
+       ========================================================================== -->
+  <!-- 1. Admin Login Passcode Modal -->
+  <div class="modal-backdrop" id="adminLoginModalBackdrop">
+    <div class="modal-box" style="max-width: 420px; padding: 24px;">
+      <span class="modal-close">✕</span>
+      <div style="text-align: center; margin-bottom: 18px;">
+        <div style="font-size: 40px; margin-bottom: 6px;">🔒</div>
+        <h3 style="font-size: 20px; font-weight: 700; color: var(--primary);">دخول لوحة تحكم المدير</h3>
+        <p style="font-size: 13px; color: var(--text-muted);">أدخل رمز المرور الإداري للوصول للوحة التحكم المشتركة</p>
+      </div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <input type="password" id="adminPasscodeInput" class="form-control" placeholder="رمز المرور (الافتراضي: shatiri2026)" required style="text-align: center; font-size: 16px; letter-spacing: 2px;" />
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; font-size: 13px; color: #475569;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;">
+            <input type="checkbox" id="adminRememberMe" checked style="width: 16px; height: 16px; accent-color: var(--primary);" />
+            <span>تذكر تسجيل الدخول على هذا الجهاز</span>
+          </label>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; font-weight: 700;">تسجيل الدخول للوحة التحكم</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Admin Add / Edit Tool Modal -->
+  <div class="modal-backdrop" id="adminToolModalBackdrop">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 id="adminToolModalTitle" style="font-size: 18px; font-weight: 700; color: var(--primary);">إضافة منتج جديد</h3>
+        <span class="modal-close">✕</span>
+      </div>
+      <div class="modal-body">
+        <form id="adminToolForm">
+          <!-- Smart App Product Selector to prevent duplicates -->
+          <div class="form-group" id="toolFormExistingSelectGroup" style="display: none; background: #eff6ff; border: 1.5px solid #01417E; border-radius: 12px; padding: 12px; margin-bottom: 14px;">
+            <label style="font-weight: 700; color: #01417E; font-size: 13px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+              <span>📱 اختيار صنف موجود في التطبيق لنشره على الموقع:</span>
+              <span style="font-size: 11px; color: #16a34a; font-weight: 600;">(يمنع تكراره في التطبيق ✅)</span>
+            </label>
+            <select id="toolFormExistingSelect" class="form-control" style="font-size: 13px; background: #fff;">
+              <option value="">-- أو ادخل بيانات صنف جديد تماماً بالأسفل --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>اسم المادة أو الأداة *</label>
+            <input type="text" id="toolFormName" class="form-control" required placeholder="مثال: عازل مائي دراي سيل" autocomplete="off" />
+            <div id="toolNameMatchNotice" style="display: none; margin-top: 6px; padding: 8px 12px; border-radius: 8px; font-size: 12px; line-height: 1.4;"></div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label>سعر البيع (ر.س) *</label>
+              <input type="number" step="0.01" id="toolFormPrice" class="form-control" required placeholder="45.00" />
+            </div>
+            <div class="form-group">
+              <label>سعر التكلفة (اختياري)</label>
+              <input type="number" step="0.01" id="toolFormCost" class="form-control" placeholder="30.00" />
+            </div>
+            <div class="form-group">
+              <label>الكمية المتاحة 📦</label>
+              <input type="number" min="0" step="1" id="toolFormQuantity" class="form-control" placeholder="0 = غير محدد" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>القسم الرئيسي *</label>
+            <select id="toolFormCategory" class="form-control" required></select>
+          </div>
+
+          <div class="form-group">
+            <label>أقسام إضافية (يمكن اختيار أكثر من قسم) 🏷️</label>
+            <div id="toolFormExtraCategories" style="
+              max-height: 150px;
+              overflow-y: auto;
+              border: 1px solid #dde3ed;
+              border-radius: 8px;
+              padding: 8px 12px;
+              display: flex;
+              flex-direction: column;
+              gap: 6px;
+              background: #f8fafc;
+            "></div>
+            <small style="color: var(--text-muted); font-size: 12px; margin-top: 4px; display: block;">
+              اختر الأقسام التي يظهر فيها هذا المنتج (غير القسم الرئيسي)
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label>وصف وتفاصيل المنتج 📝</label>
+            <textarea id="toolFormDescription" class="form-control" rows="3" placeholder="أدخل مواصفات المنتج، استخداماته، ومميزاته بالتفصيل..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>الشركة / الماركة 🏢</label>
+            <select id="toolFormCompany" class="form-control">
+              <option value="">-- بدون تحديد شركة --</option>
+            </select>
+            <input type="text" id="toolFormCompanyCustom" class="form-control" placeholder="اكتب اسم الشركة أو الماركة الجديدة..." style="display: none; margin-top: 8px;" />
+          </div>
+
+          <div class="form-group">
+            <label style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span>صورة المنتج 📷</span>
+              <span id="toolImageUploadStatus" style="font-size: 12px; color: var(--primary); font-weight: 600;"></span>
+            </label>
+            
+            <!-- File Upload Drop / Button Area -->
+            <div id="toolImageDropArea" style="
+              border: 2px dashed #01417E;
+              border-radius: 14px;
+              padding: 16px;
+              text-align: center;
+              background: #f0f7ff;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              margin-bottom: 8px;
+            ">
+              <input type="file" id="toolFormFileInput" accept="image/*" style="display: none;" />
+              <div id="toolImagePrompt">
+                <div style="font-size: 32px; margin-bottom: 4px;">📸</div>
+                <div style="font-size: 14px; font-weight: 700; color: #01417E;">اضغط لاختيار صورة من جهازك أو الكاميرا</div>
+                <div style="font-size: 11.5px; color: #64748b; margin-top: 3px;">يتم رفع الصورة تلقائياً ومزامنتها مع تطبيق الهواتف</div>
+              </div>
+              
+              <!-- Preview thumbnail -->
+              <div id="toolImagePreviewContainer" style="display: none; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;">
+                <img id="toolImagePreviewImg" src="" alt="معاينة الصورة" style="max-height: 130px; max-width: 100%; border-radius: 12px; border: 1.5px solid #cbd5e1; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.08);" />
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <button type="button" id="toolImageChangeBtn" class="btn-secondary" style="font-size: 12px; padding: 6px 12px;">تغيير الصورة 🔄</button>
+                  <button type="button" id="toolImageRemoveBtn" class="btn-danger" style="font-size: 12px; padding: 6px 12px;">حذف ✕</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional direct URL fallback -->
+            <details style="font-size: 12px; color: #64748b; margin-top: 4px;">
+              <summary style="cursor: pointer; padding: 3px 0;">أو أدخل رابط صورة مباشر (URL)</summary>
+              <input type="url" id="toolFormImageUrl" class="form-control" style="margin-top: 6px; font-size: 12.5px;" placeholder="https://firebasestorage... أو /assets/images/logo.png" />
+            </details>
+          </div>
+
+          <div class="form-group" style="display: flex; align-items: center; gap: 8px; margin-top: 10px;">
+            <input type="checkbox" id="toolFormBestSeller" style="width: 18px; height: 18px;" />
+            <label for="toolFormBestSeller" style="margin: 0; cursor: pointer;">تحديد كـ "الأكثر طلباً / الأكثر مبيعاً" 🔥</label>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; margin-top: 16px;">حفظ المنتج</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Admin Add / Edit Category Modal -->
+  <div class="modal-backdrop" id="adminCatModalBackdrop">
+    <div class="modal-box" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 style="font-size: 18px; font-weight: 700; color: var(--primary);">بيانات القسم</h3>
+        <span class="modal-close">✕</span>
+      </div>
+      <div class="modal-body">
+        <form id="adminCatForm">
+          <div class="form-group">
+            <label>اسم القسم *</label>
+            <input type="text" id="catFormName" class="form-control" required placeholder="مثال: عوازل مائية وحرارية" />
+          </div>
+          <div class="form-group">
+            <label style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span>صورة القسم 📁</span>
+              <span id="catImageUploadStatus" style="font-size: 12px; color: var(--primary); font-weight: 600;"></span>
+            </label>
+            <input type="file" id="catFormFileInput" accept="image/*" style="display: none;" />
+            <div id="catImageDropArea" style="
+              border: 1.5px dashed #01417E; border-radius: 10px; padding: 12px; text-align: center;
+              background: #f0f7ff; cursor: pointer; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #01417E;
+            ">
+              📷 اضغط لاختيار صورة من جهازك
+            </div>
+            <input type="text" id="catFormImage" class="form-control" placeholder="رابط صورة القسم" />
+          </div>
+          <div class="form-group">
+            <label>الترتيب (الأولوية)</label>
+            <input type="number" id="catFormOrder" class="form-control" value="1" />
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;">حفظ القسم</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Admin Order Action Modal -->
+  <div class="modal-backdrop" id="adminOrderModalBackdrop">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 id="orderActionTitle" style="font-size: 18px; font-weight: 700; color: var(--primary);">إدارة الطلب</h3>
+        <span class="modal-close">✕</span>
+      </div>
+      <div class="modal-body">
+        <div id="orderActionCustomer" style="font-weight: 600; color: var(--text-muted); margin-bottom: 16px;"></div>
+        <form id="adminOrderActionForm">
+          <div class="form-group">
+            <label>حالة الطلب الحالية:</label>
+            <select id="orderActionStatusSelect" class="form-control">
+              <option value="pending">قيد الانتظار ⏳</option>
+              <option value="confirmed">تأكيد الطلب والتجهيز ✅</option>
+              <option value="delivered">تم التوصيل بنجاح 🚚</option>
+              <option value="cancelled">إلغاء / رفض الطلب ❌</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>ملاحظة التأكيد (تظهر للعميل في حالة التأكيد):</label>
+            <input type="text" id="orderActionNote" class="form-control" placeholder="مثال: تم تجهيز طلبك وسيصلك غداً صباحاً" />
+          </div>
+
+          <div class="form-group">
+            <label>سبب الرفض (في حالة الإلغاء):</label>
+            <input type="text" id="orderActionReason" class="form-control" placeholder="مثال: المادة غير متوفرة حالياً" />
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;">حفظ وتحديث الحالة في Firebase</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.1 Admin Add Company Modal -->
+  <div class="modal-backdrop" id="adminCompanyModalBackdrop">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 style="font-size: 18px; font-weight: 700; color: var(--primary);">إضافة شركة / ماركة جديدة</h3>
+        <span class="modal-close">✕</span>
+      </div>
+      <div class="modal-body">
+        <form id="adminCompanyForm">
+          <div class="form-group">
+            <label>اسم الشركة أو الماركة *</label>
+            <input type="text" id="companyFormName" class="form-control" required placeholder="مثال: سافيتو، جوتن، سيكا..." />
+          </div>
+          <div class="form-group">
+            <label style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span>شعار الشركة أو المصنع 📁</span>
+              <span id="companyImageUploadStatus" style="font-size: 12px; color: var(--primary); font-weight: 600;"></span>
+            </label>
+            <input type="file" id="companyFormFileInput" accept="image/*" style="display: none;" />
+            <div id="companyImageDropArea" style="
+              border: 1.5px dashed #01417E; border-radius: 10px; padding: 12px; text-align: center;
+              background: #f0f7ff; cursor: pointer; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #01417E;
+            ">
+              📷 اضغط لاختيار شعار الشركة من جهازك
+            </div>
+            <input type="text" id="companyFormImage" class="form-control" placeholder="أو أدخل رابط صورة الشعار مباشرة" />
+          </div>
+          <div class="form-group">
+            <label>الترتيب (الأولوية في الظهور)</label>
+            <input type="number" id="companyFormOrder" class="form-control" value="1" />
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;">حفظ الشركة في النظام</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.2 Admin Add Post / Offer Modal -->
+  <div class="modal-backdrop" id="adminPostModalBackdrop">
+    <div class="modal-box" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 style="font-size: 18px; font-weight: 700; color: var(--primary);">إضافة عرض أو منشور إعلاني جديد</h3>
+        <span class="modal-close">✕</span>
+      </div>
+      <div class="modal-body">
+        <form id="adminPostForm">
+          <div class="form-group">
+            <label>تفاصيل ووصف العرض *</label>
+            <textarea id="postFormDescription" class="form-control" rows="3" required placeholder="اكتب تفاصيل العرض والخصم ومواصفات المادة..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>القسم المرتبط بالعرض</label>
+            <select id="postFormCategory" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span>صورة أو بانر العرض 📸 *</span>
+              <span id="postImageUploadStatus" style="font-size: 12px; color: var(--primary); font-weight: 600;"></span>
+            </label>
+            <input type="file" id="postFormFileInput" accept="image/*" style="display: none;" />
+            <div id="postImageDropArea" style="
+              border: 1.5px dashed #01417E; border-radius: 10px; padding: 12px; text-align: center;
+              background: #f0f7ff; cursor: pointer; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #01417E;
+            ">
+              📷 اضغط لاختيار صورة العرض من جهازك
+            </div>
+            <input type="text" id="postFormImageUrl" class="form-control" placeholder="أو أدخل رابط صورة العرض" />
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;">نشر العرض في المتجر والتطبيق</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Product Detail Modal -->
+  <div class="modal-backdrop" id="productModalBackdrop">
+    <div class="modal-box" style="max-width: 680px;">
+      <span class="modal-close">✕</span>
+      <div id="productModalContent">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModalBackdrop">
+    <div class="modal-box" style="max-width: 480px; padding: 24px;">
+      <span class="modal-close">✕</span>
+      <h3 style="font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">📦 تأكيد طلب الشراء</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">املأ بياناتك وسيتم تسجيل طلبك في نظام التطبيق فوراً والتواصل معك.</p>
+
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label>الاسم الكامل *</label>
+          <input type="text" id="custName" class="form-control" required placeholder="أدخل اسمك الكريم" />
+        </div>
+        <div class="form-group">
+          <label>رقم الجوال *</label>
+          <input type="tel" id="custPhone" class="form-control" required placeholder="05xxxxxxxx" style="direction: ltr; text-align: right;" />
+        </div>
+        <div class="form-group">
+          <label>المدينة / العنوان وموقع المشروع</label>
+          <input type="text" id="custAddress" class="form-control" placeholder="مثال: جدة، حي الحمدانية..." />
+        </div>
+        <div class="form-group">
+          <label>طريقة الدفع المفضلة</label>
+          <select id="paymentMethod" class="form-control">
+            <option value="cashOnDelivery">الدفع عند الاستلام</option>
+            <option value="bankTransfer">تحويل بنكي (الأهلي / الراجحي)</option>
+            <option value="pos">شبكة / مدى عند التوصيل</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ملاحظات خاصة</label>
+          <textarea id="custNotes" class="form-control" rows="2" placeholder="أي ملاحظات تخص التوصيل أو الأصناف"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; font-size: 15px;">✅ تأكيد وحفظ الطلب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. Bank Details Modal -->
+  <div class="modal-backdrop" id="bankDetailsModal">
+    <div class="modal-box" style="max-width: 500px; padding: 24px;">
+      <span class="modal-close">✕</span>
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 16px;">🏦 الحسابات البنكية الرسمية</h3>
+      
+      <div class="bank-card" style="margin-bottom: 14px; background: #f8fafc; padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+        <div style="font-weight: 700; color: var(--primary); margin-bottom: 4px;">البنك الأهلي السعودي (SNB)</div>
+        <div style="font-family: monospace; font-size: 13px; display: flex; justify-content: space-between; align-items: center;">
+          <span>SA8510000001400026446001</span>
+          <button class="btn-secondary copy-iban-btn" data-iban="SA8510000001400026446001" style="font-size: 11px; padding: 4px 8px;">نسخ</button>
+        </div>
+      </div>
+
+      <div class="bank-card" style="margin-bottom: 14px; background: #f8fafc; padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+        <div style="font-weight: 700; color: var(--primary); margin-bottom: 4px;">مصرف الراجحي (Al Rajhi Bank)</div>
+        <div style="font-family: monospace; font-size: 13px; display: flex; justify-content: space-between; align-items: center;">
+          <span>SA5180000598608016546127</span>
+          <button class="btn-secondary copy-iban-btn" data-iban="SA5180000598608016546127" style="font-size: 11px; padding: 4px 8px;">نسخ</button>
+        </div>
+      </div>
+
+      <div style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+        <div><strong>اسم المنشأة:</strong> شركة علي الشاطري التجارية</div>
+        <div><strong>السجل التجاري:</strong> 1234567890</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Company Info Modal -->
+  <div class="modal-backdrop" id="companyInfoModal">
+    <div class="modal-box" style="max-width: 500px; padding: 24px;">
+      <span class="modal-close">✕</span>
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 12px;">عن شركة علي الشاطري التجارية</h3>
+      <p style="font-size: 14px; line-height: 1.8; color: var(--text-main);">
+        شركة علي الشاطري التجارية بجدة متخصصة في تصنيع وتوريد مواد البناء والتشييد، مواد العوازل المائية والحرارية، الإيبوكسيات ومواد المعالجة، السباكة والكهرباء، والجبس بورد بجودة عالية وتوريد لكافة المشاريع والشركات في المملكة.
+      </p>
+    </div>
+  </div>
+
+  <!-- 9. Privacy Policy Modal -->
+  <div class="modal-backdrop" id="privacyModal">
+    <div class="modal-box" style="max-width: 500px; padding: 24px;">
+      <span class="modal-close">✕</span>
+      <h3 style="font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 12px;">سياسة الخصوصية وشروط الخدمة</h3>
+      <p style="font-size: 13px; line-height: 1.8; color: var(--text-muted);">
+        نلتزم في شركة علي الشاطري التجارية بحماية خصوصية عملائنا. جميع بيانات الطلبات والعناوين تُستخدم فقط لتنفيذ وتوصيل الطلبات وتقديم أفضل خدمة دعم لعملائنا.
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- =====================================================================
+       SITE FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <!-- Top Wave Decoration -->
+    <div class="footer-wave">
+      <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#01417E"/>
+      </svg>
+    </div>
+
+    <div class="footer-body">
+      <div class="container footer-grid">
+
+        <!-- Column 1: Brand & About -->
+        <div class="footer-col footer-brand">
+          <img src="/assets/images/logo.png" alt="شعار الشاطري" class="footer-logo" onerror="this.style.display='none'" />
+          <h2 class="footer-brand-name">الشاطري لمواد البناء</h2>
+          <p class="footer-tagline">شركة علي الشاطري التجارية — جدة، المملكة العربية السعودية</p>
+          <p class="footer-desc">
+            متخصصون في توريد مواد البناء والتشييد، العوازل المائية والحرارية، الإيبوكسيات، السباكة، الكهرباء، والجبس بورد لكافة المشاريع بأسعار الجملة والتجزئة.
+          </p>
+          <!-- Social Links -->
+          <div class="footer-socials">
+            <a href="https://wa.me/966573166318" target="_blank" class="social-btn whatsapp" title="واتساب">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.116 1.522 5.845L.057 23.486a.75.75 0 00.914.914l5.633-1.466A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.7-.49-5.262-1.35l-.372-.214-3.854 1.003 1.025-3.744-.232-.386A9.945 9.945 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            </a>
+            <a href="tel:+966573166318" class="social-btn phone" title="اتصل بنا">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+            </a>
+            <a href="mailto:najeebaslan2019@gmail.com" class="social-btn email" title="البريد الإلكتروني">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">روابط سريعة</h3>
+          <ul class="footer-links">
+            <li><a href="/" onclick="document.querySelector('[data-view=home]').click(); return false;">🏠 الرئيسية</a></li>
+            <li><a href="/products/">📦 دليل كافة المنتجات (767 منتج)</a></li>
+            <li><a href="#" onclick="document.querySelector('[data-view=categories]').click(); return false;">🗂️ الأقسام والمنتجات</a></li>
+            <li><a href="#" onclick="document.querySelector('[data-view=cart]').click(); return false;">🛒 سلة التسوق</a></li>
+            <li><a href="#" onclick="document.querySelector('[data-view=orders]').click(); return false;">📦 تتبع طلباتي</a></li>
+            <li><a href="#" onclick="document.getElementById('companyInfoModal').classList.add('open'); return false;">🏢 عن الشركة</a></li>
+            <li><a href="#" onclick="document.getElementById('privacyModal').classList.add('open'); return false;">📄 سياسة الخصوصية</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Services -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">خدماتنا</h3>
+          <ul class="footer-links">
+            <li><a href="#">🛡️ عوازل مائية وحرارية</a></li>
+            <li><a href="#">🔧 أدوات البناء والتشييد</a></li>
+            <li><a href="#">⚡ كهرباء وسباكة</a></li>
+            <li><a href="#">🎨 الإيبوكسيات ومواد المعالجة</a></li>
+            <li><a href="#">🏗️ جبس بورد وتشطيبات</a></li>
+            <li><a href="#">🚚 توصيل للمشاريع</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact & App -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">تواصل معنا</h3>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <span class="contact-icon">📍</span>
+              <span>جدة، المملكة العربية السعودية</span>
+            </div>
+            <div class="footer-contact-item">
+              <span class="contact-icon">📞</span>
+              <a href="tel:+966573166318">0573166318</a>
+            </div>
+            <div class="footer-contact-item">
+              <span class="contact-icon">💬</span>
+              <a href="https://wa.me/966573166318" target="_blank">واتساب العملاء</a>
+            </div>
+            <div class="footer-contact-item">
+              <span class="contact-icon">✉️</span>
+              <a href="mailto:najeebaslan2019@gmail.com">najeebaslan2019@gmail.com</a>
+            </div>
+          </div>
+
+          <!-- App Download Badges -->
+          <div class="footer-app-title">حمّل تطبيقنا</div>
+          <div class="footer-app-badges">
+            <a href="https://play.google.com/store/apps/details?id=com.app.building_materials" target="_blank" class="app-badge-btn android">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76a2 2 0 001.73-.22l10.59-6.1-2.87-2.87L3.18 23.76zM20.73 9.13L17.5 7.3l-3.25 3.25 3.25 3.25 3.26-1.84a2 2 0 000-2.83zM1.08.29a2 2 0 00-.08.57v22.28a2 2 0 00.08.57l.14.14L13.5 11.57v-.14L1.22.15.08.29zM14.91 12.98l2.59-2.59L4.91.17a2 2 0 00-1.73-.22l9.73 13.03z"/></svg>
+              Google Play
+            </a>
+            <a href="https://apps.apple.com/app/id6758062056" target="_blank" class="app-badge-btn ios">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              App Store
+            </a>
+          </div>
+        </div>
+
+      </div><!-- end .footer-grid -->
+    </div><!-- end .footer-body -->
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div class="footer-bottom-right">
+          <span>© 2025 شركة علي الشاطري التجارية. جميع الحقوق محفوظة.</span>
+        </div>
+        <div class="footer-bottom-center">
+          <img src="/assets/images/logo.png" alt="الشاطري" style="height: 24px; opacity: 0.7;" onerror="this.style.display='none'" />
+        </div>
+        <div class="footer-bottom-left">
+          <a href="/admin" onclick="openAdminDashboard(); return false;" style="color: #fde047; font-weight: 700;">👑 لوحة التحكم</a>
+          <span style="opacity: 0.4;">|</span>
+          <a href="#" onclick="document.getElementById('privacyModal').classList.add('open'); return false;">سياسة الخصوصية</a>
+          <span style="opacity: 0.4;">|</span>
+          <a href="#" onclick="document.getElementById('bankDetailsModal').classList.add('open'); return false;">الحسابات البنكية</a>
+          <span style="opacity: 0.4;">|</span>
+          <a href="https://wa.me/966573166318" target="_blank">تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/assets/js/firebase-config.js?v=3.6"></script>
+  <script src="/assets/js/api.js?v=3.6"></script>
+  <script src="/assets/js/cart.js?v=3.6"></script>
+  <script src="/assets/js/app.js?v=4.5"></script>
+</body>
+</html>

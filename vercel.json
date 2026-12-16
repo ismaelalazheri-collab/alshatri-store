@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/tool/:id", "destination": "/api/share?type=tool&id=:id" },
+    { "source": "/tool/:id/", "destination": "/api/share?type=tool&id=:id" },
+    { "source": "/post/:id", "destination": "/api/share?type=post&id=:id" },
+    { "source": "/post/:id/", "destination": "/api/share?type=post&id=:id" },
+    { "source": "/api/rebuild", "destination": "/api/rebuild" },
+    { "source": "/api/notify-order", "destination": "/api/notify-order" }
+  ],
+  "redirects": [
+    { "source": "/", "destination": "https://alshatri.online/", "permanent": false }
+  ]
+}

@@ -1,0 +1,131 @@
+name: building_materials
+description: "A new Flutter project."
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+
+version: 3.4.11+15
+
+environment:
+  sdk: ^3.9.2
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter     
+
+
+  cupertino_icons: ^1.0.8
+  flutter_bloc: ^9.1.0
+  in_app_review: ^2.0.11
+  flutter_screenutil: ^5.9.3
+  fluttertoast: ^8.2.12
+  intl: ^0.20.2
+  permission_handler: ^12.0.0+1
+  flutter_chat_types: ^3.6.2
+  flutter_link_previewer:
+    path: packages/flutter_link_previewer/
+  chat_bubbles:
+    path: packages/chat_bubbles/
+  firebase_core: ^3.13.0
+  firebase_auth: ^5.5.2
+  cloud_firestore: ^5.6.6
+  firebase_storage: ^12.4.5
+  firebase_messaging: ^15.2.5
+  firebase_ui_firestore: ^1.7.1
+  googleapis_auth: ^2.0.0
+  internet_connection_checker: ^3.0.1
+  cached_network_image: ^3.4.1
+  get_it: ^8.0.3
+  image_picker: ^1.1.2 
+  path_drawing: ^1.0.1
+  flutter_svg: ^2.0.17
+  shared_preferences: ^2.5.3
+  timeago: ^3.7.0
+  fluentui_system_icons: ^1.1.273
+  intl_phone_field: ^3.2.0
+  device_preview: ^1.2.0
+  wolt_modal_sheet: ^0.11.0
+  url_launcher: ^6.3.1
+  google_sign_in: ^6.3.0
+  sign_in_with_apple: ^7.0.1
+  awesome_snackbar_content: ^0.1.5
+  local_hero_transform: ^1.0.5
+  flutter_native_splash: ^2.4.6
+  readmore: ^3.0.0
+  popover: ^0.3.1
+  lottie: ^3.3.1
+  dio: ^5.8.0+1
+  pretty_dio_logger: ^1.4.0
+  saver_gallery: ^4.0.1
+  flutter_local_notifications: ^18.0.1
+  device_info_plus: ^11.3.3
+  flutter_image_compress: ^2.4.0
+  logger: ^2.5.0
+  uuid: ^4.5.1
+  badges: ^3.1.2
+  carousel_slider: ^5.0.0
+  share_plus: ^10.1.2
+  qr_flutter: ^4.1.0
+  dotted_border: ^2.1.0
+  pdfx: ^2.9.2
+  version: ^2.0.0
+  app_links: ^6.4.0
+
+  # Use it to retrieve list Images from gallery
+  photo_gallery:
+    git:
+      url: https://github.com/DeuMiAn/photo_gallery.git
+      ref: master # For IOS use [ios18_Fix] branch and for android use [master] branch
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_launcher_icons: ^0.13.1
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.7
+  envied_generator: ^0.5.4+1
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/logo.png"
+  flutter_lints: ^5.0.0
+
+
+flutter:
+  #This line for create file languages
+  generate: true 
+  uses-material-design: true
+
+
+  assets:
+    - assets/images/
+    - assets/images/splash.png
+    - assets/images/logo.png
+    - assets/svg/
+    - assets/pdf/
+    - assets/fonts/
+
+
+  fonts: 
+    - family: IBM Plex Sans Arabic
+      fonts: 
+        - asset: assets/fonts/IBMPlexSansArabicRegular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansArabicBold.ttf
+          weight: 700
+    - family: IBM Plex Sans Arabic Medium
+      fonts: 
+        - asset: assets/fonts/IBMPlexSansArabicMedium.ttf
+          weight: 500
+    - family: IBM Plex Sans Arabic SemiBold
+      fonts: 
+        - asset: assets/fonts/IBMPlexSansArabicSemiBold.ttf
+          weight: 600
+
+
+  

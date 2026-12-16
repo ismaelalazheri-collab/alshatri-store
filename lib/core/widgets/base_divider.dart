@@ -1,0 +1,17 @@
+import 'package:flutter/material.dart';
+import 'package:building_materials/core/extensions/context_extension.dart';
+
+class BaseDivider extends StatelessWidget {
+  const BaseDivider({super.key, this.thickness, this.height, this.color});
+  final double? thickness;
+  final double? height;
+  final Color? color;
+  @override
+  Widget build(BuildContext context) {
+    return Divider(
+      height: height ?? (context.isDark ? 0 : 1.0),
+      thickness: thickness ?? 0.4,
+      color: color ?? context.customColors?.dividerColor,
+    );
+  }
+}

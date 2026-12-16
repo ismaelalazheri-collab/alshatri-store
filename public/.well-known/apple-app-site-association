@@ -1,0 +1,20 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["MZL6YZ85D2.com.app.com.app.buildingmaterials"],
+        "components": [
+          {
+            "/": "/post/*",
+            "comment": "صفحات تفاصيل المنشورات"
+          },
+          {
+            "/": "/tool/*",
+            "comment": "صفحات تفاصيل الأدوات"
+          }
+        ]
+      }
+    ]
+  }
+}

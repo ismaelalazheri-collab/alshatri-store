@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منتج من الشاطري لمواد البناء</title>
+  <meta property="og:title" content="منتج من الشاطري لمواد البناء">
+  <meta property="og:description" content="تسوق مواد البناء والعوازل بالجملة والتجزئة من شركة علي الشاطري التجارية">
+  <meta property="og:type" content="product">
+  <meta name="apple-itunes-app" content="app-id=6758062056">
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+    }
+    .deep-header {
+      background: #fff;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .deep-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .deep-logo img {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+    }
+    .deep-logo h1 {
+      font-size: 16px;
+      color: var(--primary);
+    }
+    .mobile-banner {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .deep-container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 0 20px;
+      width: 100%;
+      flex: 1;
+    }
+    .product-view-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      padding: 30px;
+    }
+    @media (max-width: 640px) {
+      .product-view-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+    .preview-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      background: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="deep-header">
+    <div class="deep-logo">
+      <a href="/" style="display: flex; align-items: center; gap: 10px;">
+        <img src="../assets/images/logo.png" alt="لوجو الشاطري" />
+        <div>
+          <h1>الشاطري لمواد البناء</h1>
+        </div>
+      </a>
+    </div>
+    <div>
+      <a href="/" class="btn-secondary" style="font-size: 13px;">🏪 المتجر الرئيسي</a>
+    </div>
+  </header>
+
+  <!-- Mobile App Banner -->
+  <div class="mobile-banner" id="mobileBanner">
+    <div>
+      <strong>تطبيق الشاطري لمواد البناء</strong>
+      <div style="font-size: 11px; opacity: 0.9;">تجربة أسرع وعروض حصرية داخل التطبيق</div>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <a class="btn-primary" id="openAppBtn" style="padding: 6px 14px; font-size: 12px; background: #fff; color: var(--primary);" href="#">فتح بالتطبيق</a>
+      <a class="btn-secondary" id="storeBtn" style="padding: 6px 12px; font-size: 12px; color: #fff; border-color: rgba(255,255,255,0.6);" href="#">تنزيل</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="deep-container">
+    <div class="product-view-card" id="productCard">
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <img src="../assets/images/logo.png" id="toolImg" class="preview-img" alt="صورة المنتج" />
+      </div>
+      <div style="display: flex; flex-direction: column; justify-content: center;">
+        <div id="toolCategory" style="font-size: 13px; color: var(--primary-light); font-weight: 600; margin-bottom: 6px;">مواد بناء وعوازل</div>
+        <h2 id="toolName" style="font-size: 24px; font-weight: 700; margin-bottom: 12px; color: var(--text-main);">جارٍ جلب تفاصيل المنتج…</h2>
+        <div id="toolCompany" style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;"></div>
+        <div id="toolPrice" style="font-size: 26px; font-weight: 700; color: var(--primary); margin-bottom: 24px;"></div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <a id="whatsappBtn" target="_blank" class="btn-whatsapp" style="justify-content: center; padding: 12px;">
+            💬 طلب المنتج مباشرة عبر واتساب
+          </a>
+          <a href="/" class="btn-primary" style="justify-content: center; padding: 12px;">
+            🛒 تصفح المزيد في المتجر الرئيسي
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer style="background: #fff; border-top: 1px solid var(--border-color); padding: 16px; text-align: center; font-size: 12px; color: var(--text-muted);">
+    جميع الحقوق محفوظة © شركة علي الشاطري التجارية لمواد البناء والعوازل
+  </footer>
+
+  <script src="../assets/js/firebase-config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script>
+    (async function () {
+      var path = window.location.pathname || '';
+      var match = path.match(/\/tool\/([^\/?#]+)/);
+      var searchParams = new URLSearchParams(window.location.search);
+      var toolId = (match ? decodeURIComponent(match[1]) : '') || searchParams.get('id') || '';
+
+      var ua = navigator.userAgent || '';
+      var isAndroid = /android/i.test(ua);
+      var isIOS = /iphone|ipad|ipod/i.test(ua);
+      var playStore = 'https://play.google.com/store/apps/details?id=com.app.building_materials';
+      var appStore = 'https://apps.apple.com/sa/app/id6758062056';
+      var customScheme = toolId ? 'shatiri://tool/' + toolId : 'shatiri://';
+
+      var openBtn = document.getElementById('openAppBtn');
+      var storeBtn = document.getElementById('storeBtn');
+      var banner = document.getElementById('mobileBanner');
+
+      if (openBtn) openBtn.href = customScheme;
+      if (storeBtn) storeBtn.href = isIOS ? appStore : playStore;
+
+      // If on mobile device, attempt to open the app automatically once
+      if (isAndroid || isIOS) {
+        setTimeout(function () {
+          window.location.href = customScheme;
+        }, 500);
+      } else {
+        // On desktop, keep banner discrete
+        banner.style.fontSize = '12px';
+      }
+
+      // Fetch tool details from Firestore REST API
+      if (toolId) {
+        try {
+          var tool = await window.ShatiriApi.getToolById(toolId);
+          if (tool) {
+            document.title = tool.name + ' — الشاطري لمواد البناء';
+            document.getElementById('toolName').textContent = tool.name;
+            var price = parseFloat(tool.price || 0).toFixed(2);
+            document.getElementById('toolPrice').innerHTML = price + ' <span style="font-size: 16px; font-weight: normal;">ر.س</span>';
+            if (tool.category && tool.category.name) {
+              document.getElementById('toolCategory').textContent = tool.category.name;
+            }
+            if (tool.companyName) {
+              document.getElementById('toolCompany').textContent = 'الماركة: ' + tool.companyName;
+            }
+            if (tool.images && tool.images.length > 0) {
+              document.getElementById('toolImg').src = tool.images[0];
+            }
+
+            var text = 'مرحباً الشاطري لمواد البناء، أود الاستفسار عن منتج: ' + tool.name + ' (السعر: ' + price + ' ر.س)';
+            document.getElementById('whatsappBtn').href = 'https://wa.me/966573166318?text=' + encodeURIComponent(text);
+          } else {
+            document.getElementById('toolName').textContent = 'المنتج متوفر في المتجر';
+          }
+        } catch (e) {
+          console.error('Error fetching tool in deep link view:', e);
+          document.getElementById('toolName').textContent = 'تطبيق الشاطري لمواد البناء';
+        }
+      } else {
+        document.getElementById('toolName').textContent = 'تطبيق الشاطري لمواد البناء';
+      }
+    })();
+  </script>
+</body>
+</html>

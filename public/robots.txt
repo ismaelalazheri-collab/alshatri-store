@@ -1,0 +1,13 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /assets/private/
+
+Sitemap: https://alshatri.online/sitemap.xml

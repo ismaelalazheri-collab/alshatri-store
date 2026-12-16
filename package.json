@@ -1,0 +1,20 @@
+{
+  "name": "al-shatiri-store-web",
+  "version": "1.0.0",
+  "description": "الموقع الرسمي والمتجر الإلكتروني لتطبيق الشاطري لمواد البناء والعوازل",
+  "scripts": {
+    "start": "bun run public/server.js",
+    "dev": "bun run public/server.js",
+    "serve": "bun run public/server.js",
+    "build:seo": "node scripts/generate-product-pages.js",
+    "build:feed": "node scripts/generate-product-feed.js"
+  },
+  "keywords": [
+    "building-materials",
+    "ecommerce",
+    "firebase",
+    "flutter-companion"
+  ],
+  "author": "شركة علي الشاطري التجارية",
+  "license": "ISC"
+}

@@ -1,0 +1,8 @@
+# Netlify Redirects — الشاطري لمواد البناء
+
+# Deep link pages
+/tool/*   /tool/index.html   200
+/post/*   /post/index.html   200
+
+# SPA fallback — أي مسار آخر يذهب للصفحة الرئيسية
+/*        /index.html        200
