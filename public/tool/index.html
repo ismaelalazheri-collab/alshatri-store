@@ -465,12 +465,9 @@
       var toolId = (lastSeg ? decodeURIComponent(lastSeg) : '') || searchParams.get('id') || '';
 
       var productReturnUrl = '/categories';
-      var hasSameOriginReferrer = false;
-      var shouldUseHistoryBack = false;
-      try {
-        hasSameOriginReferrer = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
-        shouldUseHistoryBack = hasSameOriginReferrer && window.history.length > 1;
-      } catch (e) {}
+      // Internal product links carry an explicit marker; referrers can be stale
+      // or misleading when WhatsApp hands the link to an Android browser.
+      var shouldUseHistoryBack = searchParams.get('shatiriInternal') === '1';
 
       function configureProductBackLinks() {
         document.querySelectorAll('.app-bar-back').forEach(function (link) {
@@ -542,10 +539,13 @@
       // navigation keeps the browser's ordinary history behavior unchanged.
       if (!shouldUseHistoryBack) {
         try {
-          history.replaceState({ ...(history.state || {}), shatiriProductEntry: true }, '', window.location.href);
-          history.pushState({ shatiriProductBackGuard: true }, '', window.location.href);
+          // Give the native browser a distinct category URL in its history stack.
+          // Some Android in-app browsers discard same-URL pushState entries on system Back.
+          var productPageUrl = window.location.href;
+          history.replaceState({ ...(history.state || {}), shatiriProductBackTarget: true }, '', productReturnUrl);
+          history.pushState({ shatiriProductBackGuard: true }, '', productPageUrl);
           window.addEventListener('popstate', function (event) {
-            if (event.state && event.state.shatiriProductEntry) {
+            if (event.state && event.state.shatiriProductBackTarget) {
               window.location.replace(productReturnUrl);
             }
           });

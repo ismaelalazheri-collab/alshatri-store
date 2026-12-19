@@ -687,12 +687,9 @@ ${jsonLdString}
   <script>
     (function () {
       var productReturnUrl = ${JSON.stringify(productReturnUrl)};
-      var hasSameOriginReferrer = false;
-      var shouldUseHistoryBack = false;
-      try {
-        hasSameOriginReferrer = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
-        shouldUseHistoryBack = hasSameOriginReferrer && window.history.length > 1;
-      } catch (e) {}
+      // Only links explicitly emitted by the store are considered internal.
+      // WhatsApp/Android browsers can report stale same-origin referrers.
+      var shouldUseHistoryBack = new URLSearchParams(window.location.search).get('shatiriInternal') === '1';
 
       var backLink = document.querySelector('.app-bar-back');
       if (backLink && shouldUseHistoryBack) {
@@ -705,10 +702,13 @@ ${jsonLdString}
 
       if (!shouldUseHistoryBack) {
         try {
-          history.replaceState({ ...(history.state || {}), shatiriProductEntry: true }, '', window.location.href);
-          history.pushState({ shatiriProductBackGuard: true }, '', window.location.href);
+          // Keep a distinct category URL in native history for Android system Back.
+          // Same-URL pushState entries may be ignored by some WhatsApp in-app browsers.
+          var productPageUrl = window.location.href;
+          history.replaceState({ ...(history.state || {}), shatiriProductBackTarget: true }, '', productReturnUrl);
+          history.pushState({ shatiriProductBackGuard: true }, '', productPageUrl);
           window.addEventListener('popstate', function (event) {
-            if (event.state && event.state.shatiriProductEntry) {
+            if (event.state && event.state.shatiriProductBackTarget) {
               window.location.replace(productReturnUrl);
             }
           });
@@ -949,7 +949,7 @@ function generateCategoryHtml(category, categoryTools, allActiveCategories) {
     const tImg = (Array.isArray(t.images) && t.images.length > 0) ? t.images[0] : (t.image || '/assets/images/logo.png');
     return `
       <div class="product-item-card" data-name="${tName}">
-        <a href="/tool/${encodeURIComponent(tId)}/" class="product-card-link">
+        <a href="/tool/${encodeURIComponent(tId)}/?shatiriInternal=1" class="product-card-link">
           <div class="product-card-img-wrap">
             <img src="${escapeHtml(tImg)}" alt="${tName}" loading="lazy" onerror="this.src='/assets/images/logo.png'" />
           </div>
@@ -1406,7 +1406,7 @@ function generateAllProductsHtml(tools, activeCategories) {
 
     return `
       <div class="product-item-card" data-name="${tName}" data-cat="${escapeHtml(catId)}">
-        <a href="/tool/${encodeURIComponent(tId)}/" class="product-card-link">
+        <a href="/tool/${encodeURIComponent(tId)}/?shatiriInternal=1" class="product-card-link">
           <div class="product-card-img-wrap">
             <img src="${escapeHtml(tImg)}" alt="${tName}" loading="lazy" onerror="this.src='/assets/images/logo.png'" />
           </div>
