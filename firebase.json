@@ -40,93 +40,219 @@
         {
           "source": "/.well-known/apple-app-site-association",
           "headers": [
-            { "key": "Content-Type", "value": "application/json" },
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         },
         {
           "source": "/apple-app-site-association",
           "headers": [
-            { "key": "Content-Type", "value": "application/json" },
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         },
         {
           "source": "/.well-known/assetlinks.json",
           "headers": [
-            { "key": "Content-Type", "value": "application/json" },
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         },
         {
           "source": "/sitemap.xml",
           "headers": [
-            { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
-            { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" },
-            { "key": "X-Content-Type-Options", "value": "nosniff" }
+            {
+              "key": "Content-Type",
+              "value": "text/xml; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, s-maxage=3600"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            }
           ]
         },
         {
           "source": "/sitemap-test.xml",
           "headers": [
-            { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
-            { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=300" },
-            { "key": "X-Content-Type-Options", "value": "nosniff" }
+            {
+              "key": "Content-Type",
+              "value": "text/xml; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=300, s-maxage=300"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            }
           ]
         },
         {
           "source": "/google-product-feed.xml",
           "headers": [
-            { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-            { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" },
-            { "key": "X-Content-Type-Options", "value": "nosniff" }
+            {
+              "key": "Content-Type",
+              "value": "application/xml; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, s-maxage=3600"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            }
           ]
         },
         {
           "source": "/data/**",
           "headers": [
-            { "key": "Content-Type", "value": "application/json; charset=utf-8" },
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
-            { "key": "Access-Control-Allow-Origin", "value": "*" }
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
           ]
         },
         {
           "source": "/assets/js/**",
           "headers": [
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "/tool/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "/categories",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "/categories/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         },
         {
           "source": "/**/*.{html,htm}",
           "headers": [
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         },
         {
           "source": "/",
           "headers": [
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         },
         {
           "source": "/{admin,dashboard,control}**",
           "headers": [
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         }
       ],
       "rewrites": [
-        { "source": "/post/**", "destination": "/post/index.html" },
-        { "source": "/tool/**", "destination": "/tool/index.html" },
-        { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
-        { "source": "/robots.txt", "destination": "/robots.txt" },
-        { "source": "/google-product-feed.xml", "destination": "/google-product-feed.xml" },
-        { "source": "/googleb5c186593144d9f0.html", "destination": "/googleb5c186593144d9f0.html" },
-        { "source": "/search", "destination": "/index.html" },
-        { "source": "/search/**", "destination": "/index.html" },
-        { "source": "/company/**", "destination": "/index.html" },
-        { "source": "/categories", "destination": "/index.html" },
-        { "source": "**", "destination": "/index.html" }
+        {
+          "source": "/post/**",
+          "destination": "/post/index.html"
+        },
+        {
+          "source": "/tool/**",
+          "destination": "/tool/index.html"
+        },
+        {
+          "source": "/sitemap.xml",
+          "destination": "/sitemap.xml"
+        },
+        {
+          "source": "/robots.txt",
+          "destination": "/robots.txt"
+        },
+        {
+          "source": "/google-product-feed.xml",
+          "destination": "/google-product-feed.xml"
+        },
+        {
+          "source": "/googleb5c186593144d9f0.html",
+          "destination": "/googleb5c186593144d9f0.html"
+        },
+        {
+          "source": "/search",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/search/**",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/company/**",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/categories",
+          "destination": "/index.html"
+        },
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
       ]
     },
     {
@@ -141,93 +267,219 @@
         {
           "source": "/.well-known/apple-app-site-association",
           "headers": [
-            { "key": "Content-Type", "value": "application/json" },
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         },
         {
           "source": "/apple-app-site-association",
           "headers": [
-            { "key": "Content-Type", "value": "application/json" },
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         },
         {
           "source": "/.well-known/assetlinks.json",
           "headers": [
-            { "key": "Content-Type", "value": "application/json" },
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         },
         {
           "source": "/sitemap.xml",
           "headers": [
-            { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
-            { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" },
-            { "key": "X-Content-Type-Options", "value": "nosniff" }
+            {
+              "key": "Content-Type",
+              "value": "text/xml; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, s-maxage=3600"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            }
           ]
         },
         {
           "source": "/sitemap-test.xml",
           "headers": [
-            { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
-            { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=300" },
-            { "key": "X-Content-Type-Options", "value": "nosniff" }
+            {
+              "key": "Content-Type",
+              "value": "text/xml; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=300, s-maxage=300"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            }
           ]
         },
         {
           "source": "/google-product-feed.xml",
           "headers": [
-            { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-            { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" },
-            { "key": "X-Content-Type-Options", "value": "nosniff" }
+            {
+              "key": "Content-Type",
+              "value": "application/xml; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600, s-maxage=3600"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            }
           ]
         },
         {
           "source": "/data/**",
           "headers": [
-            { "key": "Content-Type", "value": "application/json; charset=utf-8" },
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
-            { "key": "Access-Control-Allow-Origin", "value": "*" }
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
           ]
         },
         {
           "source": "/assets/js/**",
           "headers": [
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "/tool/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "/categories",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "/categories/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         },
         {
           "source": "/**/*.{html,htm}",
           "headers": [
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         },
         {
           "source": "/",
           "headers": [
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         },
         {
           "source": "/{admin,dashboard,control}**",
           "headers": [
-            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
           ]
         }
       ],
       "rewrites": [
-        { "source": "/post/**", "destination": "/post/index.html" },
-        { "source": "/tool/**", "destination": "/tool/index.html" },
-        { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
-        { "source": "/robots.txt", "destination": "/robots.txt" },
-        { "source": "/google-product-feed.xml", "destination": "/google-product-feed.xml" },
-        { "source": "/googleb5c186593144d9f0.html", "destination": "/googleb5c186593144d9f0.html" },
-        { "source": "/search", "destination": "/index.html" },
-        { "source": "/search/**", "destination": "/index.html" },
-        { "source": "/company/**", "destination": "/index.html" },
-        { "source": "/categories", "destination": "/index.html" },
-        { "source": "**", "destination": "/index.html" }
+        {
+          "source": "/post/**",
+          "destination": "/post/index.html"
+        },
+        {
+          "source": "/tool/**",
+          "destination": "/tool/index.html"
+        },
+        {
+          "source": "/sitemap.xml",
+          "destination": "/sitemap.xml"
+        },
+        {
+          "source": "/robots.txt",
+          "destination": "/robots.txt"
+        },
+        {
+          "source": "/google-product-feed.xml",
+          "destination": "/google-product-feed.xml"
+        },
+        {
+          "source": "/googleb5c186593144d9f0.html",
+          "destination": "/googleb5c186593144d9f0.html"
+        },
+        {
+          "source": "/search",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/search/**",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/company/**",
+          "destination": "/index.html"
+        },
+        {
+          "source": "/categories",
+          "destination": "/index.html"
+        },
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
       ]
     }
   ]

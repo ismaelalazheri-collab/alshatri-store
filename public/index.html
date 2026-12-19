@@ -6,6 +6,26 @@
       location.replace('https://alshatri.online' + location.pathname + location.search + location.hash);
     }
   </script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var resumeUrl = params.get('shatiriResumeProduct');
+      if (!resumeUrl) return;
+      try {
+        var productUrl = new URL(resumeUrl, location.origin);
+        if (productUrl.origin !== location.origin || !productUrl.pathname.startsWith('/tool/')) return;
+        params.delete('shatiriResumeProduct');
+        var cleanCategoryUrl = location.pathname + (params.toString() ? '?' + params.toString() : '') + location.hash;
+        history.replaceState(history.state, '', cleanCategoryUrl);
+        productUrl.searchParams.set('shatiriInternal', '1');
+        window.addEventListener('DOMContentLoaded', function () {
+          window.setTimeout(function () {
+            location.href = productUrl.pathname + productUrl.search + productUrl.hash;
+          }, 350);
+        }, { once: true });
+      } catch (e) {}
+    })();
+  </script>
   <base href="/">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">

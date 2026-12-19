@@ -314,8 +314,17 @@ function generateProductHtml(tool, categories = []) {
 <html lang="ar" dir="rtl">
 <head>
   <script>
-    if (location.hostname === 'www.alshatri.online' || location.hostname === 'shatiri-sa.web.app' || location.hostname === 'alshatiri-store-2026.web.app' || location.hostname === 'alshatiri-store-2026.firebaseapp.com') {
+    var shatiriAlternateHost = location.hostname === 'www.alshatri.online' || location.hostname === 'shatiri-sa.web.app' || location.hostname === 'alshatiri-store-2026.web.app' || location.hostname === 'alshatiri-store-2026.firebaseapp.com';
+    if (shatiriAlternateHost) {
       location.replace('https://alshatri.online' + location.pathname + location.search + location.hash);
+    } else if (new URLSearchParams(location.search).get('shatiriInternal') !== '1') {
+      try {
+        var shatiriResumeProduct = new URL(location.href);
+        var shatiriCategoryBridge = new URL(${JSON.stringify(productReturnUrl)}, location.origin);
+        shatiriCategoryBridge.searchParams.set('shatiriResumeProduct', shatiriResumeProduct.href);
+        window.__shatiriBackBridgeStarted = true;
+        location.replace(shatiriCategoryBridge.pathname + shatiriCategoryBridge.search + shatiriCategoryBridge.hash);
+      } catch (e) {}
     }
   </script>
   <base href="/">
@@ -700,7 +709,7 @@ ${jsonLdString}
         });
       }
 
-      if (!shouldUseHistoryBack) {
+      if (!shouldUseHistoryBack && !window.__shatiriBackBridgeStarted) {
         try {
           // Keep a distinct category URL in native history for Android system Back.
           // Same-URL pushState entries may be ignored by some WhatsApp in-app browsers.

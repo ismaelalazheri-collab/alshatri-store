@@ -465,6 +465,10 @@
       var toolId = (lastSeg ? decodeURIComponent(lastSeg) : '') || searchParams.get('id') || '';
 
       var productReturnUrl = '/categories';
+      var resolveProductReturnUrlReady;
+      var productReturnUrlReady = new Promise(function (resolve) {
+        resolveProductReturnUrlReady = resolve;
+      });
       // Internal product links carry an explicit marker; referrers can be stale
       // or misleading when WhatsApp hands the link to an Android browser.
       var shouldUseHistoryBack = searchParams.get('shatiriInternal') === '1';
@@ -546,7 +550,9 @@
           history.pushState({ shatiriProductBackGuard: true }, '', productPageUrl);
           window.addEventListener('popstate', function (event) {
             if (event.state && event.state.shatiriProductBackTarget) {
-              window.location.replace(productReturnUrl);
+              productReturnUrlReady.then(function () {
+                window.location.replace(productReturnUrl);
+              });
             }
           });
         } catch (e) {}
@@ -588,10 +594,13 @@
         }
       }
 
+      if (!currentTool) resolveProductReturnUrlReady();
+
       if (currentTool) {
         resolveProductReturnUrl(currentTool).then(function (url) {
           productReturnUrl = url;
           configureProductBackLinks();
+          resolveProductReturnUrlReady();
         });
 
         var canonical = (window.ShatiriShare && typeof window.ShatiriShare.getCanonicalToolUrl === 'function')
