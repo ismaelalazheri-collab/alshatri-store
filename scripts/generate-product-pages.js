@@ -698,9 +698,9 @@ ${jsonLdString}
 
   <!-- App-Style Top Bar (Exact Match to Flutter ToolDetailsView AppBar) -->
   <header class="app-top-bar">
-    <a href="${escapeHtml(productReturnUrl)}" class="app-bar-back" title="رجوع" aria-label="رجوع">
+    <a href="${escapeHtml(productReturnUrl)}" class="app-bar-back" title="العودة إلى منتجات القسم" aria-label="العودة إلى منتجات القسم">
       <i class="fa-solid fa-arrow-right"></i>
-      <span class="app-bar-back-label">رجوع</span>
+      <span class="app-bar-back-label">منتجات القسم</span>
     </a>
     <h1 class="app-bar-title">${name}</h1>
     <div class="app-bar-actions">
@@ -717,26 +717,17 @@ ${jsonLdString}
       // WhatsApp/Android browsers can report stale same-origin referrers.
       var pageParams = new URLSearchParams(window.location.search);
       var shouldUseHistoryBack = pageParams.get('shatiriInternal') === '1';
-      var shouldReturnToCategory = pageParams.get('shatiriReturnToCategory') === '1' || !shouldUseHistoryBack;
 
       var backLink = document.querySelector('.app-bar-back');
       if (backLink) {
         var backLabel = backLink.querySelector('.app-bar-back-label');
-        if (backLabel) backLabel.textContent = shouldReturnToCategory ? 'منتجات القسم' : 'رجوع';
-      }
-      if (backLink && shouldReturnToCategory) {
         backLink.title = 'العودة إلى منتجات القسم';
         backLink.setAttribute('aria-label', 'العودة إلى منتجات القسم');
         backLink.addEventListener('click', function (event) {
           event.preventDefault();
           window.location.href = productReturnUrl;
         });
-      } else if (backLink && shouldUseHistoryBack) {
-        backLink.addEventListener('click', function (event) {
-          event.preventDefault();
-          if (window.history.length > 1) window.history.back();
-          else window.location.href = productReturnUrl;
-        });
+        if (backLabel) backLabel.textContent = 'منتجات القسم';
       }
 
       if (!shouldUseHistoryBack && !window.__shatiriBackBridgeStarted) {
@@ -933,6 +924,36 @@ ${jsonLdString}
     })();
   </script>
   <script src="/assets/js/catalog-hydrate.js"></script>
+  <nav class="mobile-bottom-nav product-bottom-nav" aria-label="التنقل الرئيسي">
+    <a class="bottom-nav-tab" data-view="categories" href="/categories" aria-label="الأقسام الرئيسية">
+      <span class="tab-icon"><i class="fa-solid fa-layer-group"></i></span>
+      <span>الأقسام الرئيسية</span>
+    </a>
+    <a class="bottom-nav-tab" data-view="orders" href="/#view=orders" aria-label="الطلبات">
+      <span class="tab-icon"><i class="fa-solid fa-receipt"></i></span>
+      <span>الطلبات</span>
+    </a>
+    <a class="bottom-nav-tab" data-view="cart" href="/#view=cart" aria-label="السلة">
+      <span class="tab-icon"><i class="fa-solid fa-cart-shopping"></i></span>
+      <span class="bottom-nav-badge" style="display: none;">0</span>
+      <span>السلة</span>
+    </a>
+  </nav>
+  <script>
+    (function () {
+      function updateProductCartBadge() {
+        var count = window.ShatiriCart && typeof window.ShatiriCart.getCount === 'function'
+          ? window.ShatiriCart.getCount()
+          : 0;
+        document.querySelectorAll('.product-bottom-nav .bottom-nav-badge').forEach(function (badge) {
+          badge.textContent = count > 99 ? '99+' : String(count);
+          badge.style.display = count > 0 ? 'flex' : 'none';
+        });
+      }
+      updateProductCartBadge();
+      window.addEventListener('shatiri:cart-updated', updateProductCartBadge);
+    })();
+  </script>
 </body>
 </html>`;
 }

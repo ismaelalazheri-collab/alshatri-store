@@ -374,9 +374,9 @@
 
   <!-- App-Style Top Bar (Exact Match to Flutter ToolDetailsView AppBar) -->
   <header class="app-top-bar">
-    <a href="/categories" class="app-bar-back" title="رجوع" aria-label="رجوع">
+    <a href="/categories" class="app-bar-back" title="العودة إلى منتجات القسم" aria-label="العودة إلى منتجات القسم">
       <i class="fa-solid fa-arrow-right"></i>
-      <span class="app-bar-back-label">رجوع</span>
+      <span class="app-bar-back-label">منتجات القسم</span>
     </a>
     <h1 class="app-bar-title" id="appBarToolTitle">تفاصيل المنتج</h1>
     <div class="app-bar-actions">
@@ -489,14 +489,12 @@
       // Internal product links carry an explicit marker; referrers can be stale
       // or misleading when WhatsApp hands the link to an Android browser.
       var shouldUseHistoryBack = searchParams.get('shatiriInternal') === '1';
-      var shouldReturnToCategory = searchParams.get('shatiriReturnToCategory') === '1' || !shouldUseHistoryBack;
 
       function configureProductBackLinks() {
         document.querySelectorAll('.app-bar-back').forEach(function (link) {
           link.href = productReturnUrl;
           var label = link.querySelector('.app-bar-back-label');
-          if (label) label.textContent = shouldReturnToCategory ? 'منتجات القسم' : 'رجوع';
-          if (shouldReturnToCategory && !link.dataset.categoryBackBound) {
+          if (!link.dataset.categoryBackBound) {
             link.title = 'العودة إلى منتجات القسم';
             link.setAttribute('aria-label', 'العودة إلى منتجات القسم');
             link.dataset.categoryBackBound = 'true';
@@ -504,14 +502,8 @@
               event.preventDefault();
               window.location.href = productReturnUrl;
             });
-          } else if (shouldUseHistoryBack && !link.dataset.historyBackBound) {
-            link.dataset.historyBackBound = 'true';
-            link.addEventListener('click', function (event) {
-              event.preventDefault();
-              if (window.history.length > 1) window.history.back();
-              else window.location.href = productReturnUrl;
-            });
           }
+          if (label) label.textContent = 'منتجات القسم';
         });
       }
 
@@ -874,6 +866,36 @@
         document.getElementById('toolDescription').textContent = 'يمكنك تصفح هذا المنتج وكافة أصناف مواد البناء والعوازل في المتجر الرئيسي أو مراسلتنا مباشرة عبر واتساب.';
         document.getElementById('whatsappBtn').href = 'https://wa.me/966573166318?text=' + encodeURIComponent('مرحباً شركة علي الشاطري، أود الاستفسار عن توفر المواد والأسعار');
       }
+    })();
+  </script>
+  <nav class="mobile-bottom-nav product-bottom-nav" aria-label="التنقل الرئيسي">
+    <a class="bottom-nav-tab" data-view="categories" href="/categories" aria-label="الأقسام الرئيسية">
+      <span class="tab-icon"><i class="fa-solid fa-layer-group"></i></span>
+      <span>الأقسام الرئيسية</span>
+    </a>
+    <a class="bottom-nav-tab" data-view="orders" href="/#view=orders" aria-label="الطلبات">
+      <span class="tab-icon"><i class="fa-solid fa-receipt"></i></span>
+      <span>الطلبات</span>
+    </a>
+    <a class="bottom-nav-tab" data-view="cart" href="/#view=cart" aria-label="السلة">
+      <span class="tab-icon"><i class="fa-solid fa-cart-shopping"></i></span>
+      <span class="bottom-nav-badge" style="display: none;">0</span>
+      <span>السلة</span>
+    </a>
+  </nav>
+  <script>
+    (function () {
+      function updateProductCartBadge() {
+        var count = window.ShatiriCart && typeof window.ShatiriCart.getCount === 'function'
+          ? window.ShatiriCart.getCount()
+          : 0;
+        document.querySelectorAll('.product-bottom-nav .bottom-nav-badge').forEach(function (badge) {
+          badge.textContent = count > 99 ? '99+' : String(count);
+          badge.style.display = count > 0 ? 'flex' : 'none';
+        });
+      }
+      updateProductCartBadge();
+      window.addEventListener('shatiri:cart-updated', updateProductCartBadge);
     })();
   </script>
 </body>
