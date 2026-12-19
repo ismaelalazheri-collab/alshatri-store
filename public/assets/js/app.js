@@ -114,7 +114,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
     const isSearchDestination = currentPath === '/search' || currentPath.startsWith('/search/');
     const leavingSearchView = state.currentView === 'search' && !isSearchDestination;
-    if (leavingSearchView) clearSearchState();
+    if (leavingSearchView) {
+      clearSearchState();
+      try { history.replaceState({ view: 'home' }, '', '/'); } catch (e) {}
+      switchView('home', false);
+      return;
+    }
 
     // 2. Handle category sub-navigation states (mainCategory / subCategory)
     const st = e && e.state;
@@ -168,6 +173,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 3. Dedicated Search Page: /search or /search?q=...
     if (path === '/search' || path.startsWith('/search/')) {
       const q = searchParams.get('q') || '';
+      if (!pushHistory && (!history.state || !history.state.view)) {
+        const searchUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        try {
+          history.replaceState({ view: 'home' }, '', '/');
+          history.pushState({ view: 'search', q }, '', searchUrl);
+        } catch (e) {}
+      }
       openSearchPage(q, pushHistory);
       return;
     }
