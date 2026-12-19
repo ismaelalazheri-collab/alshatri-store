@@ -81,7 +81,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     state.searchQuery = '';
     ['headerSearchInput', 'dedicatedSearchInput', 'catalogSearchInput'].forEach((id) => {
       const input = document.getElementById(id);
-      if (input) input.value = '';
+      if (input) {
+        input.value = '';
+        input.blur();
+      }
     });
     const clearBtn = document.getElementById('dedicatedSearchClearBtn');
     if (clearBtn) clearBtn.style.display = 'none';
@@ -92,6 +95,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     const openModals = document.querySelectorAll('.modal-backdrop.open');
     if (openModals.length > 0) {
       openModals.forEach(m => m.classList.remove('open'));
+      return;
+    }
+
+    // First Back while a search field is focused dismisses the keyboard only.
+    const activeElement = document.activeElement;
+    const searchInputFocused = activeElement &&
+      (activeElement.id === 'headerSearchInput' || activeElement.id === 'dedicatedSearchInput');
+    if (state.currentView === 'search' && searchInputFocused) {
+      const query = (state.searchQuery || '').trim();
+      const searchUrl = query ? `/search?q=${encodeURIComponent(query)}` : '/search';
+      try { history.pushState({ view: 'search', q: query }, '', searchUrl); } catch (e) {}
+      activeElement.blur();
       return;
     }
 
@@ -903,16 +918,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // Dedicated Search Page Controller (/search?q=...)
-  function openSearchPage(query, pushHistory = true) {
-    const rawQuery = (query || '').toString().trim();
+  function openSearchPage(query, pushHistory = true, preserveInputWhitespace = false) {
+    const inputText = (query || '').toString();
+    const rawQuery = inputText.trim();
+    const displayQuery = preserveInputWhitespace ? inputText : rawQuery;
     const queryNorm = normalizeArabicText(rawQuery);
     state.searchQuery = rawQuery;
 
     // Synchronize search inputs
     const headerSearch = document.getElementById('headerSearchInput');
-    if (headerSearch && headerSearch.value !== rawQuery) headerSearch.value = rawQuery;
+    if (headerSearch && headerSearch.value !== displayQuery) headerSearch.value = displayQuery;
     const dedicatedInput = document.getElementById('dedicatedSearchInput');
-    if (dedicatedInput && dedicatedInput.value !== rawQuery) dedicatedInput.value = rawQuery;
+    if (dedicatedInput && dedicatedInput.value !== displayQuery) dedicatedInput.value = displayQuery;
     const clearBtn = document.getElementById('dedicatedSearchClearBtn');
     if (clearBtn) clearBtn.style.display = rawQuery.length > 0 ? 'block' : 'none';
 
@@ -981,12 +998,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
 
-    if (pushHistory) {
-      try {
-        const url = rawQuery ? `/search?q=${encodeURIComponent(rawQuery)}` : '/search';
-        history.pushState({ view: 'search', q: rawQuery }, '', url);
-      } catch (e) {}
-    }
+    try {
+      const url = rawQuery ? `/search?q=${encodeURIComponent(rawQuery)}` : '/search';
+      const searchState = { view: 'search', q: rawQuery };
+      if (pushHistory && state.currentView !== 'search') {
+        history.pushState(searchState, '', url);
+      } else if (state.currentView === 'search') {
+        history.replaceState(searchState, '', url);
+      }
+    } catch (e) {}
 
     switchView('search', false);
 
@@ -5404,10 +5424,11 @@ ${note ? `*ملاحظة الإدارة:* ${note}\n` : ''}${reason ? `*سبب ا�
       });
       headerSearch.addEventListener('input', (e) => {
         clearTimeout(debounce);
-        const val = e.target.value.trim();
+        const typedText = e.target.value;
+        const val = typedText.trim();
         debounce = setTimeout(() => {
           if (val.length >= 2 || state.currentView === 'search') {
-            openSearchPage(val, state.currentView !== 'search');
+            openSearchPage(typedText, state.currentView !== 'search', true);
           }
         }, 320);
       });
@@ -5436,10 +5457,11 @@ ${note ? `*ملاحظة الإدارة:* ${note}\n` : ''}${reason ? `*سبب ا�
       });
       dedicatedInput.addEventListener('input', (e) => {
         clearTimeout(debounce);
-        const val = e.target.value.trim();
+        const typedText = e.target.value;
+        const val = typedText.trim();
         if (dedicatedClear) dedicatedClear.style.display = val.length > 0 ? 'block' : 'none';
         debounce = setTimeout(() => {
-          openSearchPage(val, false);
+          openSearchPage(typedText, false, true);
         }, 300);
       });
     }
