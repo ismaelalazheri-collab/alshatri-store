@@ -3304,6 +3304,58 @@ body.is-admin-view .admin-dashboard-container {
   white-space: nowrap;
 }
 
+/* Homepage company cards match the app: larger, full-bleed brand imagery. */
+#homeCompaniesScroll .company-brand-card {
+  flex: 0 0 140px;
+  width: 140px;
+  height: 180px;
+  padding: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+  border-radius: 16px;
+}
+
+#homeCompaniesScroll .company-brand-card-img-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+}
+
+#homeCompaniesScroll .company-brand-card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+#homeCompaniesScroll .company-brand-card-name {
+  flex: 0 0 auto;
+  min-height: 2.5em;
+  box-sizing: border-box;
+  padding: 7px 7px 0;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+#homeCompaniesScroll .company-brand-card-count {
+  flex: 0 0 auto;
+  padding: 3px 8px 8px;
+}
+
 /* ==========================================================================
    DEDICATED SEARCH PAGE & DEDICATED COMPANY PAGE STYLES
    ========================================================================== */
@@ -3593,5 +3645,4 @@ body.is-admin-view .admin-dashboard-container {
   align-items: center;
   gap: 6px;
 }
-
 
