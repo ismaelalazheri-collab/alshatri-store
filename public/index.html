@@ -18,6 +18,7 @@
         var cleanCategoryUrl = location.pathname + (params.toString() ? '?' + params.toString() : '') + location.hash;
         history.replaceState(history.state, '', cleanCategoryUrl);
         productUrl.searchParams.set('shatiriInternal', '1');
+        productUrl.searchParams.set('shatiriReturnToCategory', '1');
         window.addEventListener('DOMContentLoaded', function () {
           window.setTimeout(function () {
             location.href = productUrl.pathname + productUrl.search + productUrl.hash;

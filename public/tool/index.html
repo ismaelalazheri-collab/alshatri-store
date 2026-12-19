@@ -92,6 +92,22 @@
       flex-shrink: 0;
       transition: all 0.15s ease;
     }
+    .app-bar-back {
+      width: auto;
+      min-width: 76px;
+      max-width: 124px;
+      padding: 0 12px;
+      gap: 8px;
+      background: #eef6ff;
+      border-color: #bfd7f2;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .app-bar-back-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .app-bar-back:hover, .app-bar-icon-btn:hover {
       background: #eef4fb;
       border-color: #cbd5e1;
@@ -358,8 +374,9 @@
 
   <!-- App-Style Top Bar (Exact Match to Flutter ToolDetailsView AppBar) -->
   <header class="app-top-bar">
-    <a href="/categories" class="app-bar-back" title="رجوع">
+    <a href="/categories" class="app-bar-back" title="رجوع" aria-label="رجوع">
       <i class="fa-solid fa-arrow-right"></i>
+      <span class="app-bar-back-label">رجوع</span>
     </a>
     <h1 class="app-bar-title" id="appBarToolTitle">تفاصيل المنتج</h1>
     <div class="app-bar-actions">
@@ -472,11 +489,22 @@
       // Internal product links carry an explicit marker; referrers can be stale
       // or misleading when WhatsApp hands the link to an Android browser.
       var shouldUseHistoryBack = searchParams.get('shatiriInternal') === '1';
+      var shouldReturnToCategory = searchParams.get('shatiriReturnToCategory') === '1' || !shouldUseHistoryBack;
 
       function configureProductBackLinks() {
         document.querySelectorAll('.app-bar-back').forEach(function (link) {
           link.href = productReturnUrl;
-          if (shouldUseHistoryBack && !link.dataset.historyBackBound) {
+          var label = link.querySelector('.app-bar-back-label');
+          if (label) label.textContent = shouldReturnToCategory ? 'منتجات القسم' : 'رجوع';
+          if (shouldReturnToCategory && !link.dataset.categoryBackBound) {
+            link.title = 'العودة إلى منتجات القسم';
+            link.setAttribute('aria-label', 'العودة إلى منتجات القسم');
+            link.dataset.categoryBackBound = 'true';
+            link.addEventListener('click', function (event) {
+              event.preventDefault();
+              window.location.href = productReturnUrl;
+            });
+          } else if (shouldUseHistoryBack && !link.dataset.historyBackBound) {
             link.dataset.historyBackBound = 'true';
             link.addEventListener('click', function (event) {
               event.preventDefault();

@@ -415,6 +415,22 @@ function generateProductHtml(tool, categories = []) {
       flex-shrink: 0;
       transition: all 0.15s ease;
     }
+    .app-bar-back {
+      width: auto;
+      min-width: 76px;
+      max-width: 124px;
+      padding: 0 12px;
+      gap: 8px;
+      background: #eef6ff;
+      border-color: #bfd7f2;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .app-bar-back-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .app-bar-back:hover, .app-bar-icon-btn:hover {
       background: #eef4fb;
       border-color: #cbd5e1;
@@ -682,8 +698,9 @@ ${jsonLdString}
 
   <!-- App-Style Top Bar (Exact Match to Flutter ToolDetailsView AppBar) -->
   <header class="app-top-bar">
-    <a href="${escapeHtml(productReturnUrl)}" class="app-bar-back" title="رجوع">
+    <a href="${escapeHtml(productReturnUrl)}" class="app-bar-back" title="رجوع" aria-label="رجوع">
       <i class="fa-solid fa-arrow-right"></i>
+      <span class="app-bar-back-label">رجوع</span>
     </a>
     <h1 class="app-bar-title">${name}</h1>
     <div class="app-bar-actions">
@@ -698,10 +715,23 @@ ${jsonLdString}
       var productReturnUrl = ${JSON.stringify(productReturnUrl)};
       // Only links explicitly emitted by the store are considered internal.
       // WhatsApp/Android browsers can report stale same-origin referrers.
-      var shouldUseHistoryBack = new URLSearchParams(window.location.search).get('shatiriInternal') === '1';
+      var pageParams = new URLSearchParams(window.location.search);
+      var shouldUseHistoryBack = pageParams.get('shatiriInternal') === '1';
+      var shouldReturnToCategory = pageParams.get('shatiriReturnToCategory') === '1' || !shouldUseHistoryBack;
 
       var backLink = document.querySelector('.app-bar-back');
-      if (backLink && shouldUseHistoryBack) {
+      if (backLink) {
+        var backLabel = backLink.querySelector('.app-bar-back-label');
+        if (backLabel) backLabel.textContent = shouldReturnToCategory ? 'منتجات القسم' : 'رجوع';
+      }
+      if (backLink && shouldReturnToCategory) {
+        backLink.title = 'العودة إلى منتجات القسم';
+        backLink.setAttribute('aria-label', 'العودة إلى منتجات القسم');
+        backLink.addEventListener('click', function (event) {
+          event.preventDefault();
+          window.location.href = productReturnUrl;
+        });
+      } else if (backLink && shouldUseHistoryBack) {
         backLink.addEventListener('click', function (event) {
           event.preventDefault();
           if (window.history.length > 1) window.history.back();
