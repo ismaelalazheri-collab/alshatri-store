@@ -18,9 +18,12 @@ Bun.serve({
       pathname = '/index.html';
     }
 
-    // Handle deep links rewrites matching firebase.json
-    if (pathname.startsWith('/tool/')) {
+    // Product routes must resolve to a generated static page; unknown IDs are real 404s.
+    const isToolRoute = pathname === '/tool' || pathname.startsWith('/tool/');
+    if (pathname === '/tool' || pathname === '/tool/') {
       pathname = '/tool/index.html';
+    } else if (isToolRoute && !pathname.endsWith('.html')) {
+      pathname = pathname.endsWith('/') ? `${pathname}index.html` : `${pathname}/index.html`;
     } else if (pathname.startsWith('/post/')) {
       pathname = '/post/index.html';
     }
@@ -30,6 +33,12 @@ Bun.serve({
 
     if (await file.exists()) {
       return new Response(file);
+    }
+
+    if (isToolRoute) {
+      const notFoundFile = Bun.file(`${publicDir}/404.html`);
+      if (await notFoundFile.exists()) return new Response(notFoundFile, { status: 404 });
+      return new Response('Not Found', { status: 404 });
     }
 
     // Fallback to index.html for SPA routing

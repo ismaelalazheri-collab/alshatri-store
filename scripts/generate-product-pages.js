@@ -21,6 +21,44 @@ const CATEGORIES_OUTPUT_DIR = path.join(PUBLIC_DIR, 'category');
 const PRODUCTS_OUTPUT_DIR = path.join(PUBLIC_DIR, 'products');
 const SITEMAP_PATH = path.join(PUBLIC_DIR, 'sitemap.xml');
 
+function buildProductReturnUrl(tool, categories) {
+  const category = tool && tool.category ? tool.category : {};
+  categories = Array.isArray(categories) ? categories : [];
+
+  let categoryDoc = categories.find(item => category.id && String(item.id) === String(category.id));
+  if (!categoryDoc && category.name) {
+    categoryDoc = categories.find(item => item.name === category.name);
+  }
+
+  let mainCat = null;
+  let subCat = null;
+  if (categoryDoc && categoryDoc.parentCategoryId) {
+    subCat = categoryDoc;
+    mainCat = categories.find(item => String(item.id) === String(categoryDoc.parentCategoryId)) || null;
+  } else if (categoryDoc) {
+    mainCat = categoryDoc;
+  }
+
+  if (!mainCat) {
+    const mainName = category.mainCategoryName || category.mainCategory || '';
+    mainCat = categories.find(item => !item.parentCategoryId && item.name === mainName) || null;
+  }
+
+  if (mainCat && !subCat) {
+    const subName = category.subCategoryName || '';
+    if (subName) {
+      subCat = categories.find(item =>
+        String(item.parentCategoryId) === String(mainCat.id) && item.name === subName
+      ) || null;
+    }
+  }
+
+  if (!mainCat) return '/categories';
+  const params = new URLSearchParams({ mainCatId: mainCat.id });
+  if (subCat) params.set('subCatId', subCat.id);
+  return '/categories?' + params.toString();
+}
+
 // Helper to escape HTML characters
 function escapeHtml(str) {
   if (!str) return '';
@@ -162,31 +200,53 @@ function escapeXml(str) {
     .replace(/'/g, '&apos;');
 }
 
+function truncateMetaDescription(text, maxLength = 160) {
+  const characters = Array.from(String(text || '').replace(/\s+/g, ' ').trim());
+  if (characters.length <= maxLength) return characters.join('');
+  const prefix = characters.slice(0, maxLength - 1).join('');
+  const wordBoundary = prefix.lastIndexOf(' ');
+  return `${(wordBoundary >= maxLength * 0.6 ? prefix.slice(0, wordBoundary) : prefix).trim()}…`;
+}
+
+function buildProductMetaDescription(name, sourceDescription, price, categoryName) {
+  const normalizedDescription = String(sourceDescription || '').replace(/\s+/g, ' ').trim();
+  const commaCount = (normalizedDescription.match(/[,،]/g) || []).length;
+  const looksLikeKeywordList = normalizedDescription.length >= 80
+    && commaCount >= 6
+    && !/[.!?؟؛]/.test(normalizedDescription);
+  const useSourceDescription = normalizedDescription.length >= 35 && !looksLikeKeywordList;
+  const metaText = useSourceDescription
+    ? `${name}: ${normalizedDescription} السعر ${price} ر.س.`
+    : `${name} - السعر: ${price} ر.س. القسم: ${categoryName}. توريد جملة وتجزئة لمواد البناء بجدة والمملكة من شركة علي الشاطري التجارية.`;
+  return truncateMetaDescription(metaText);
+}
+
 // Generate the complete, self-contained, pre-rendered HTML for a product
-function generateProductHtml(tool) {
+function generateProductHtml(tool, categories = []) {
   const toolId = tool.id;
   const rawName = (tool.name || 'أداة ومواد بناء').trim();
   const name = escapeHtml(rawName);
   const priceVal = parseFloat(tool.price || 0);
   const formattedPrice = priceVal.toFixed(2);
   
-  const catName = escapeHtml(
-    (tool.category && tool.category.name) ? tool.category.name.trim() : 'مواد بناء وعوازل'
-  );
+  const rawCatName = (tool.category && tool.category.name) ? tool.category.name.trim() : 'مواد بناء وعوازل';
+  const catName = escapeHtml(rawCatName);
   const company = escapeHtml(tool.companyName ? tool.companyName.trim() : '');
   const location = escapeHtml(
     tool.location ? tool.location.trim() : 'جدة - شركة علي الشاطري التجارية'
   );
 
   // Description fallback
-  let rawDesc = (tool.description && tool.description.trim())
-    ? tool.description.trim()
+  const sourceDescription = typeof tool.description === 'string' ? tool.description.trim() : '';
+  let rawDesc = sourceDescription
+    ? sourceDescription
     : ((tool.location && tool.location.trim().length > 20)
         ? tool.location.trim()
         : `${rawName} - متوفر لدى شركة علي الشاطري التجارية لتوريد مواد البناء والتشييد والعوازل والسباكة والكهرباء بأفضل الأسعار بالجملة والتجزئة لكافة المشاريع.`);
   const description = escapeHtml(rawDesc);
 
   const canonicalUrl = `${DOMAIN}/tool/${encodeURIComponent(toolId)}/`;
+  const productReturnUrl = buildProductReturnUrl(tool, categories);
   
   // Images
   const rawImages = (Array.isArray(tool.images) && tool.images.length > 0)
@@ -203,15 +263,22 @@ function generateProductHtml(tool) {
   const metaImageUrl = mainImage.replace(/"/g, '&quot;');
   const ogImageType = tool._ogImageType || '';
 
-  // Stock status
-  let inStock = true;
-  if (tool.quantity !== undefined && tool.quantity !== null) {
-    const q = parseInt(tool.quantity, 10);
-    if (!isNaN(q) && q <= 0) inStock = false;
-  }
+  // Only state stock availability when the catalog provides a numeric quantity.
+  const quantityValue = Number(tool.quantity);
+  const quantityIsKnown = tool.quantity !== undefined
+    && tool.quantity !== null
+    && String(tool.quantity).trim() !== ''
+    && Number.isFinite(quantityValue);
+  const availability = quantityIsKnown
+    ? (quantityValue > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock')
+    : '';
+  const productBrand = typeof tool.brand === 'string' ? tool.brand.trim()
+    : (typeof tool.manufacturer === 'string' ? tool.manufacturer.trim() : '');
+  const productSku = typeof tool.sku === 'string' ? tool.sku.trim() : '';
+  const productMpn = typeof tool.mpn === 'string' ? tool.mpn.trim() : '';
 
   const pageTitle = `${rawName} | سعر ${formattedPrice} ريال | الشاطري لمواد البناء`;
-  const metaDesc = `${rawName} - السعر: ${formattedPrice} ر.س. القسم: ${catName}. توريد جملة وتجزئة لكافة المشاريع بجدة والمملكة من شركة علي الشاطري التجارية.`;
+  const metaDesc = buildProductMetaDescription(rawName, sourceDescription, formattedPrice, rawCatName);
 
   // JSON-LD Schema
   const jsonLdObj = {
@@ -222,21 +289,16 @@ function generateProductHtml(tool) {
         "name": rawName,
         "image": normalizedImages,
         "description": rawDesc,
-        "sku": toolId,
-        "mpn": toolId,
-        "category": catName,
-        "brand": {
-          "@type": "Brand",
-          "name": (tool.companyName && tool.companyName.trim()) ? tool.companyName.trim() : "شركة علي الشاطري التجارية"
-        },
+        ...(productSku ? { "sku": productSku } : {}),
+        ...(productMpn ? { "mpn": productMpn } : {}),
+        "category": rawCatName,
+        ...(productBrand ? { "brand": { "@type": "Brand", "name": productBrand } } : {}),
         "offers": {
           "@type": "Offer",
           "url": canonicalUrl,
           "priceCurrency": "SAR",
           "price": formattedPrice,
-          "priceValidUntil": "2027-12-31",
-          "itemCondition": "https://schema.org/NewCondition",
-          "availability": inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+          ...(availability ? { "availability": availability } : {}),
           "seller": {
             "@type": "Organization",
             "name": "شركة علي الشاطري التجارية"
@@ -629,12 +691,12 @@ function generateProductHtml(tool) {
   <script type="application/ld+json">
 ${jsonLdString}
   </script>
-</head>
-<body>
+  </head>
+  <body>
 
   <!-- App-Style Top Bar (Exact Match to Flutter ToolDetailsView AppBar) -->
   <header class="app-top-bar">
-    <a href="/" class="app-bar-back" title="رجوع" onclick="if(window.history.length>1){event.preventDefault();window.history.back();}">
+    <a href="${escapeHtml(productReturnUrl)}" class="app-bar-back" title="رجوع">
       <i class="fa-solid fa-arrow-right"></i>
     </a>
     <h1 class="app-bar-title">${name}</h1>
@@ -644,6 +706,53 @@ ${jsonLdString}
       </button>
     </div>
   </header>
+
+  <script>
+    (function () {
+      var productReturnUrl = ${JSON.stringify(productReturnUrl)};
+      // Internal navigation is recorded in sessionStorage, not in a crawlable URL parameter.
+      var shouldUseHistoryBack = false;
+      var navigationKey = 'shatiriInternalProductNavigation';
+      try {
+        var pendingNavigation = JSON.parse(sessionStorage.getItem(navigationKey) || 'null');
+        sessionStorage.removeItem(navigationKey);
+        if (pendingNavigation && typeof pendingNavigation.path === 'string') {
+          var pendingPath = pendingNavigation.path;
+          var currentPath = window.location.pathname;
+          if (pendingPath.slice(-1) === '/') pendingPath = pendingPath.slice(0, -1);
+          if (currentPath.slice(-1) === '/') currentPath = currentPath.slice(0, -1);
+          var navigationAge = Date.now() - Number(pendingNavigation.at);
+          shouldUseHistoryBack = pendingPath === currentPath && navigationAge >= 0 && navigationAge <= 30000;
+        }
+      } catch (e) {
+        try { sessionStorage.removeItem(navigationKey); } catch (ignored) {}
+      }
+
+      var backLink = document.querySelector('.app-bar-back');
+      if (backLink && shouldUseHistoryBack) {
+        backLink.addEventListener('click', function (event) {
+          event.preventDefault();
+          if (window.history.length > 1) window.history.back();
+          else window.location.href = productReturnUrl;
+        });
+      }
+
+      if (!shouldUseHistoryBack) {
+        try {
+          // Keep a distinct category URL in native history for Android system Back.
+          // Same-URL pushState entries may be ignored by some WhatsApp in-app browsers.
+          var productPageUrl = window.location.href;
+          history.replaceState({ ...(history.state || {}), shatiriProductBackTarget: true }, '', productReturnUrl);
+          history.pushState({ shatiriProductBackGuard: true }, '', productPageUrl);
+          window.addEventListener('popstate', function (event) {
+            if (event.state && event.state.shatiriProductBackTarget) {
+              window.location.replace(productReturnUrl);
+            }
+          });
+        } catch (e) {}
+      }
+    })();
+  </script>
 
   <!-- Product Detail Container (Exact Match to Flutter ToolDetailsView) -->
   <main class="flutter-product-shell">
@@ -877,7 +986,7 @@ function generateCategoryHtml(category, categoryTools, allActiveCategories) {
     const tImg = (Array.isArray(t.images) && t.images.length > 0) ? t.images[0] : (t.image || '/assets/images/logo.png');
     return `
       <div class="product-item-card" data-name="${tName}">
-        <a href="/tool/${encodeURIComponent(tId)}/" class="product-card-link">
+        <a href="/tool/${encodeURIComponent(tId)}/" class="product-card-link" onclick="if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){try{sessionStorage.setItem('shatiriInternalProductNavigation',JSON.stringify({path:this.pathname,at:Date.now()}))}catch(e){}}">
           <div class="product-card-img-wrap">
             <img src="${escapeHtml(tImg)}" alt="${tName}" loading="lazy" onerror="this.src='/assets/images/logo.png'" />
           </div>
@@ -1334,7 +1443,7 @@ function generateAllProductsHtml(tools, activeCategories) {
 
     return `
       <div class="product-item-card" data-name="${tName}" data-cat="${escapeHtml(catId)}">
-        <a href="/tool/${encodeURIComponent(tId)}/" class="product-card-link">
+        <a href="/tool/${encodeURIComponent(tId)}/" class="product-card-link" onclick="if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){try{sessionStorage.setItem('shatiriInternalProductNavigation',JSON.stringify({path:this.pathname,at:Date.now()}))}catch(e){}}">
           <div class="product-card-img-wrap">
             <img src="${escapeHtml(tImg)}" alt="${tName}" loading="lazy" onerror="this.src='/assets/images/logo.png'" />
           </div>
@@ -1974,7 +2083,7 @@ async function main() {
       fs.mkdirSync(toolFolder, { recursive: true });
     }
 
-    const htmlContent = generateProductHtml(tool);
+    const htmlContent = generateProductHtml(tool, categories);
     const targetFile = path.join(toolFolder, 'index.html');
     fs.writeFileSync(targetFile, htmlContent, 'utf8');
     toolCount++;

@@ -143,7 +143,23 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // 4. Categories View: /categories or #view=categories
     if (path === '/categories' || hash === '#view=categories') {
+      const mainCatId = searchParams.get('mainCatId') || searchParams.get('mainCategoryId');
+      const subCatId = searchParams.get('subCatId') || searchParams.get('subCategoryId');
+      const subCat = subCatId ? state.categories.find(c => c.id === subCatId) : null;
+      let mainCat = mainCatId ? state.categories.find(c => c.id === mainCatId) : null;
+      if (!mainCat && subCat && subCat.parentCategoryId) {
+        mainCat = state.categories.find(c => c.id === subCat.parentCategoryId) || null;
+      }
+
       switchView('categories', pushHistory);
+      if (mainCat) {
+        openMainCategory(mainCat, false);
+        if (subCat && subCat.parentCategoryId === mainCat.id) {
+          openSubCategory(subCat, false);
+        }
+      } else {
+        resetCategoryHierarchy();
+      }
       return;
     }
 
@@ -1599,6 +1615,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     _catalogScrollObserver.observe(_catalogSentinel);
   }
 
+  function rememberInternalProductNavigation(target) {
+    try {
+      const url = new URL(target, window.location.origin);
+      const segments = url.pathname.split('/').filter(Boolean);
+      if (url.origin !== window.location.origin || segments.length !== 2 || segments[0] !== 'tool') return;
+      sessionStorage.setItem('shatiriInternalProductNavigation', JSON.stringify({ path: url.pathname, at: Date.now() }));
+    } catch (e) {}
+  }
+
+  function navigateToInternalProduct(toolId) {
+    const target = '/tool/' + encodeURIComponent(toolId) + '/';
+    rememberInternalProductNavigation(target);
+    window.location.href = target;
+  }
+
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = event.target;
+    const anchor = target && target.closest ? target.closest('a[href]') : null;
+    if (!anchor || (anchor.target && anchor.target.toLowerCase() !== '_self')) return;
+    rememberInternalProductNavigation(anchor.href);
+  }, true);
+
   function appendProductBatch(container, list, start, count) {
     const end = Math.min(start + count, list.length);
     const fragment = document.createDocumentFragment();
@@ -1622,7 +1661,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           const tool = state.tools.find(t => t.id === id);
           if (tool) {
             if ((tool.subTools && tool.subTools.length > 0) || (tool.colors && tool.colors.length > 0)) {
-              window.location.href = '/tool/' + encodeURIComponent(tool.id) + '/';
+              navigateToInternalProduct(tool.id);
             } else {
               window.ShatiriCart.addItem(tool, 1);
               showToast('تمت إضافة «' + tool.name + '» إلى السلة', 'success');
@@ -1680,7 +1719,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const tool = state.tools.find(t => t.id === id);
         if (tool) {
           if ((tool.subTools && tool.subTools.length > 0) || (tool.colors && tool.colors.length > 0)) {
-            window.location.href = '/tool/' + encodeURIComponent(tool.id) + '/';
+            navigateToInternalProduct(tool.id);
           } else {
             window.ShatiriCart.addItem(tool, 1);
             showToast('تمت إضافة «' + tool.name + '» إلى السلة', 'success');

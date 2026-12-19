@@ -358,7 +358,7 @@
 
   <!-- App-Style Top Bar (Exact Match to Flutter ToolDetailsView AppBar) -->
   <header class="app-top-bar">
-    <a href="/" class="app-bar-back" title="رجوع" onclick="if(window.history.length>1){event.preventDefault();window.history.back();}">
+    <a href="/categories" class="app-bar-back" title="رجوع">
       <i class="fa-solid fa-arrow-right"></i>
     </a>
     <h1 class="app-bar-title" id="appBarToolTitle">تفاصيل المنتج</h1>
@@ -464,6 +464,108 @@
       var searchParams = new URLSearchParams(window.location.search);
       var toolId = (lastSeg ? decodeURIComponent(lastSeg) : '') || searchParams.get('id') || '';
 
+      var productReturnUrl = '/categories';
+      // Internal navigation is recorded in sessionStorage rather than a crawlable URL parameter.
+      var shouldUseHistoryBack = false;
+      var navigationKey = 'shatiriInternalProductNavigation';
+      try {
+        var pendingNavigation = JSON.parse(sessionStorage.getItem(navigationKey) || 'null');
+        sessionStorage.removeItem(navigationKey);
+        if (pendingNavigation && typeof pendingNavigation.path === 'string') {
+          var pendingPath = pendingNavigation.path;
+          var currentPath = window.location.pathname;
+          if (pendingPath.slice(-1) === '/') pendingPath = pendingPath.slice(0, -1);
+          if (currentPath.slice(-1) === '/') currentPath = currentPath.slice(0, -1);
+          var navigationAge = Date.now() - Number(pendingNavigation.at);
+          shouldUseHistoryBack = pendingPath === currentPath && navigationAge >= 0 && navigationAge <= 30000;
+        }
+      } catch (e) {
+        try { sessionStorage.removeItem(navigationKey); } catch (ignored) {}
+      }
+
+      function configureProductBackLinks() {
+        document.querySelectorAll('.app-bar-back').forEach(function (link) {
+          link.href = productReturnUrl;
+          if (shouldUseHistoryBack && !link.dataset.historyBackBound) {
+            link.dataset.historyBackBound = 'true';
+            link.addEventListener('click', function (event) {
+              event.preventDefault();
+              if (window.history.length > 1) window.history.back();
+              else window.location.href = productReturnUrl;
+            });
+          }
+        });
+      }
+
+      function resolveProductReturnUrl(tool) {
+        var category = tool && tool.category ? tool.category : {};
+        return Promise.resolve().then(function () {
+          return window.ShatiriApi && typeof window.ShatiriApi.getCategories === 'function'
+            ? window.ShatiriApi.getCategories()
+            : [];
+        }).then(function (categories) {
+          categories = Array.isArray(categories) ? categories : [];
+          var categoryDoc = categories.find(function (item) {
+            return category.id && String(item.id) === String(category.id);
+          });
+          if (!categoryDoc && category.name) {
+            categoryDoc = categories.find(function (item) { return item.name === category.name; });
+          }
+          var mainCat = null;
+          var subCat = null;
+
+          if (categoryDoc && categoryDoc.parentCategoryId) {
+            subCat = categoryDoc;
+            mainCat = categories.find(function (item) { return item.id === categoryDoc.parentCategoryId; }) || null;
+          } else if (categoryDoc) {
+            mainCat = categoryDoc;
+          }
+
+          if (!mainCat) {
+            var mainName = category.mainCategoryName || category.mainCategory || '';
+            mainCat = categories.find(function (item) {
+              return !item.parentCategoryId && item.name === mainName;
+            }) || null;
+          }
+
+          if (mainCat && !subCat) {
+            var subName = category.subCategoryName || '';
+            if (subName) {
+              subCat = categories.find(function (item) {
+                return item.parentCategoryId === mainCat.id && item.name === subName;
+              }) || null;
+            }
+          }
+
+          if (!mainCat) return '/categories';
+          var params = new URLSearchParams({ mainCatId: mainCat.id });
+          if (subCat) params.set('subCatId', subCat.id);
+          return '/categories?' + params.toString();
+        }).catch(function () {
+          return '/categories';
+        });
+      }
+
+      configureProductBackLinks();
+
+      // For direct external links (such as WhatsApp), intercept the first Back
+      // and replace this product entry with its category catalog. Internal site
+      // navigation keeps the browser's ordinary history behavior unchanged.
+      if (!shouldUseHistoryBack) {
+        try {
+          // Give the native browser a distinct category URL in its history stack.
+          // Some Android in-app browsers discard same-URL pushState entries on system Back.
+          var productPageUrl = window.location.href;
+          history.replaceState({ ...(history.state || {}), shatiriProductBackTarget: true }, '', productReturnUrl);
+          history.pushState({ shatiriProductBackGuard: true }, '', productPageUrl);
+          window.addEventListener('popstate', function (event) {
+            if (event.state && event.state.shatiriProductBackTarget) {
+              window.location.replace(productReturnUrl);
+            }
+          });
+        } catch (e) {}
+      }
+
       // 2. Mobile Deep Linking logic (Preserved strictly as required)
       var ua = navigator.userAgent || '';
       var isAndroid = /android/i.test(ua);
@@ -501,6 +603,11 @@
       }
 
       if (currentTool) {
+        resolveProductReturnUrl(currentTool).then(function (url) {
+          productReturnUrl = url;
+          configureProductBackLinks();
+        });
+
         var canonical = (window.ShatiriShare && typeof window.ShatiriShare.getCanonicalToolUrl === 'function')
           ? window.ShatiriShare.getCanonicalToolUrl(toolId)
           : ('https://alshatri.online/tool/' + encodeURIComponent(toolId) + '/');
@@ -515,24 +622,40 @@
         var price = parseFloat(currentTool.price || 0).toFixed(2);
         var catName = (currentTool.category && currentTool.category.name) ? currentTool.category.name : 'مواد بناء وعوازل';
         var company = currentTool.companyName ? currentTool.companyName.trim() : '';
+        var productBrand = typeof currentTool.brand === 'string' ? currentTool.brand.trim()
+          : (typeof currentTool.manufacturer === 'string' ? currentTool.manufacturer.trim() : '');
         var location = currentTool.location ? currentTool.location.trim() : 'جدة - شركة علي الشاطري التجارية';
         var description = currentTool.description || (name + ' - متوفر لدى شركة علي الشاطري التجارية لتوريد مواد البناء والعوازل والسباكة والكهرباء بأفضل الأسعار.');
         var rawImg = (currentTool.images && currentTool.images.length > 0 && currentTool.images[0]) ? currentTool.images[0] : (currentTool.image || '');
         var imageUrl = normalizeToolImageUrl(rawImg);
         
-        // Quantity & Stock status
-        var inStock = true;
-        if (currentTool.quantity !== undefined && currentTool.quantity !== null) {
-          var q = parseInt(currentTool.quantity, 10);
-          if (q <= 0) inStock = false;
-        }
+        // Only publish stock availability when the catalog has a numeric quantity.
+        var quantityValue = Number(currentTool.quantity);
+        var quantityIsKnown = currentTool.quantity !== undefined
+          && currentTool.quantity !== null
+          && String(currentTool.quantity).trim() !== ''
+          && Number.isFinite(quantityValue);
+        var availability = quantityIsKnown
+          ? (quantityValue > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock')
+          : '';
 
         // --- UPDATE SEO META TAGS ---
         var pageTitle = name + ' | سعر ' + price + ' ريال | الشاطري لمواد البناء';
         document.title = pageTitle;
         document.getElementById('pageTitle').textContent = pageTitle;
 
-        var metaDesc = name + ' - السعر: ' + price + ' ر.س. القسم: ' + catName + '. توريد جملة وتجزئة لكافة المشاريع بجدة والمملكة من شركة علي الشاطري التجارية.';
+        var sourceDescription = String(currentTool.description || '').replace(/\s+/g, ' ').trim();
+        var commaCount = (sourceDescription.match(/[,،]/g) || []).length;
+        var looksLikeKeywordList = sourceDescription.length >= 80 && commaCount >= 6 && !/[.!?؟؛]/.test(sourceDescription);
+        var metaDesc = sourceDescription.length >= 35 && !looksLikeKeywordList
+          ? name + ': ' + sourceDescription + ' السعر ' + price + ' ر.س.'
+          : name + ' - السعر: ' + price + ' ر.س. القسم: ' + catName + '. توريد جملة وتجزئة لمواد البناء بجدة والمملكة من شركة علي الشاطري التجارية.';
+        var metaCharacters = Array.from(metaDesc);
+        if (metaCharacters.length > 160) {
+          var metaPrefix = metaCharacters.slice(0, 159).join('');
+          var metaBoundary = metaPrefix.lastIndexOf(' ');
+          metaDesc = (metaBoundary >= 96 ? metaPrefix.slice(0, metaBoundary) : metaPrefix).trim() + '…';
+        }
         document.getElementById('metaDescription').setAttribute('content', metaDesc);
         document.getElementById('canonicalUrl').setAttribute('href', canonical);
 
@@ -555,21 +678,14 @@
           "name": name,
           "image": currentTool.images && currentTool.images.length > 0 ? currentTool.images : [imageUrl],
           "description": description,
-          "sku": toolId,
-          "mpn": toolId,
           "category": catName,
-          "brand": {
-            "@type": "Brand",
-            "name": company || "شركة علي الشاطري التجارية"
-          },
+          ...(productBrand ? { "brand": { "@type": "Brand", "name": productBrand } } : {}),
           "offers": {
             "@type": "Offer",
             "url": canonical,
             "priceCurrency": "SAR",
             "price": price,
-            "priceValidUntil": "2027-12-31",
-            "itemCondition": "https://schema.org/NewCondition",
-            "availability": inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+            ...(availability ? { "availability": availability } : {}),
             "seller": {
               "@type": "Organization",
               "name": "شركة علي الشاطري التجارية"
