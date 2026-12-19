@@ -77,6 +77,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     modalEl.classList.remove('open');
   }
 
+  function clearSearchState() {
+    state.searchQuery = '';
+    ['headerSearchInput', 'dedicatedSearchInput', 'catalogSearchInput'].forEach((id) => {
+      const input = document.getElementById(id);
+      if (input) input.value = '';
+    });
+    const clearBtn = document.getElementById('dedicatedSearchClearBtn');
+    if (clearBtn) clearBtn.style.display = 'none';
+  }
+
   function handlePopState(e) {
     // 1. If any modal is currently open, close it first without navigating away
     const openModals = document.querySelectorAll('.modal-backdrop.open');
@@ -84,6 +94,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       openModals.forEach(m => m.classList.remove('open'));
       return;
     }
+
+    // Clear the search term only when Back leaves search results for another view.
+    const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+    const isSearchDestination = currentPath === '/search' || currentPath.startsWith('/search/');
+    const leavingSearchView = state.currentView === 'search' && !isSearchDestination;
+    if (leavingSearchView) clearSearchState();
 
     // 2. Handle category sub-navigation states (mainCategory / subCategory)
     const st = e && e.state;
