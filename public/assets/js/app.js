@@ -143,7 +143,23 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // 4. Categories View: /categories or #view=categories
     if (path === '/categories' || hash === '#view=categories') {
+      const mainCatId = searchParams.get('mainCatId') || searchParams.get('mainCategoryId');
+      const subCatId = searchParams.get('subCatId') || searchParams.get('subCategoryId');
+      const subCat = subCatId ? state.categories.find(c => c.id === subCatId) : null;
+      let mainCat = mainCatId ? state.categories.find(c => c.id === mainCatId) : null;
+      if (!mainCat && subCat && subCat.parentCategoryId) {
+        mainCat = state.categories.find(c => c.id === subCat.parentCategoryId) || null;
+      }
+
       switchView('categories', pushHistory);
+      if (mainCat) {
+        openMainCategory(mainCat, false);
+        if (subCat && subCat.parentCategoryId === mainCat.id) {
+          openSubCategory(subCat, false);
+        }
+      } else {
+        resetCategoryHierarchy();
+      }
       return;
     }
 

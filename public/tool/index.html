@@ -358,7 +358,7 @@
 
   <!-- App-Style Top Bar (Exact Match to Flutter ToolDetailsView AppBar) -->
   <header class="app-top-bar">
-    <a href="/" class="app-bar-back" title="رجوع" onclick="if(window.history.length>1){event.preventDefault();window.history.back();}">
+    <a href="/categories" class="app-bar-back" title="رجوع">
       <i class="fa-solid fa-arrow-right"></i>
     </a>
     <h1 class="app-bar-title" id="appBarToolTitle">تفاصيل المنتج</h1>
@@ -464,6 +464,94 @@
       var searchParams = new URLSearchParams(window.location.search);
       var toolId = (lastSeg ? decodeURIComponent(lastSeg) : '') || searchParams.get('id') || '';
 
+      var productReturnUrl = '/categories';
+      var hasSameOriginReferrer = false;
+      var shouldUseHistoryBack = false;
+      try {
+        hasSameOriginReferrer = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
+        shouldUseHistoryBack = hasSameOriginReferrer && window.history.length > 1;
+      } catch (e) {}
+
+      function configureProductBackLinks() {
+        document.querySelectorAll('.app-bar-back').forEach(function (link) {
+          link.href = productReturnUrl;
+          if (shouldUseHistoryBack && !link.dataset.historyBackBound) {
+            link.dataset.historyBackBound = 'true';
+            link.addEventListener('click', function (event) {
+              event.preventDefault();
+              if (window.history.length > 1) window.history.back();
+              else window.location.href = productReturnUrl;
+            });
+          }
+        });
+      }
+
+      function resolveProductReturnUrl(tool) {
+        var category = tool && tool.category ? tool.category : {};
+        return Promise.resolve().then(function () {
+          return window.ShatiriApi && typeof window.ShatiriApi.getCategories === 'function'
+            ? window.ShatiriApi.getCategories()
+            : [];
+        }).then(function (categories) {
+          categories = Array.isArray(categories) ? categories : [];
+          var categoryDoc = categories.find(function (item) {
+            return category.id && String(item.id) === String(category.id);
+          });
+          if (!categoryDoc && category.name) {
+            categoryDoc = categories.find(function (item) { return item.name === category.name; });
+          }
+          var mainCat = null;
+          var subCat = null;
+
+          if (categoryDoc && categoryDoc.parentCategoryId) {
+            subCat = categoryDoc;
+            mainCat = categories.find(function (item) { return item.id === categoryDoc.parentCategoryId; }) || null;
+          } else if (categoryDoc) {
+            mainCat = categoryDoc;
+          }
+
+          if (!mainCat) {
+            var mainName = category.mainCategoryName || category.mainCategory || '';
+            mainCat = categories.find(function (item) {
+              return !item.parentCategoryId && item.name === mainName;
+            }) || null;
+          }
+
+          if (mainCat && !subCat) {
+            var subName = category.subCategoryName || '';
+            if (subName) {
+              subCat = categories.find(function (item) {
+                return item.parentCategoryId === mainCat.id && item.name === subName;
+              }) || null;
+            }
+          }
+
+          if (!mainCat) return '/categories';
+          var params = new URLSearchParams({ mainCatId: mainCat.id });
+          if (subCat) params.set('subCatId', subCat.id);
+          return '/categories?' + params.toString();
+        }).catch(function () {
+          return '/categories';
+        });
+      }
+
+      configureProductBackLinks();
+
+      // For direct external links (such as WhatsApp), intercept the first Back
+      // and replace this product entry with its category catalog. Internal site
+      // navigation keeps the browser's ordinary history behavior unchanged.
+      if (!shouldUseHistoryBack) {
+        try {
+          history.replaceState({ ...(history.state || {}), shatiriProductEntry: true }, '', window.location.href);
+          history.pushState({ shatiriProductBackGuard: true }, '', window.location.href);
+          window.addEventListener('popstate', function (event) {
+            if (event.state && event.state.shatiriProductEntry) {
+              window.location.replace(productReturnUrl);
+            }
+          });
+        } catch (e) {}
+      }
+
       // 2. Mobile Deep Linking logic (Preserved strictly as required)
       var ua = navigator.userAgent || '';
       var isAndroid = /android/i.test(ua);
@@ -501,6 +589,11 @@
       }
 
       if (currentTool) {
+        resolveProductReturnUrl(currentTool).then(function (url) {
+          productReturnUrl = url;
+          configureProductBackLinks();
+        });
+
         var canonical = (window.ShatiriShare && typeof window.ShatiriShare.getCanonicalToolUrl === 'function')
           ? window.ShatiriShare.getCanonicalToolUrl(toolId)
           : ('https://alshatri.online/tool/' + encodeURIComponent(toolId) + '/');
