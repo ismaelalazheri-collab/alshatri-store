@@ -1615,6 +1615,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     _catalogScrollObserver.observe(_catalogSentinel);
   }
 
+  function rememberInternalProductNavigation(target) {
+    try {
+      const url = new URL(target, window.location.origin);
+      const segments = url.pathname.split('/').filter(Boolean);
+      if (url.origin !== window.location.origin || segments.length !== 2 || segments[0] !== 'tool') return;
+      sessionStorage.setItem('shatiriInternalProductNavigation', JSON.stringify({ path: url.pathname, at: Date.now() }));
+    } catch (e) {}
+  }
+
+  function navigateToInternalProduct(toolId) {
+    const target = '/tool/' + encodeURIComponent(toolId) + '/';
+    rememberInternalProductNavigation(target);
+    window.location.href = target;
+  }
+
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = event.target;
+    const anchor = target && target.closest ? target.closest('a[href]') : null;
+    if (!anchor || (anchor.target && anchor.target.toLowerCase() !== '_self')) return;
+    rememberInternalProductNavigation(anchor.href);
+  }, true);
+
   function appendProductBatch(container, list, start, count) {
     const end = Math.min(start + count, list.length);
     const fragment = document.createDocumentFragment();
@@ -1638,7 +1661,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           const tool = state.tools.find(t => t.id === id);
           if (tool) {
             if ((tool.subTools && tool.subTools.length > 0) || (tool.colors && tool.colors.length > 0)) {
-              window.location.href = '/tool/' + encodeURIComponent(tool.id) + '/?shatiriInternal=1';
+              navigateToInternalProduct(tool.id);
             } else {
               window.ShatiriCart.addItem(tool, 1);
               showToast('تمت إضافة «' + tool.name + '» إلى السلة', 'success');
@@ -1662,7 +1685,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     wrap.className = 'flutter-product-card-wrap';
     wrap.setAttribute('data-id', tool.id);
     wrap.innerHTML =
-      '<a href="/tool/' + encodeURIComponent(tool.id) + '/?shatiriInternal=1" class="tool-card-link" data-id="' + escapeHtml(tool.id) + '" style="text-decoration:none;color:inherit;display:block;">' +
+      '<a href="/tool/' + encodeURIComponent(tool.id) + '/" class="tool-card-link" data-id="' + escapeHtml(tool.id) + '" style="text-decoration:none;color:inherit;display:block;">' +
         '<div class="tool-img-container">' +
           '<span class="tool-price-badge-pill">' + price + ' ر.س</span>' +
           '<img src="' + escapeHtml(img) + '" ' + (isEager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"') +
@@ -1696,7 +1719,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const tool = state.tools.find(t => t.id === id);
         if (tool) {
           if ((tool.subTools && tool.subTools.length > 0) || (tool.colors && tool.colors.length > 0)) {
-            window.location.href = '/tool/' + encodeURIComponent(tool.id) + '/?shatiriInternal=1';
+            navigateToInternalProduct(tool.id);
           } else {
             window.ShatiriCart.addItem(tool, 1);
             showToast('تمت إضافة «' + tool.name + '» إلى السلة', 'success');
@@ -1806,7 +1829,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <button type="button" id="modalShareProductBtn" class="btn-secondary" style="justify-content: center; padding: 11px;">
               📤 مشاركة رابط المنتج بالصورة
             </button>
-            <a href="/tool/${encodeURIComponent(tool.id)}/?shatiriInternal=1" style="text-align: center; font-size: 13px; color: var(--primary); text-decoration: underline; margin-top: 6px; padding: 4px;">
+            <a href="/tool/${encodeURIComponent(tool.id)}/" style="text-align: center; font-size: 13px; color: var(--primary); text-decoration: underline; margin-top: 6px; padding: 4px;">
               🔗 فتح صفحة المنتج المستقلة
             </a>
           </div>

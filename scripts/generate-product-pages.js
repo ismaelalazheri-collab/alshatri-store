@@ -200,6 +200,27 @@ function escapeXml(str) {
     .replace(/'/g, '&apos;');
 }
 
+function truncateMetaDescription(text, maxLength = 160) {
+  const characters = Array.from(String(text || '').replace(/\s+/g, ' ').trim());
+  if (characters.length <= maxLength) return characters.join('');
+  const prefix = characters.slice(0, maxLength - 1).join('');
+  const wordBoundary = prefix.lastIndexOf(' ');
+  return `${(wordBoundary >= maxLength * 0.6 ? prefix.slice(0, wordBoundary) : prefix).trim()}…`;
+}
+
+function buildProductMetaDescription(name, sourceDescription, price, categoryName) {
+  const normalizedDescription = String(sourceDescription || '').replace(/\s+/g, ' ').trim();
+  const commaCount = (normalizedDescription.match(/[,،]/g) || []).length;
+  const looksLikeKeywordList = normalizedDescription.length >= 80
+    && commaCount >= 6
+    && !/[.!?؟؛]/.test(normalizedDescription);
+  const useSourceDescription = normalizedDescription.length >= 35 && !looksLikeKeywordList;
+  const metaText = useSourceDescription
+    ? `${name}: ${normalizedDescription} السعر ${price} ر.س.`
+    : `${name} - السعر: ${price} ر.س. القسم: ${categoryName}. توريد جملة وتجزئة لمواد البناء بجدة والمملكة من شركة علي الشاطري التجارية.`;
+  return truncateMetaDescription(metaText);
+}
+
 // Generate the complete, self-contained, pre-rendered HTML for a product
 function generateProductHtml(tool, categories = []) {
   const toolId = tool.id;
@@ -208,17 +229,17 @@ function generateProductHtml(tool, categories = []) {
   const priceVal = parseFloat(tool.price || 0);
   const formattedPrice = priceVal.toFixed(2);
   
-  const catName = escapeHtml(
-    (tool.category && tool.category.name) ? tool.category.name.trim() : 'مواد بناء وعوازل'
-  );
+  const rawCatName = (tool.category && tool.category.name) ? tool.category.name.trim() : 'مواد بناء وعوازل';
+  const catName = escapeHtml(rawCatName);
   const company = escapeHtml(tool.companyName ? tool.companyName.trim() : '');
   const location = escapeHtml(
     tool.location ? tool.location.trim() : 'جدة - شركة علي الشاطري التجارية'
   );
 
   // Description fallback
-  let rawDesc = (tool.description && tool.description.trim())
-    ? tool.description.trim()
+  const sourceDescription = typeof tool.description === 'string' ? tool.description.trim() : '';
+  let rawDesc = sourceDescription
+    ? sourceDescription
     : ((tool.location && tool.location.trim().length > 20)
         ? tool.location.trim()
         : `${rawName} - متوفر لدى شركة علي الشاطري التجارية لتوريد مواد البناء والتشييد والعوازل والسباكة والكهرباء بأفضل الأسعار بالجملة والتجزئة لكافة المشاريع.`);
@@ -242,15 +263,22 @@ function generateProductHtml(tool, categories = []) {
   const metaImageUrl = mainImage.replace(/"/g, '&quot;');
   const ogImageType = tool._ogImageType || '';
 
-  // Stock status
-  let inStock = true;
-  if (tool.quantity !== undefined && tool.quantity !== null) {
-    const q = parseInt(tool.quantity, 10);
-    if (!isNaN(q) && q <= 0) inStock = false;
-  }
+  // Only state stock availability when the catalog provides a numeric quantity.
+  const quantityValue = Number(tool.quantity);
+  const quantityIsKnown = tool.quantity !== undefined
+    && tool.quantity !== null
+    && String(tool.quantity).trim() !== ''
+    && Number.isFinite(quantityValue);
+  const availability = quantityIsKnown
+    ? (quantityValue > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock')
+    : '';
+  const productBrand = typeof tool.brand === 'string' ? tool.brand.trim()
+    : (typeof tool.manufacturer === 'string' ? tool.manufacturer.trim() : '');
+  const productSku = typeof tool.sku === 'string' ? tool.sku.trim() : '';
+  const productMpn = typeof tool.mpn === 'string' ? tool.mpn.trim() : '';
 
   const pageTitle = `${rawName} | سعر ${formattedPrice} ريال | الشاطري لمواد البناء`;
-  const metaDesc = `${rawName} - السعر: ${formattedPrice} ر.س. القسم: ${catName}. توريد جملة وتجزئة لكافة المشاريع بجدة والمملكة من شركة علي الشاطري التجارية.`;
+  const metaDesc = buildProductMetaDescription(rawName, sourceDescription, formattedPrice, rawCatName);
 
   // JSON-LD Schema
   const jsonLdObj = {
@@ -261,21 +289,16 @@ function generateProductHtml(tool, categories = []) {
         "name": rawName,
         "image": normalizedImages,
         "description": rawDesc,
-        "sku": toolId,
-        "mpn": toolId,
-        "category": catName,
-        "brand": {
-          "@type": "Brand",
-          "name": (tool.companyName && tool.companyName.trim()) ? tool.companyName.trim() : "شركة علي الشاطري التجارية"
-        },
+        ...(productSku ? { "sku": productSku } : {}),
+        ...(productMpn ? { "mpn": productMpn } : {}),
+        "category": rawCatName,
+        ...(productBrand ? { "brand": { "@type": "Brand", "name": productBrand } } : {}),
         "offers": {
           "@type": "Offer",
           "url": canonicalUrl,
           "priceCurrency": "SAR",
           "price": formattedPrice,
-          "priceValidUntil": "2027-12-31",
-          "itemCondition": "https://schema.org/NewCondition",
-          "availability": inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+          ...(availability ? { "availability": availability } : {}),
           "seller": {
             "@type": "Organization",
             "name": "شركة علي الشاطري التجارية"
@@ -687,9 +710,23 @@ ${jsonLdString}
   <script>
     (function () {
       var productReturnUrl = ${JSON.stringify(productReturnUrl)};
-      // Only links explicitly emitted by the store are considered internal.
-      // WhatsApp/Android browsers can report stale same-origin referrers.
-      var shouldUseHistoryBack = new URLSearchParams(window.location.search).get('shatiriInternal') === '1';
+      // Internal navigation is recorded in sessionStorage, not in a crawlable URL parameter.
+      var shouldUseHistoryBack = false;
+      var navigationKey = 'shatiriInternalProductNavigation';
+      try {
+        var pendingNavigation = JSON.parse(sessionStorage.getItem(navigationKey) || 'null');
+        sessionStorage.removeItem(navigationKey);
+        if (pendingNavigation && typeof pendingNavigation.path === 'string') {
+          var pendingPath = pendingNavigation.path;
+          var currentPath = window.location.pathname;
+          if (pendingPath.slice(-1) === '/') pendingPath = pendingPath.slice(0, -1);
+          if (currentPath.slice(-1) === '/') currentPath = currentPath.slice(0, -1);
+          var navigationAge = Date.now() - Number(pendingNavigation.at);
+          shouldUseHistoryBack = pendingPath === currentPath && navigationAge >= 0 && navigationAge <= 30000;
+        }
+      } catch (e) {
+        try { sessionStorage.removeItem(navigationKey); } catch (ignored) {}
+      }
 
       var backLink = document.querySelector('.app-bar-back');
       if (backLink && shouldUseHistoryBack) {
@@ -949,7 +986,7 @@ function generateCategoryHtml(category, categoryTools, allActiveCategories) {
     const tImg = (Array.isArray(t.images) && t.images.length > 0) ? t.images[0] : (t.image || '/assets/images/logo.png');
     return `
       <div class="product-item-card" data-name="${tName}">
-        <a href="/tool/${encodeURIComponent(tId)}/?shatiriInternal=1" class="product-card-link">
+        <a href="/tool/${encodeURIComponent(tId)}/" class="product-card-link" onclick="if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){try{sessionStorage.setItem('shatiriInternalProductNavigation',JSON.stringify({path:this.pathname,at:Date.now()}))}catch(e){}}">
           <div class="product-card-img-wrap">
             <img src="${escapeHtml(tImg)}" alt="${tName}" loading="lazy" onerror="this.src='/assets/images/logo.png'" />
           </div>
@@ -1406,7 +1443,7 @@ function generateAllProductsHtml(tools, activeCategories) {
 
     return `
       <div class="product-item-card" data-name="${tName}" data-cat="${escapeHtml(catId)}">
-        <a href="/tool/${encodeURIComponent(tId)}/?shatiriInternal=1" class="product-card-link">
+        <a href="/tool/${encodeURIComponent(tId)}/" class="product-card-link" onclick="if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){try{sessionStorage.setItem('shatiriInternalProductNavigation',JSON.stringify({path:this.pathname,at:Date.now()}))}catch(e){}}">
           <div class="product-card-img-wrap">
             <img src="${escapeHtml(tImg)}" alt="${tName}" loading="lazy" onerror="this.src='/assets/images/logo.png'" />
           </div>

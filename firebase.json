@@ -97,6 +97,24 @@
           ]
         },
         {
+          "source": "/tool/**",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/categories",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/categories/**",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
           "source": "/**/*.{html,htm}",
           "headers": [
             { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
@@ -117,7 +135,6 @@
       ],
       "rewrites": [
         { "source": "/post/**", "destination": "/post/index.html" },
-        { "source": "/tool/**", "destination": "/tool/index.html" },
         { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
         { "source": "/robots.txt", "destination": "/robots.txt" },
         { "source": "/google-product-feed.xml", "destination": "/google-product-feed.xml" },
@@ -126,7 +143,7 @@
         { "source": "/search/**", "destination": "/index.html" },
         { "source": "/company/**", "destination": "/index.html" },
         { "source": "/categories", "destination": "/index.html" },
-        { "source": "**", "destination": "/index.html" }
+        { "source": "!/@(tool)/**", "destination": "/index.html" }
       ]
     },
     {
@@ -198,6 +215,24 @@
           ]
         },
         {
+          "source": "/tool/**",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/categories",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
+          "source": "/categories/**",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+          ]
+        },
+        {
           "source": "/**/*.{html,htm}",
           "headers": [
             { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
@@ -218,7 +253,6 @@
       ],
       "rewrites": [
         { "source": "/post/**", "destination": "/post/index.html" },
-        { "source": "/tool/**", "destination": "/tool/index.html" },
         { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
         { "source": "/robots.txt", "destination": "/robots.txt" },
         { "source": "/google-product-feed.xml", "destination": "/google-product-feed.xml" },
@@ -227,7 +261,7 @@
         { "source": "/search/**", "destination": "/index.html" },
         { "source": "/company/**", "destination": "/index.html" },
         { "source": "/categories", "destination": "/index.html" },
-        { "source": "**", "destination": "/index.html" }
+        { "source": "!/@(tool)/**", "destination": "/index.html" }
       ]
     }
   ]
