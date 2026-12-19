@@ -21,6 +21,44 @@ const CATEGORIES_OUTPUT_DIR = path.join(PUBLIC_DIR, 'category');
 const PRODUCTS_OUTPUT_DIR = path.join(PUBLIC_DIR, 'products');
 const SITEMAP_PATH = path.join(PUBLIC_DIR, 'sitemap.xml');
 
+function buildProductReturnUrl(tool, categories) {
+  const category = tool && tool.category ? tool.category : {};
+  categories = Array.isArray(categories) ? categories : [];
+
+  let categoryDoc = categories.find(item => category.id && String(item.id) === String(category.id));
+  if (!categoryDoc && category.name) {
+    categoryDoc = categories.find(item => item.name === category.name);
+  }
+
+  let mainCat = null;
+  let subCat = null;
+  if (categoryDoc && categoryDoc.parentCategoryId) {
+    subCat = categoryDoc;
+    mainCat = categories.find(item => String(item.id) === String(categoryDoc.parentCategoryId)) || null;
+  } else if (categoryDoc) {
+    mainCat = categoryDoc;
+  }
+
+  if (!mainCat) {
+    const mainName = category.mainCategoryName || category.mainCategory || '';
+    mainCat = categories.find(item => !item.parentCategoryId && item.name === mainName) || null;
+  }
+
+  if (mainCat && !subCat) {
+    const subName = category.subCategoryName || '';
+    if (subName) {
+      subCat = categories.find(item =>
+        String(item.parentCategoryId) === String(mainCat.id) && item.name === subName
+      ) || null;
+    }
+  }
+
+  if (!mainCat) return '/categories';
+  const params = new URLSearchParams({ mainCatId: mainCat.id });
+  if (subCat) params.set('subCatId', subCat.id);
+  return '/categories?' + params.toString();
+}
+
 // Helper to escape HTML characters
 function escapeHtml(str) {
   if (!str) return '';
@@ -163,7 +201,7 @@ function escapeXml(str) {
 }
 
 // Generate the complete, self-contained, pre-rendered HTML for a product
-function generateProductHtml(tool) {
+function generateProductHtml(tool, categories = []) {
   const toolId = tool.id;
   const rawName = (tool.name || 'أداة ومواد بناء').trim();
   const name = escapeHtml(rawName);
@@ -187,6 +225,7 @@ function generateProductHtml(tool) {
   const description = escapeHtml(rawDesc);
 
   const canonicalUrl = `${DOMAIN}/tool/${encodeURIComponent(toolId)}/`;
+  const productReturnUrl = buildProductReturnUrl(tool, categories);
   
   // Images
   const rawImages = (Array.isArray(tool.images) && tool.images.length > 0)
@@ -629,12 +668,12 @@ function generateProductHtml(tool) {
   <script type="application/ld+json">
 ${jsonLdString}
   </script>
-</head>
-<body>
+  </head>
+  <body>
 
   <!-- App-Style Top Bar (Exact Match to Flutter ToolDetailsView AppBar) -->
   <header class="app-top-bar">
-    <a href="/" class="app-bar-back" title="رجوع" onclick="if(window.history.length>1){event.preventDefault();window.history.back();}">
+    <a href="${escapeHtml(productReturnUrl)}" class="app-bar-back" title="رجوع">
       <i class="fa-solid fa-arrow-right"></i>
     </a>
     <h1 class="app-bar-title">${name}</h1>
@@ -644,6 +683,39 @@ ${jsonLdString}
       </button>
     </div>
   </header>
+
+  <script>
+    (function () {
+      var productReturnUrl = ${JSON.stringify(productReturnUrl)};
+      var hasSameOriginReferrer = false;
+      var shouldUseHistoryBack = false;
+      try {
+        hasSameOriginReferrer = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
+        shouldUseHistoryBack = hasSameOriginReferrer && window.history.length > 1;
+      } catch (e) {}
+
+      var backLink = document.querySelector('.app-bar-back');
+      if (backLink && shouldUseHistoryBack) {
+        backLink.addEventListener('click', function (event) {
+          event.preventDefault();
+          if (window.history.length > 1) window.history.back();
+          else window.location.href = productReturnUrl;
+        });
+      }
+
+      if (!shouldUseHistoryBack) {
+        try {
+          history.replaceState({ ...(history.state || {}), shatiriProductEntry: true }, '', window.location.href);
+          history.pushState({ shatiriProductBackGuard: true }, '', window.location.href);
+          window.addEventListener('popstate', function (event) {
+            if (event.state && event.state.shatiriProductEntry) {
+              window.location.replace(productReturnUrl);
+            }
+          });
+        } catch (e) {}
+      }
+    })();
+  </script>
 
   <!-- Product Detail Container (Exact Match to Flutter ToolDetailsView) -->
   <main class="flutter-product-shell">
@@ -1974,7 +2046,7 @@ async function main() {
       fs.mkdirSync(toolFolder, { recursive: true });
     }
 
-    const htmlContent = generateProductHtml(tool);
+    const htmlContent = generateProductHtml(tool, categories);
     const targetFile = path.join(toolFolder, 'index.html');
     fs.writeFileSync(targetFile, htmlContent, 'utf8');
     toolCount++;
