@@ -55,6 +55,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   let editingCatId = null;
   let editingSlideId = null;
   let activeOrderForAction = null;
+  let searchViewportBaselineHeight = 0;
+  let lastHomeBackAt = 0;
+  let backExitTraversal = false;
+  let restoringSearchAfterKeyboardBack = false;
 
   // ==========================================
   // MODAL & BROWSER/WEBVIEW BACK BUTTON NAVIGATION
@@ -90,6 +94,35 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (clearBtn) clearBtn.style.display = 'none';
   }
 
+  function rememberSearchViewportHeight() {
+    const heights = [window.innerHeight, document.documentElement?.clientHeight, window.visualViewport?.height]
+      .filter(height => Number.isFinite(height) && height > 0);
+    if (heights.length) searchViewportBaselineHeight = Math.max(searchViewportBaselineHeight, ...heights);
+  }
+
+  function isSearchKeyboardVisible() {
+    const virtualKeyboardHeight = window.navigator.virtualKeyboard?.boundingRect?.height || 0;
+    if (virtualKeyboardHeight > 100) return true;
+    if (!searchViewportBaselineHeight) return false;
+    const heights = [window.innerHeight, document.documentElement?.clientHeight, window.visualViewport?.height]
+      .filter(height => Number.isFinite(height) && height > 0);
+    if (!heights.length) return false;
+    const currentHeight = Math.min(...heights);
+    const hideThreshold = Math.max(120, searchViewportBaselineHeight * 0.15);
+    return searchViewportBaselineHeight - currentHeight > hideThreshold;
+  }
+
+  function ensureHomeBackGuard() {
+    if (state.currentView !== 'home') return;
+    if (history.state && history.state.view === 'home' && history.state.exitGuard) return;
+    try {
+      if (!history.state || history.state.view !== 'home') {
+        history.replaceState({ view: 'home' }, '', '/');
+      }
+      history.pushState({ view: 'home', exitGuard: true }, '', '/');
+    } catch (e) {}
+  }
+
   function handlePopState(e) {
     // 1. If any modal is currently open, close it first without navigating away
     const openModals = document.querySelectorAll('.modal-backdrop.open');
@@ -98,15 +131,25 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
-    // First Back while a search field is focused dismisses the keyboard only.
+    if (restoringSearchAfterKeyboardBack) {
+      restoringSearchAfterKeyboardBack = false;
+      return;
+    }
+    if (backExitTraversal) {
+      history.back();
+      return;
+    }
+
+    // Intercept Back only while the soft keyboard is visibly open. Android can
+    // hide it while leaving the input focused, so focus alone is not sufficient.
     const activeElement = document.activeElement;
     const searchInputFocused = activeElement &&
       (activeElement.id === 'headerSearchInput' || activeElement.id === 'dedicatedSearchInput');
-    if (state.currentView === 'search' && searchInputFocused) {
-      const query = (state.searchQuery || '').trim();
-      const searchUrl = query ? `/search?q=${encodeURIComponent(query)}` : '/search';
-      try { history.pushState({ view: 'search', q: query }, '', searchUrl); } catch (e) {}
+    if (state.currentView === 'search' && searchInputFocused && isSearchKeyboardVisible()) {
+      restoringSearchAfterKeyboardBack = true;
       activeElement.blur();
+      history.forward();
+      setTimeout(() => { restoringSearchAfterKeyboardBack = false; }, 1200);
       return;
     }
 
@@ -116,8 +159,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     const leavingSearchView = state.currentView === 'search' && !isSearchDestination;
     if (leavingSearchView) {
       clearSearchState();
-      try { history.replaceState({ view: 'home' }, '', '/'); } catch (e) {}
+      if (currentPath !== '/') {
+        try { history.replaceState({ view: 'home' }, '', '/'); } catch (e) {}
+      }
       switchView('home', false);
+      return;
+    }
+
+    if (state.currentView === 'home' && currentPath === '/' && !window.location.hash) {
+      const now = Date.now();
+      if (lastHomeBackAt && now - lastHomeBackAt <= 2000) {
+        lastHomeBackAt = 0;
+        backExitTraversal = true;
+        setTimeout(() => { backExitTraversal = false; }, 3000);
+        history.back();
+        return;
+      }
+      lastHomeBackAt = now;
+      showToast('اضغط زر الرجوع مرة أخرى خلال ثانيتين للخروج من الموقع', 'info');
+      ensureHomeBackGuard();
       return;
     }
 
@@ -596,6 +656,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     state.currentView = viewName;
+    if (viewName !== 'home') lastHomeBackAt = 0;
 
     // Toggle View Containers
     document.querySelectorAll('.app-view').forEach(view => {
@@ -639,6 +700,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
 
+    if (viewName === 'home') ensureHomeBackGuard();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -5427,6 +5489,7 @@ ${note ? `*ملاحظة الإدارة:* ${note}\n` : ''}${reason ? `*سبب ا�
     const headerSearch = document.getElementById('headerSearchInput');
     const headerSearchBtn = document.getElementById('headerSearchSubmitBtn');
     if (headerSearch) {
+      headerSearch.addEventListener('focus', rememberSearchViewportHeight);
       headerSearch.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
@@ -5461,6 +5524,7 @@ ${note ? `*ملاحظة الإدارة:* ${note}\n` : ''}${reason ? `*سبب ا�
     const searchHomeLink = document.getElementById('searchBackHomeLink');
 
     if (dedicatedInput) {
+      dedicatedInput.addEventListener('focus', rememberSearchViewportHeight);
       dedicatedInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
