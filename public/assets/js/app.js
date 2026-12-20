@@ -771,21 +771,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     let html = '';
     filtered.forEach(comp => {
       const img = comp.image || '/assets/images/logo.png';
-      const count = state.tools.filter(t => isToolMatchingCompany(t, comp)).length;
       html += `
-        <div class="company-brand-card" style="width: 100%; min-width: 0;" data-comp-id="${escapeHtml(comp.id)}" data-comp-name="${escapeHtml(comp.name)}">
-          <div class="company-brand-card-img-wrap">
-            <img src="${escapeHtml(img)}" class="company-brand-card-img" alt="${escapeHtml(comp.name)}" loading="lazy" onerror="this.onerror=null;this.src='/assets/images/logo.png'" />
-          </div>
-          <span class="company-brand-card-name" title="${escapeHtml(comp.name)}">${escapeHtml(comp.name)}</span>
-          <span class="company-brand-card-count">${count > 0 ? (count + ' منتج') : 'تصفح المواد'}</span>
-        </div>
+        <button type="button" class="all-company-card" data-comp-id="${escapeHtml(comp.id)}" data-comp-name="${escapeHtml(comp.name)}" aria-label="عرض منتجات ${escapeHtml(comp.name)}">
+          <span class="all-company-card-image-wrap">
+            <img src="${escapeHtml(img)}" class="all-company-card-image" alt="${escapeHtml(comp.name)}" loading="lazy" onerror="this.onerror=null;this.src='/assets/images/logo.png'" />
+          </span>
+          <span class="all-company-card-name">${escapeHtml(comp.name)}</span>
+        </button>
       `;
     });
 
     grid.innerHTML = html;
 
-    grid.querySelectorAll('.company-brand-card').forEach(card => {
+    grid.querySelectorAll('.all-company-card').forEach(card => {
       card.addEventListener('click', () => {
         const compId = card.getAttribute('data-comp-id');
         const compName = card.getAttribute('data-comp-name');
