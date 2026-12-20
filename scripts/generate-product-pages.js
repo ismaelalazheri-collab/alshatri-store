@@ -429,6 +429,20 @@ function generateProductHtml(tool, categories = []) {
       flex-shrink: 0;
       transition: all 0.15s ease;
     }
+    .app-bar-back {
+      width: auto;
+      min-width: 76px;
+      max-width: 124px;
+      padding: 0 12px;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .app-bar-back-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .app-bar-back:hover, .app-bar-icon-btn:hover {
       background: #eef4fb;
       border-color: #cbd5e1;
@@ -696,8 +710,9 @@ ${jsonLdString}
 
   <!-- App-Style Top Bar (Exact Match to Flutter ToolDetailsView AppBar) -->
   <header class="app-top-bar">
-    <a href="${escapeHtml(productReturnUrl)}" class="app-bar-back" title="رجوع">
+    <a href="${escapeHtml(productReturnUrl)}" class="app-bar-back" title="رجوع" aria-label="رجوع">
       <i class="fa-solid fa-arrow-right"></i>
+      <span class="app-bar-back-label">رجوع</span>
     </a>
     <h1 class="app-bar-title">${name}</h1>
     <div class="app-bar-actions">
@@ -832,6 +847,40 @@ ${jsonLdString}
 
   <script src="/assets/js/firebase-config.js?v=9.9"></script>
   <script src="/assets/js/cart.js?v=9.9"></script>
+  <nav class="mobile-bottom-nav product-bottom-nav" aria-label="التنقل الرئيسي">
+    <a class="bottom-nav-tab" data-view="home" href="/" aria-label="الرئيسية">
+      <span class="tab-icon"><i class="fa-solid fa-house"></i></span>
+      <span>الرئيسية</span>
+    </a>
+    <a class="bottom-nav-tab" data-view="categories" href="/categories" aria-label="الأقسام">
+      <span class="tab-icon"><i class="fa-solid fa-layer-group"></i></span>
+      <span>الأقسام</span>
+    </a>
+    <a class="bottom-nav-tab" data-view="cart" href="/#view=cart" aria-label="السلة">
+      <span class="tab-icon"><i class="fa-solid fa-cart-shopping"></i></span>
+      <span class="bottom-nav-badge" style="display: none;">0</span>
+      <span>السلة</span>
+    </a>
+    <a class="bottom-nav-tab" data-view="orders" href="/#view=orders" aria-label="طلباتي">
+      <span class="tab-icon"><i class="fa-solid fa-receipt"></i></span>
+      <span>طلباتي</span>
+    </a>
+  </nav>
+  <script>
+    (function () {
+      function updateProductCartBadge() {
+        var count = window.ShatiriCart && typeof window.ShatiriCart.getCount === 'function'
+          ? window.ShatiriCart.getCount()
+          : 0;
+        document.querySelectorAll('.product-bottom-nav .bottom-nav-badge').forEach(function (badge) {
+          badge.textContent = count > 99 ? '99+' : String(count);
+          badge.style.display = count > 0 ? 'flex' : 'none';
+        });
+      }
+      updateProductCartBadge();
+      window.addEventListener('shatiri:cart-updated', updateProductCartBadge);
+    })();
+  </script>
   <script src="/assets/js/tool-hydrate.js?v=9.9"></script>
   <script>
     (function () {
