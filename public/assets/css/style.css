@@ -3304,7 +3304,7 @@ body.is-admin-view .admin-dashboard-container {
   white-space: nowrap;
 }
 
-/* Homepage company cards match the app: larger, full-bleed brand imagery. */
+/* Phone card dimensions follow the app's 428×926 ScreenUtil design size. */
 #homeCompaniesScroll .company-brand-card {
   flex: 0 0 140px;
   width: 140px;
@@ -3313,6 +3313,15 @@ body.is-admin-view .admin-dashboard-container {
   align-items: stretch;
   justify-content: flex-start;
   border-radius: 16px;
+}
+
+@media (max-width: 649px) {
+  #homeCompaniesScroll .company-brand-card {
+    flex: 0 0 32.7103vw;
+    width: 32.7103vw;
+    height: 19.4384vh;
+    height: 19.4384lvh;
+  }
 }
 
 #homeCompaniesScroll .company-brand-card-img-wrap {
@@ -3645,4 +3654,3 @@ body.is-admin-view .admin-dashboard-container {
   align-items: center;
   gap: 6px;
 }
-
