@@ -373,12 +373,39 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   async function syncLiveBackgroundData() {
     try {
-      const [liveCategories, liveTools] = await Promise.all([
+      const [liveCategories, liveTools, liveCompanies] = await Promise.all([
         window.ShatiriApi.getCategories(),
-        window.ShatiriApi.getTools()
+        window.ShatiriApi.getTools(),
+        window.ShatiriApi.getCompanies()
       ]);
 
       let changed = false;
+      let companiesChanged = false;
+
+      if (Array.isArray(liveCompanies) && liveCompanies.length > 0) {
+        const currentCompaniesById = new Map(state.companies.map(company => [company.id, company]));
+        const companyDataChanged = liveCompanies.length !== state.companies.length || liveCompanies.some(company => {
+          const current = currentCompaniesById.get(company.id);
+          return !current || current.name !== company.name || current.image !== company.image ||
+            Number(current.order || 0) !== Number(company.order || 0) || current.ownerId !== company.ownerId;
+        });
+
+        if (companyDataChanged) {
+          state.companies = liveCompanies.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+          companiesChanged = true;
+          changed = true;
+        }
+      }
+
+      if (companiesChanged) {
+        renderHomeCompanies();
+        if (state.currentView === 'companies') {
+          const searchInput = document.getElementById('allCompaniesSearchInput');
+          renderAllCompaniesPage(searchInput ? searchInput.value : '');
+        } else if (state.currentView === 'company' && state.selectedCompanyId) {
+          openCompanyPage(state.selectedCompanyId, false, false);
+        }
+      }
       if (Array.isArray(liveTools) && liveTools.length > 0) {
         let toolsChanged = false;
         const liveMap = new Map();
@@ -815,7 +842,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // Dedicated Company Page Controller (/company/{companyId})
-  function openCompanyPage(companyIdentifier, pushHistory = true) {
+  function openCompanyPage(companyIdentifier, pushHistory = true, scrollToTop = true) {
     if (!companyIdentifier) return;
 
     // Find matching company in state
@@ -881,7 +908,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     switchView('company', false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // Dedicated Search Page Controller (/search?q=...)
