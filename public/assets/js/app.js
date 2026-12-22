@@ -1239,7 +1239,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const badgeText = subCount > 0 ? `${subCount} أقسام فرعية` : 'تصفح المواد';
 
       html += `
-        <div class="main-cat-card" data-cat-id="${escapeHtml(cat.id)}">
+        <a href="/category/${encodeURIComponent(cat.id)}/" class="main-cat-card" data-cat-id="${escapeHtml(cat.id)}" style="text-decoration:none;color:inherit;">
           <img src="${escapeHtml(img)}" class="main-cat-img" alt="${escapeHtml(cat.name)}" onerror="this.src='assets/images/tools.png'" />
           <div class="main-cat-info">
             <div class="main-cat-title">${escapeHtml(cat.name)}</div>
@@ -1249,14 +1249,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             </span>
           </div>
           <i class="fa-solid fa-chevron-left main-cat-arrow"></i>
-        </div>
+        </a>
       `;
     });
 
     grid.innerHTML = html;
 
     grid.querySelectorAll('.main-cat-card').forEach(card => {
-      card.addEventListener('click', () => {
+      card.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        e.preventDefault();
         const catId = card.getAttribute('data-cat-id');
         const cat = state.categories.find(c => c.id === catId);
         if (cat) openMainCategory(cat);
@@ -1360,17 +1362,19 @@ document.addEventListener('DOMContentLoaded', async () => {
       const isActive = state.activeSubCategory && state.activeSubCategory.id === sub.id;
 
       html += `
-        <div class="sub-cat-card ${isActive ? 'active' : ''}" data-sub-id="${escapeHtml(sub.id)}">
+        <a href="/category/${encodeURIComponent(sub.id)}/" class="sub-cat-card ${isActive ? 'active' : ''}" data-sub-id="${escapeHtml(sub.id)}" style="text-decoration:none;color:inherit;">
           <img src="${escapeHtml(img)}" class="sub-cat-img" alt="${escapeHtml(sub.name)}" onerror="this.src='assets/images/tools.png'" />
           <div class="sub-cat-title">${escapeHtml(sub.name)}</div>
-        </div>
+        </a>
       `;
     });
 
     grid.innerHTML = html;
 
     grid.querySelectorAll('.sub-cat-card').forEach(card => {
-      card.addEventListener('click', () => {
+      card.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        e.preventDefault();
         const subId = card.getAttribute('data-sub-id');
         const sub = state.categories.find(c => c.id === subId);
         if (sub) openSubCategory(sub);
