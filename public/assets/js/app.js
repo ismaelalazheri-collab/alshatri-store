@@ -1300,6 +1300,26 @@ document.addEventListener('DOMContentLoaded', async () => {
     const titleEl = document.getElementById('currentMainCatTitle');
     if (titleEl) titleEl.textContent = `الأقسام الفرعية لـ "${mainCat.name}"`;
 
+    // Alshatri: category description (2 lines + عرض المزيد) - plumbing & electric only
+    const __descBox = document.getElementById('catDescBox');
+    const __descText = document.getElementById('catDescText');
+    const __descBtn = document.getElementById('catDescMoreBtn');
+    const __catDescs = {
+      'r3gs7AkI9xJTO9kjD9w9': 'قسم السباكة في تطبيق الشاطري هو وجهتك المتكاملة لتأسيس وتشطيب دورات المياه والمطابخ في مشروعك، حيث يوفر لك الشاطري تشكيلة واسعة من منتجات السباكة الأصلية والمعتمدة بجودة عالية وأسعار تنافسية بالجملة والتجزئة. يضم القسم الخلاطات، كراسي الحمام، المغاسل والمرايا، الشطافات، إكسسوارات الحمام، السخانات، مضخات المياه، المواسير وقطع التأسيس، ليات الماء، الصفايات، السيفونات وأغطية الخزانات من أفضل العلامات التجارية. تصفح الأقسام الفرعية داخل التطبيق، قارن المقاسات والخيارات والأسعار المحدثة لحظة بلحظة، ثم أضف احتياجك إلى السلة أو أرسل قائمتك مباشرة إلى فريق مبيعات الشاطري عبر واتساب للحصول على عرض سعر سريع لمشروعك في جدة وكافة مناطق المملكة.',
+      'CgdwzqSfZrqbHdQkj7t0': 'قسم الكهرباء في تطبيق الشاطري يجمع لك كل ما يحتاجه مشروعك من التأسيس حتى اللمسة الأخيرة، من أسلاك وعلب وطبالين وقواطع وتمديدات كهرباء، إلى الأفياش والمفاتيح والتوصيلات، إضافة إلى تشكيلة ضخمة من الإضاءة تشمل الثريات والنجف، السبوت لايت، أشرطة الليد، الإنارة الجدارية واللمبات ومراوح الشفط. جميع المنتجات معروضة في التطبيق بصورها ومقاساتها وخياراتها وأسعارها المحدثة، لتطلبها بسهولة بالجملة أو التجزئة، أو تتواصل مع إدارة مبيعات المشاريع في الشاطري عبر واتساب للحصول على تسعيرة كاملة وسريعة لمشروعك.'
+    };
+    if (__descBox && __descText) {
+      const __d = __catDescs[mainCat.id] || '';
+      if (__d) {
+        __descText.textContent = __d;
+        __descText.classList.add('clamped');
+        if (__descBtn) __descBtn.textContent = 'عرض المزيد ▾';
+        __descBox.style.display = 'block';
+      } else {
+        __descBox.style.display = 'none';
+      }
+    }
+
     // 3. Render Subcategories
     renderSubCategoriesGrid(mainCat);
 

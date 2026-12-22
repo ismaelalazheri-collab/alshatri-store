@@ -153,7 +153,13 @@
     ]
   }
   </script>
-</head>
+<style>
+/* Alshatri category description: 2 lines + عرض المزيد */
+.cat-desc-box{margin-top:8px;background:#f4f9ff;border:1px solid #dbeafe;border-radius:12px;padding:10px 12px}
+.cat-desc-text{font-size:14px;line-height:1.85;color:#33465a}
+.cat-desc-text.clamped{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cat-desc-more{margin-top:6px;background:none;border:none;color:#0b5cad;font-size:13px;font-weight:800;cursor:pointer;padding:2px 0}
+</style></head>
 <body>
 
   <!-- Flutter Native Style Curved Hero App Bar (HomeAppBar & BaseAppBarClipper) -->
@@ -418,7 +424,11 @@
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
           <div>
             <h3 id="currentMainCatTitle" style="font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 4px;">الأقسام الفرعية</h3>
-            <p style="font-size: 13px; color: var(--text-muted); margin: 0;">اختر القسم الفرعي لتصفح المواد والمستلزمات الخاصة به</p>
+            <div id="catDescBox" class="cat-desc-box" style="display:none;">
+            <p id="catDescText" class="cat-desc-text clamped"></p>
+            <button type="button" id="catDescMoreBtn" class="cat-desc-more" onclick="toggleCatDesc()">عرض المزيد ▾</button>
+          </div>
+          <p style="font-size: 13px; color: var(--text-muted); margin: 0;">اختر القسم الفرعي لتصفح المواد والمستلزمات الخاصة به</p>
           </div>
           <button id="viewAllInMainCatBtn" class="btn-primary" style="font-size: 13px; padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px;">
             <i class="fa-solid fa-boxes-stacked"></i>
@@ -2022,6 +2032,6 @@
   <script src="/assets/js/firebase-config.js?v=10.1"></script>
   <script src="/assets/js/api.js?v=9.5"></script>
   <script src="/assets/js/cart.js?v=10.0"></script>
-  <script src="/assets/js/app.js?v=10.8"></script>
+  <script src="/assets/js/app.js?v=10.9"></script>
 </body>
 </html>
