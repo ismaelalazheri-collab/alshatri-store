@@ -2092,6 +2092,12 @@ async function main() {
     const catId = t.category && t.category.id ? t.category.id : null;
     if (catId && categoryMap.has(catId)) {
       categoryMap.get(catId).tools.push(t);
+      // Also include tool in its parent main category page (e.g. سباكة / كهرباء)
+      const __catDoc = categoryMap.get(catId);
+      const __parentId = __catDoc && __catDoc.parentCategoryId;
+      if (__parentId && categoryMap.has(__parentId)) {
+        categoryMap.get(__parentId).tools.push(t);
+      }
     } else if (catId) {
       // Category referenced in tool but not in categories collection
       const catName = t.category.name || 'قسم مواد بناء';
