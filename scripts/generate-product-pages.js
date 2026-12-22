@@ -1224,6 +1224,10 @@ function generateCategoryHtml(category, categoryTools, allActiveCategories) {
       border: 1px solid rgba(255,255,255,0.3);
       white-space: nowrap;
     }
+    .cat-desc-box{margin-top:14px;background:#f4f9ff;border:1px solid #dbeafe;border-radius:12px;padding:12px 14px}
+    .cat-desc-text{font-size:14px;line-height:1.85;color:#33465a}
+    .cat-desc-text.clamped{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .cat-desc-more{margin-top:6px;background:none;border:none;color:#0b5cad;font-size:13px;font-weight:800;cursor:pointer;padding:2px 0}
 
     .categories-chips-wrap {
       display: flex;
@@ -1413,6 +1417,15 @@ ${JSON.stringify(jsonLdObj, null, 2)}
       </div>
     </div>
 
+    ${(() => {
+      const __descs = {
+        'r3gs7AkI9xJTO9kjD9w9': 'قسم السباكة في تطبيق الشاطري هو وجهتك المتكاملة لتأسيس وتشطيب دورات المياه والمطابخ في مشروعك، حيث يوفر لك الشاطري تشكيلة واسعة من منتجات السباكة الأصلية والمعتمدة بجودة عالية وأسعار تنافسية بالجملة والتجزئة. يضم القسم الخلاطات، كراسي الحمام، المغاسل والمرايا، الشطافات، إكسسوارات الحمام، السخانات، مضخات المياه، المواسير وقطع التأسيس، ليات الماء، الصفايات، السيفونات وأغطية الخزانات من أفضل العلامات التجارية. تصفح الأقسام الفرعية داخل التطبيق، قارن المقاسات والخيارات والأسعار المحدثة لحظة بلحظة، ثم أضف احتياجك إلى السلة أو أرسل قائمتك مباشرة إلى فريق مبيعات الشاطري عبر واتساب للحصول على عرض سعر سريع لمشروعك في جدة وكافة مناطق المملكة.',
+        'CgdwzqSfZrqbHdQkj7t0': 'قسم الكهرباء في تطبيق الشاطري يجمع لك كل ما يحتاجه مشروعك من التأسيس حتى اللمسة الأخيرة، من أسلاك وعلب وطبالين وقواطع وتمديدات كهرباء، إلى الأفياش والمفاتيح والتوصيلات، إضافة إلى تشكيلة ضخمة من الإضاءة تشمل الثريات والنجف، السبوت لايت، أشرطة الليد، الإنارة الجدارية واللمبات ومراوح الشفط. جميع المنتجات معروضة في التطبيق بصورها ومقاساتها وخياراتها وأسعارها المحدثة، لتطلبها بسهولة بالجملة أو التجزئة، أو تتواصل مع إدارة مبيعات المشاريع في الشاطري عبر واتساب للحصول على تسعيرة كاملة وسريعة لمشروعك.'
+      };
+      const __d = __descs[catId] || '';
+      return __d ? `<div class="cat-desc-box"><p class="cat-desc-text clamped" id="catDescText">${__d}</p><button type="button" class="cat-desc-more" onclick="toggleCatDesc()">عرض المزيد ▾</button></div>` : '';
+    })()}
+
     <!-- Category Chips -->
     <div class="categories-chips-wrap">
       <a href="/products/" class="category-chip">🏪 كافة الأقسام والمنتجات</a>
@@ -1442,6 +1455,15 @@ ${JSON.stringify(jsonLdObj, null, 2)}
     </div>
   </footer>
 
+  <script>
+    function toggleCatDesc(){
+      var t=document.getElementById('catDescText');
+      var b=document.querySelector('.cat-desc-more');
+      if(!t||!b) return;
+      var clamped=t.classList.toggle('clamped');
+      b.textContent=clamped?'عرض المزيد ▾':'عرض أقل ▴';
+    }
+  </script>
   <script src="/assets/js/catalog-hydrate.js"></script>
 </body>
 </html>`;
