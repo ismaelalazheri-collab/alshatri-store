@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
 
   const DEFAULT_ADMIN_PASSCODE = 'shatiri2026';
+  let categoryDescriptions = {};
 
   // Get the active admin passcode (custom or default)
   function getAdminPasscode() {
@@ -196,6 +197,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   window.openSearchPage = openSearchPage;
   window.openCompanyPage = openCompanyPage;
   window.switchView = switchView;
+  window.toggleCatDesc = function () {
+    const text = document.getElementById('catDescText');
+    const button = document.getElementById('catDescMoreBtn');
+    if (!text || !button) return;
+    const clamped = text.classList.toggle('clamped');
+    button.textContent = clamped ? 'عرض المزيد ▾' : 'عرض أقل ▴';
+  };
 
   // Initialize
   checkAdminAuth();
@@ -207,6 +215,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   initAdminSearchAndFilters();
   window.addEventListener('popstate', handlePopState);
   window.addEventListener('hashchange', checkUrlForAdmin);
+  try {
+    const descResponse = await fetch('/data/category-descriptions.json', { cache: 'no-cache' });
+    if (descResponse.ok) categoryDescriptions = await descResponse.json();
+  } catch (e) {
+    console.warn('Category descriptions could not be loaded:', e);
+  }
   await loadInitialData();
   handleUrlRouting(false);
 
@@ -692,18 +706,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     mainCats.forEach(cat => {
       const img = cat.image || 'assets/images/tools.png';
       html += `
-        <div class="flutter-category-item-card" data-cat-id="${escapeHtml(cat.id)}" data-cat-name="${escapeHtml(cat.name)}">
+        <a href="/category/${encodeURIComponent(cat.id)}/" class="flutter-category-item-card" data-cat-id="${escapeHtml(cat.id)}" data-cat-name="${escapeHtml(cat.name)}" aria-label="فتح قسم ${escapeHtml(cat.name)}" style="text-decoration:none;color:inherit;">
           <img src="${escapeHtml(img)}" class="cat-circle-img-box" alt="${escapeHtml(cat.name)}" onerror="this.src='assets/images/tools.png'" />
           <span class="cat-title-text">${escapeHtml(cat.name)}</span>
           <div class="cat-corner-bubble"></div>
-        </div>
+        </a>
       `;
     });
 
     container.innerHTML = html;
 
     container.querySelectorAll('.flutter-category-item-card').forEach(card => {
-      card.addEventListener('click', () => {
+      card.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+        e.preventDefault();
         const catId = card.getAttribute('data-cat-id');
         const cat = state.categories.find(c => c.id === catId);
         if (cat) {
@@ -754,20 +770,22 @@ document.addEventListener('DOMContentLoaded', async () => {
       const img = comp.image || 'assets/images/logo.png';
       const count = state.tools.filter(t => isToolMatchingCompany(t, comp)).length;
       html += `
-        <div class="company-brand-card" data-comp-id="${escapeHtml(comp.id)}" data-comp-name="${escapeHtml(comp.name)}">
+        <a href="/company/${encodeURIComponent(comp.id || comp.name)}/" class="company-brand-card" data-comp-id="${escapeHtml(comp.id)}" data-comp-name="${escapeHtml(comp.name)}" aria-label="عرض منتجات ${escapeHtml(comp.name)}" style="text-decoration:none;color:inherit;">
           <div class="company-brand-card-img-wrap">
             <img src="${escapeHtml(img)}" class="company-brand-card-img" alt="${escapeHtml(comp.name)}" loading="lazy" onerror="this.src='assets/images/logo.png'" />
           </div>
           <span class="company-brand-card-name" title="${escapeHtml(comp.name)}">${escapeHtml(comp.name)}</span>
           <span class="company-brand-card-count">${count > 0 ? (count + ' منتج') : 'تصفح المواد'}</span>
-        </div>
+        </a>
       `;
     });
 
     container.innerHTML = html;
 
     container.querySelectorAll('.company-brand-card').forEach(card => {
-      card.addEventListener('click', () => {
+      card.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+        e.preventDefault();
         const compId = card.getAttribute('data-comp-id');
         const compName = card.getAttribute('data-comp-name');
         openCompanyPage(compId || compName, true);
@@ -799,19 +817,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     filtered.forEach(comp => {
       const img = comp.image || '/assets/images/logo.png';
       html += `
-        <button type="button" class="all-company-card" data-comp-id="${escapeHtml(comp.id)}" data-comp-name="${escapeHtml(comp.name)}" aria-label="عرض منتجات ${escapeHtml(comp.name)}">
+        <a href="/company/${encodeURIComponent(comp.id || comp.name)}/" class="all-company-card" data-comp-id="${escapeHtml(comp.id)}" data-comp-name="${escapeHtml(comp.name)}" aria-label="عرض منتجات ${escapeHtml(comp.name)}" style="text-decoration:none;color:inherit;">
           <span class="all-company-card-image-wrap">
             <img src="${escapeHtml(img)}" class="all-company-card-image" alt="${escapeHtml(comp.name)}" loading="lazy" onerror="this.onerror=null;this.src='/assets/images/logo.png'" />
           </span>
           <span class="all-company-card-name">${escapeHtml(comp.name)}</span>
-        </button>
+        </a>
       `;
     });
 
     grid.innerHTML = html;
 
     grid.querySelectorAll('.all-company-card').forEach(card => {
-      card.addEventListener('click', () => {
+      card.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+        e.preventDefault();
         const compId = card.getAttribute('data-comp-id');
         const compName = card.getAttribute('data-comp-name');
         openCompanyPage(compId || compName, true);
@@ -823,6 +843,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (homeCompaniesMoreBtn) {
     homeCompaniesMoreBtn.addEventListener('click', () => {
       switchView('companies', true);
+    });
+  }
+
+  const homeCategoriesMoreBtn = document.getElementById('homeCategoriesMoreBtn');
+  if (homeCategoriesMoreBtn) {
+    homeCategoriesMoreBtn.addEventListener('click', () => {
+      switchView('categories', true);
+      resetCategoryHierarchy();
     });
   }
 
@@ -1302,16 +1330,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     const titleEl = document.getElementById('currentMainCatTitle');
     if (titleEl) titleEl.textContent = `الأقسام الفرعية لـ "${mainCat.name}"`;
 
-    // Alshatri: category description (2 lines + عرض المزيد) - plumbing & electric only
+    // Main-category descriptions are shared by the app and generated category pages.
     const __descBox = document.getElementById('catDescBox');
     const __descText = document.getElementById('catDescText');
     const __descBtn = document.getElementById('catDescMoreBtn');
-    const __catDescs = {
-      'r3gs7AkI9xJTO9kjD9w9': 'قسم السباكة في تطبيق الشاطري هو وجهتك المتكاملة لتأسيس وتشطيب دورات المياه والمطابخ في مشروعك، حيث يوفر لك الشاطري تشكيلة واسعة من منتجات السباكة الأصلية والمعتمدة بجودة عالية وأسعار تنافسية بالجملة والتجزئة. يضم القسم الخلاطات، كراسي الحمام، المغاسل والمرايا، الشطافات، إكسسوارات الحمام، السخانات، مضخات المياه، المواسير وقطع التأسيس، ليات الماء، الصفايات، السيفونات وأغطية الخزانات من أفضل العلامات التجارية. تصفح الأقسام الفرعية داخل التطبيق، قارن المقاسات والخيارات والأسعار المحدثة لحظة بلحظة، ثم أضف احتياجك إلى السلة أو أرسل قائمتك مباشرة إلى فريق مبيعات الشاطري عبر واتساب للحصول على عرض سعر سريع لمشروعك في جدة وكافة مناطق المملكة.',
-      'CgdwzqSfZrqbHdQkj7t0': 'قسم الكهرباء في تطبيق الشاطري يجمع لك كل ما يحتاجه مشروعك من التأسيس حتى اللمسة الأخيرة، من أسلاك وعلب وطبالين وقواطع وتمديدات كهرباء، إلى الأفياش والمفاتيح والتوصيلات، إضافة إلى تشكيلة ضخمة من الإضاءة تشمل الثريات والنجف، السبوت لايت، أشرطة الليد، الإنارة الجدارية واللمبات ومراوح الشفط. جميع المنتجات معروضة في التطبيق بصورها ومقاساتها وخياراتها وأسعارها المحدثة، لتطلبها بسهولة بالجملة أو التجزئة، أو تتواصل مع إدارة مبيعات المشاريع في الشاطري عبر واتساب للحصول على تسعيرة كاملة وسريعة لمشروعك.'
-    };
     if (__descBox && __descText) {
-      const __d = __catDescs[mainCat.id] || '';
+      const __d = categoryDescriptions[mainCat.id] || '';
       if (__d) {
         __descText.textContent = __d;
         __descText.classList.add('clamped');

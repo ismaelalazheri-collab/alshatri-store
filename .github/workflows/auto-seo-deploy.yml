@@ -24,6 +24,9 @@ jobs:
       - name: Generate pre-rendered product, category & sitemap files from Firestore
         run: node scripts/generate-product-pages.js
 
+      - name: Verify category pages, product links & share metadata
+        run: node scripts/verify-category-pages.js
+
       - name: Deploy to Firebase Hosting (shatiri-sa & alshatiri-store-2026)
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:

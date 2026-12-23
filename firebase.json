@@ -141,6 +141,7 @@
         { "source": "/googleb5c186593144d9f0.html", "destination": "/googleb5c186593144d9f0.html" },
         { "source": "/search", "destination": "/index.html" },
         { "source": "/search/**", "destination": "/index.html" },
+        { "source": "/category/**", "destination": "/category-not-found.html" },
         { "source": "/company/**", "destination": "/index.html" },
         { "source": "/categories", "destination": "/index.html" },
         { "source": "!/@(tool)/**", "destination": "/index.html" }
@@ -259,6 +260,7 @@
         { "source": "/googleb5c186593144d9f0.html", "destination": "/googleb5c186593144d9f0.html" },
         { "source": "/search", "destination": "/index.html" },
         { "source": "/search/**", "destination": "/index.html" },
+        { "source": "/category/**", "destination": "/category-not-found.html" },
         { "source": "/company/**", "destination": "/index.html" },
         { "source": "/categories", "destination": "/index.html" },
         { "source": "!/@(tool)/**", "destination": "/index.html" }

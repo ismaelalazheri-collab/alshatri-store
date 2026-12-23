@@ -20,6 +20,7 @@ const TOOLS_OUTPUT_DIR = path.join(PUBLIC_DIR, 'tool');
 const CATEGORIES_OUTPUT_DIR = path.join(PUBLIC_DIR, 'category');
 const PRODUCTS_OUTPUT_DIR = path.join(PUBLIC_DIR, 'products');
 const SITEMAP_PATH = path.join(PUBLIC_DIR, 'sitemap.xml');
+const CATEGORY_DESCRIPTIONS = JSON.parse(fs.readFileSync(path.join(PUBLIC_DIR, 'data', 'category-descriptions.json'), 'utf8'));
 
 function buildProductReturnUrl(tool, categories) {
   const category = tool && tool.category ? tool.category : {};
@@ -991,8 +992,11 @@ function generateCategoryHtml(category, categoryTools, allActiveCategories) {
   const catName = escapeHtml(rawCatName);
   const canonicalUrl = `${DOMAIN}/category/${encodeURIComponent(catId)}/`;
   const pageTitle = `${rawCatName} | مواد بناء وعوازل بجدة | الشاطري`;
-  const metaDesc = `تسوق منتجات ${rawCatName} (${categoryTools.length} صنف متاح) من شركة علي الشاطري التجارية بجدة. أسعار جملة وتجزئة وتوريد مباشر لكافة المشاريع بالمملكة.`;
-  const catImage = category.image || `${DOMAIN}/assets/images/logo.png`;
+  const categoryDescription = category.description || CATEGORY_DESCRIPTIONS[catId] || '';
+  const rawMetaDesc = categoryDescription || `صفحة قسم ${rawCatName} من شركة علي الشاطري التجارية. تصفح المنتجات المسجلة وتفاصيلها.`;
+  const metaDesc = rawMetaDesc.length > 160 ? `${rawMetaDesc.slice(0, 157).trim()}…` : rawMetaDesc;
+  const rawCatImage = category.image || `${DOMAIN}/assets/images/logo.png`;
+  const catImage = /^https?:\/\//i.test(rawCatImage) ? rawCatImage : `${DOMAIN}/${String(rawCatImage).replace(/^\/+/, '')}`;
 
   // JSON-LD ItemList Schema
   const itemListElements = categoryTools.map((t, idx) => ({
@@ -1410,21 +1414,14 @@ ${JSON.stringify(jsonLdObj, null, 2)}
     <div class="category-hero">
       <div class="category-hero-text">
         <h1>قسم ${catName}</h1>
-        <p>تصفح أحدث وأفضل منتجات ${catName} المعتمدة للمشاريع والتشييد بأسعار الجملة والتجزئة والتوصيل لجميع مناطق المملكة.</p>
+        <p>استعرض صفحة قسم ${catName}، وتعرّف على الفئات والمنتجات المسجلة وتفاصيلها.</p>
       </div>
       <div class="category-badge-count">
         ${categoryTools.length} منتج متوفر
       </div>
     </div>
 
-    ${(() => {
-      const __descs = {
-        'r3gs7AkI9xJTO9kjD9w9': 'قسم السباكة في تطبيق الشاطري هو وجهتك المتكاملة لتأسيس وتشطيب دورات المياه والمطابخ في مشروعك، حيث يوفر لك الشاطري تشكيلة واسعة من منتجات السباكة الأصلية والمعتمدة بجودة عالية وأسعار تنافسية بالجملة والتجزئة. يضم القسم الخلاطات، كراسي الحمام، المغاسل والمرايا، الشطافات، إكسسوارات الحمام، السخانات، مضخات المياه، المواسير وقطع التأسيس، ليات الماء، الصفايات، السيفونات وأغطية الخزانات من أفضل العلامات التجارية. تصفح الأقسام الفرعية داخل التطبيق، قارن المقاسات والخيارات والأسعار المحدثة لحظة بلحظة، ثم أضف احتياجك إلى السلة أو أرسل قائمتك مباشرة إلى فريق مبيعات الشاطري عبر واتساب للحصول على عرض سعر سريع لمشروعك في جدة وكافة مناطق المملكة.',
-        'CgdwzqSfZrqbHdQkj7t0': 'قسم الكهرباء في تطبيق الشاطري يجمع لك كل ما يحتاجه مشروعك من التأسيس حتى اللمسة الأخيرة، من أسلاك وعلب وطبالين وقواطع وتمديدات كهرباء، إلى الأفياش والمفاتيح والتوصيلات، إضافة إلى تشكيلة ضخمة من الإضاءة تشمل الثريات والنجف، السبوت لايت، أشرطة الليد، الإنارة الجدارية واللمبات ومراوح الشفط. جميع المنتجات معروضة في التطبيق بصورها ومقاساتها وخياراتها وأسعارها المحدثة، لتطلبها بسهولة بالجملة أو التجزئة، أو تتواصل مع إدارة مبيعات المشاريع في الشاطري عبر واتساب للحصول على تسعيرة كاملة وسريعة لمشروعك.'
-      };
-      const __d = __descs[catId] || '';
-      return __d ? `<div class="cat-desc-box"><p class="cat-desc-text clamped" id="catDescText">${__d}</p><button type="button" class="cat-desc-more" onclick="toggleCatDesc()">عرض المزيد ▾</button></div>` : '';
-    })()}
+    ${categoryDescription ? `<div class="cat-desc-box"><p class="cat-desc-text clamped" id="catDescText">${escapeHtml(categoryDescription)}</p><button type="button" class="cat-desc-more" onclick="toggleCatDesc()">عرض المزيد ▾</button></div>` : ''}
 
     <!-- Category Chips -->
     <div class="categories-chips-wrap">
@@ -1434,7 +1431,7 @@ ${JSON.stringify(jsonLdObj, null, 2)}
 
     <!-- Products Grid -->
     <div class="products-grid-container">
-      ${productsGridHtml}
+      ${productsGridHtml || '<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:28px;">لا توجد منتجات مسجلة في هذا القسم حالياً.</p>'}
     </div>
 
   </main>
@@ -2089,14 +2086,30 @@ async function main() {
   });
 
   tools.forEach(t => {
-    const catId = t.category && t.category.id ? t.category.id : null;
+    let catId = t.category && t.category.id ? t.category.id : null;
+    const productCategory = t.category || {};
+    if ((!catId || !categoryMap.has(catId)) && productCategory.name) {
+      const normalizeCategoryName = value => String(value || '').normalize('NFKC').replace(/\s+/g, ' ').trim();
+      const targetName = normalizeCategoryName(productCategory.name);
+      const currentCategory = categories.find(c =>
+        normalizeCategoryName(c.name) === targetName &&
+        (!productCategory.parentCategoryId || !c.parentCategoryId || String(c.parentCategoryId) === String(productCategory.parentCategoryId))
+      );
+      if (currentCategory) {
+        catId = currentCategory.id;
+        t.category = { ...productCategory, id: currentCategory.id, parentCategoryId: currentCategory.parentCategoryId || productCategory.parentCategoryId || '' };
+      }
+    }
     if (catId && categoryMap.has(catId)) {
       categoryMap.get(catId).tools.push(t);
-      // Also include tool in its parent main category page (e.g. سباكة / كهرباء)
-      const __catDoc = categoryMap.get(catId);
-      const __parentId = __catDoc && __catDoc.parentCategoryId;
-      if (__parentId && categoryMap.has(__parentId)) {
-        categoryMap.get(__parentId).tools.push(t);
+      // Include the tool in every ancestor's page, not only its direct parent.
+      const visited = new Set([catId]);
+      let ancestorId = categoryMap.get(catId).parentCategoryId;
+      while (ancestorId && categoryMap.has(ancestorId) && !visited.has(ancestorId)) {
+        visited.add(ancestorId);
+        const ancestor = categoryMap.get(ancestorId);
+        if (!ancestor.tools.some(existing => existing.id === t.id)) ancestor.tools.push(t);
+        ancestorId = ancestor.parentCategoryId;
       }
     } else if (catId) {
       // Category referenced in tool but not in categories collection
@@ -2104,12 +2117,26 @@ async function main() {
       categoryMap.set(catId, {
         id: catId,
         name: catName,
+        parentCategoryId: t.category.parentCategoryId || '',
         tools: [t]
       });
     }
   });
 
-  // Filter only active categories (with >= 1 product)
+  // Keep every Firestore category so direct URLs exist even when a category has no products.
+  const categoryPages = Array.from(categoryMap.values())
+    .map(c => ({
+      id: c.id,
+      name: c.name,
+      image: c.image || '',
+      parentCategoryId: c.parentCategoryId || '',
+      description: CATEGORY_DESCRIPTIONS[c.id] || '',
+      count: (c.tools || []).length,
+      updateTime: c.updateTime || '',
+      tools: c.tools || []
+    }));
+
+  // Navigation chips and sitemap include categories with products; page output includes all categories.
   const activeCategories = Array.from(categoryMap.values())
     .filter(c => c.tools && c.tools.length > 0)
     .map(c => ({
@@ -2181,9 +2208,9 @@ async function main() {
   }
 
   // 2. Generate Category Pages
-  console.log(`🔨 Generating static HTML pages for ${activeCategories.length} categories...`);
+  console.log(`🔨 Generating static HTML pages for ${categoryPages.length} categories...`);
   let catCount = 0;
-  for (const cat of activeCategories) {
+  for (const cat of categoryPages) {
     const catFolder = path.join(CATEGORIES_OUTPUT_DIR, cat.id);
     if (!fs.existsSync(catFolder)) {
       fs.mkdirSync(catFolder, { recursive: true });
@@ -2194,7 +2221,7 @@ async function main() {
     fs.writeFileSync(targetFile, catHtml, 'utf8');
     catCount++;
   }
-  const activeCatIds = new Set(activeCategories.map(c => c.id));
+  const activeCatIds = new Set(categoryPages.map(c => c.id));
   if (fs.existsSync(CATEGORIES_OUTPUT_DIR)) {
     for (const entry of fs.readdirSync(CATEGORIES_OUTPUT_DIR, { withFileTypes: true })) {
       if (entry.isDirectory() && !activeCatIds.has(entry.name)) {
