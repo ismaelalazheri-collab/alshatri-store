@@ -8,13 +8,6 @@ const descriptions = JSON.parse(fs.readFileSync(path.join(root, 'public/data/cat
 const failures = [];
 const escapeHtml = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 const categoryById = new Map(categories.map(category => [category.id, category]));
-const childrenByParent = new Map();
-for (const category of categories) {
-  const parentId = (category.parentCategoryId || '').trim();
-  if (!parentId) continue;
-  if (!childrenByParent.has(parentId)) childrenByParent.set(parentId, []);
-  childrenByParent.get(parentId).push(category.id);
-}
 
 for (const category of categories) {
   const page = path.join(root, 'public/category', category.id, 'index.html');
@@ -30,18 +23,19 @@ for (const category of categories) {
   if (!html.includes('<meta property="og:description" content="')) failures.push(`Missing og:description: ${category.id}`);
   if (!html.includes('<meta property="og:image" content="https://')) failures.push(`Missing absolute og:image: ${category.id}`);
 
-  const descendantIds = new Set([category.id]);
-  const queue = [category.id];
-  while (queue.length) {
-    for (const childId of childrenByParent.get(queue.shift()) || []) {
-      if (descendantIds.has(childId)) continue;
-      descendantIds.add(childId);
-      queue.push(childId);
+  const expectedToolIds = new Set((catalog.tools || []).filter(tool => {
+    let categoryId = tool.category && tool.category.id;
+    let parentId = tool.category && tool.category.parentCategoryId;
+    const visited = new Set();
+    while (categoryId && !visited.has(categoryId)) {
+      if (categoryId === category.id) return true;
+      visited.add(categoryId);
+      const categoryDoc = categoryById.get(categoryId);
+      categoryId = categoryDoc ? categoryDoc.parentCategoryId : parentId;
+      parentId = '';
     }
-  }
-  const expectedToolIds = new Set((catalog.tools || [])
-    .filter(tool => tool.category && descendantIds.has(tool.category.id))
-    .map(tool => tool.id));
+    return false;
+  }).map(tool => tool.id));
   const renderedToolIds = new Set([...html.matchAll(/href="\/tool\/([^/]+)\//g)].map(match => decodeURIComponent(match[1])));
   for (const id of expectedToolIds) {
     if (!renderedToolIds.has(id)) failures.push(`Product ${id} missing from category ${category.id}`);
