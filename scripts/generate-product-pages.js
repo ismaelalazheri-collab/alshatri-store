@@ -2240,7 +2240,7 @@ async function main() {
       fs.mkdirSync(catFolder, { recursive: true });
     }
 
-    const catHtml = generateCategoryHtml(cat, cat.tools, activeCategories, categoryPages);
+    const catHtml = generateCategoryHtml(cat, cat.tools, activeCategories, categories);
     const targetFile = path.join(catFolder, 'index.html');
     fs.writeFileSync(targetFile, catHtml, 'utf8');
     catCount++;

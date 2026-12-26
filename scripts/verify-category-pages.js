@@ -46,8 +46,10 @@ for (const category of categories) {
   if (isMainWithSubcategories) {
     if (!html.includes('id="main-category-subcategories"')) failures.push(`Main category is missing its subcategory grid: ${category.id}`);
     if (/class="product-item-card"/.test(html) || /class="products-grid-container"/.test(html)) failures.push(`Main category shows products before a subcategory is selected: ${category.id}`);
+    const renderedSubcategoryIds = new Set([...html.matchAll(/href="\/category\/([^/]+)\/" class="sub-cat-card"/g)].map(match => decodeURIComponent(match[1])));
+    if (renderedSubcategoryIds.size !== directSubcategories.length) failures.push(`Unexpected subcategory links in main category ${category.id}`);
     for (const subcategory of directSubcategories) {
-      if (!html.includes(`href="/category/${encodeURIComponent(subcategory.id)}/" class="sub-cat-card"`)) {
+      if (!renderedSubcategoryIds.has(subcategory.id)) {
         failures.push(`Subcategory link ${subcategory.id} missing from main category ${category.id}`);
       }
     }
