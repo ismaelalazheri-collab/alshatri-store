@@ -83,6 +83,9 @@ for (const hosting of firebase.hosting || []) {
   if (!(hosting.rewrites || []).some(rule => rule.source === '/category/**' && rule.destination === '/category-not-found.html')) {
     failures.push(`Missing category fallback rewrite for Hosting site ${hosting.site}`);
   }
+  if (!(hosting.headers || []).some(rule => rule.source === '/category/**' && (rule.headers || []).some(header => header.key === 'Cache-Control' && header.value.includes('no-store')))) {
+    failures.push(`Category pages can be cached by Hosting site ${hosting.site}`);
+  }
 }
 
 if (failures.length) {
