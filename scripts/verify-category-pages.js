@@ -23,7 +23,9 @@ for (const category of categories) {
   if (!html.includes('<meta property="og:description" content="')) failures.push(`Missing og:description: ${category.id}`);
   if (!html.includes('<meta property="og:image" content="https://')) failures.push(`Missing absolute og:image: ${category.id}`);
 
-  const expectedToolIds = new Set((catalog.tools || []).filter(tool => {
+  const directSubcategories = categories.filter(item => String(item.parentCategoryId || '') === String(category.id));
+  const isMainWithSubcategories = !category.parentCategoryId && directSubcategories.length > 0;
+  const expectedToolIds = new Set((isMainWithSubcategories ? [] : (catalog.tools || []).filter(tool => {
     let categoryId = tool.category && tool.category.id;
     let parentId = tool.category && tool.category.parentCategoryId;
     const visited = new Set();
@@ -35,12 +37,21 @@ for (const category of categories) {
       parentId = '';
     }
     return false;
-  }).map(tool => tool.id));
+  })).map(tool => tool.id));
   const renderedToolIds = new Set([...html.matchAll(/href="\/tool\/([^/]+)\//g)].map(match => decodeURIComponent(match[1])));
   for (const id of expectedToolIds) {
     if (!renderedToolIds.has(id)) failures.push(`Product ${id} missing from category ${category.id}`);
   }
   if (renderedToolIds.size !== expectedToolIds.size) failures.push(`Unexpected or duplicate product links in category ${category.id}`);
+  if (isMainWithSubcategories) {
+    if (!html.includes('id="main-category-subcategories"')) failures.push(`Main category is missing its subcategory grid: ${category.id}`);
+    if (/class="product-item-card"/.test(html) || /class="products-grid-container"/.test(html)) failures.push(`Main category shows products before a subcategory is selected: ${category.id}`);
+    for (const subcategory of directSubcategories) {
+      if (!html.includes(`href="/category/${encodeURIComponent(subcategory.id)}/" class="sub-cat-card"`)) {
+        failures.push(`Subcategory link ${subcategory.id} missing from main category ${category.id}`);
+      }
+    }
+  }
   if ((category.parentCategoryId || '') === '') {
     const description = descriptions[category.id];
     if (description && (!html.includes(`id="catDescText">${escapeHtml(description)}</p>`) || !html.includes('class="cat-desc-text clamped"') || !html.includes('عرض المزيد'))) {
@@ -63,6 +74,7 @@ const homeHtml = fs.readFileSync(path.join(root, 'public/index.html'), 'utf8');
 const appJs = fs.readFileSync(path.join(root, 'public/assets/js/app.js'), 'utf8');
 if (!homeHtml.includes('id="homeCategoriesMoreBtn"')) failures.push('Missing homepage categories “show more” button');
 if (!appJs.includes("document.getElementById('homeCategoriesMoreBtn')") || !appJs.includes("switchView('categories', true)")) failures.push('Homepage categories button does not open the categories view');
+if (!appJs.includes("document.getElementById('mainCategoryProductsSection')") || !appJs.includes('getSubCategories(mainCat.id).length > 0 ? \'none\' : \'block\'')) failures.push('Opening a main category does not prioritize its subcategories over products');
 if (!appJs.includes('href="/category/${encodeURIComponent(cat.id)}/"')) failures.push('Homepage main category cards are not real category links');
 if (!appJs.includes('<a href="/company/${encodeURIComponent(comp.id || comp.name)}/" class="all-company-card"')) failures.push('All-companies cards are not real company links');
 if (!appJs.includes('window.toggleCatDesc')) failures.push('Missing description expand/collapse handler');
@@ -78,4 +90,4 @@ if (failures.length) {
   failures.forEach(failure => console.error(` - ${failure}`));
   process.exit(1);
 }
-console.log(`PASS: ${categories.length} category pages have canonical/OG metadata and all assigned products; ${Object.keys(descriptions).length} main descriptions verified; both shared category links contain products.`);
+console.log(`PASS: ${categories.length} category pages have canonical/OG metadata; main categories show subcategories before products; ${Object.keys(descriptions).length} descriptions verified; both shared subcategory links contain products.`);

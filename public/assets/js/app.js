@@ -1349,6 +1349,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 3. Render Subcategories
     renderSubCategoriesGrid(mainCat);
 
+    // Start at the subcategory level; show products only after a subcategory
+    // is chosen or the customer explicitly asks to view all materials.
+    const mainProductsSection = document.getElementById('mainCategoryProductsSection');
+    if (mainProductsSection) {
+      mainProductsSection.style.display = getSubCategories(mainCat.id).length > 0 ? 'none' : 'block';
+    }
+
     // 4. Update Pills to show subcategories of this main category
     const subCats = getSubCategories(mainCat.id);
     renderCatalogCategoriesPills(subCats, `كل مواد ${mainCat.name}`, '__main_all__');
@@ -1435,6 +1442,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Filter by this subcategory
     state.activeCategory = subCat.name;
+    const mainProductsSection = document.getElementById('mainCategoryProductsSection');
+    if (mainProductsSection) mainProductsSection.style.display = 'block';
     const headerTitle = document.getElementById('catalogHeaderTitle');
     if (headerTitle) headerTitle.textContent = `مواد: ${subCat.name}`;
 
@@ -1471,8 +1480,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Show Main, Hide Sub
     const mainSec = document.getElementById('mainCategoriesSection');
     const subSec = document.getElementById('subCategoriesSection');
+    const mainProductsSection = document.getElementById('mainCategoryProductsSection');
     if (mainSec) mainSec.style.display = 'block';
     if (subSec) subSec.style.display = 'none';
+    if (mainProductsSection) mainProductsSection.style.display = 'block';
 
     // Reset Title and Pills
     const headerTitle = document.getElementById('catalogHeaderTitle');
@@ -1547,6 +1558,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (viewAllBtn) {
       viewAllBtn.addEventListener('click', () => {
         if (state.activeMainCategory) {
+          const mainProductsSection = document.getElementById('mainCategoryProductsSection');
+          if (mainProductsSection) mainProductsSection.style.display = 'block';
           state.activeSubCategory = null;
           state.activeCategory = '__main_all__';
           const subSep = document.getElementById('breadcrumbSubSeparator');

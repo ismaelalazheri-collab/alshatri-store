@@ -986,7 +986,7 @@ ${jsonLdString}
 }
 
 // Generate the complete HTML page for a category under /category/{id}/index.html
-function generateCategoryHtml(category, categoryTools, allActiveCategories) {
+function generateCategoryHtml(category, categoryTools, allActiveCategories, allCategories = allActiveCategories) {
   const catId = category.id;
   const rawCatName = (category.name || 'قسم مواد البناء').trim();
   const catName = escapeHtml(rawCatName);
@@ -997,14 +997,31 @@ function generateCategoryHtml(category, categoryTools, allActiveCategories) {
   const metaDesc = rawMetaDesc.length > 160 ? `${rawMetaDesc.slice(0, 157).trim()}…` : rawMetaDesc;
   const rawCatImage = category.image || `${DOMAIN}/assets/images/logo.png`;
   const catImage = /^https?:\/\//i.test(rawCatImage) ? rawCatImage : `${DOMAIN}/${String(rawCatImage).replace(/^\/+/, '')}`;
+  const subcategories = (Array.isArray(allCategories) ? allCategories : [])
+    .filter(item => String(item.parentCategoryId || '') === String(catId) && String(item.id) !== String(catId));
+  const showSubcategoriesOnly = !category.parentCategoryId && subcategories.length > 0;
+  const subcategoriesHtml = subcategories.map(sub => {
+    const image = sub.image || category.image || '/assets/images/logo.png';
+    return `<a href="/category/${encodeURIComponent(sub.id)}/" class="sub-cat-card" style="text-decoration:none;color:inherit;">
+      <img src="${escapeHtml(image)}" class="sub-cat-img" alt="${escapeHtml(sub.name)}" loading="lazy" onerror="this.src='/assets/images/logo.png'" />
+      <div class="sub-cat-title">${escapeHtml(sub.name)}</div>
+    </a>`;
+  }).join('\n');
 
   // JSON-LD ItemList Schema
-  const itemListElements = categoryTools.map((t, idx) => ({
-    "@type": "ListItem",
-    "position": idx + 1,
-    "url": `${DOMAIN}/tool/${encodeURIComponent(t.id)}/`,
-    "name": t.name || 'منتج'
-  }));
+  const itemListElements = showSubcategoriesOnly
+    ? subcategories.map((sub, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "url": `${DOMAIN}/category/${encodeURIComponent(sub.id)}/`,
+        "name": sub.name || 'قسم فرعي'
+      }))
+    : categoryTools.map((t, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "url": `${DOMAIN}/tool/${encodeURIComponent(t.id)}/`,
+        "name": t.name || 'منتج'
+      }));
 
   const jsonLdObj = {
     "@context": "https://schema.org",
@@ -1016,7 +1033,7 @@ function generateCategoryHtml(category, categoryTools, allActiveCategories) {
         "url": canonicalUrl,
         "mainEntity": {
           "@type": "ItemList",
-          "numberOfItems": categoryTools.length,
+          "numberOfItems": showSubcategoriesOnly ? subcategories.length : categoryTools.length,
           "itemListElement": itemListElements
         }
       },
@@ -1032,7 +1049,7 @@ function generateCategoryHtml(category, categoryTools, allActiveCategories) {
   };
 
   // Generate Product Cards HTML
-  const productsGridHtml = categoryTools.map(t => {
+  const productsGridHtml = (showSubcategoriesOnly ? [] : categoryTools).map(t => {
     const tId = t.id;
     const tName = escapeHtml((t.name || 'منتج').trim());
     const tPrice = parseFloat(t.price || 0).toFixed(2);
@@ -1414,15 +1431,21 @@ ${JSON.stringify(jsonLdObj, null, 2)}
     <div class="category-hero">
       <div class="category-hero-text">
         <h1>قسم ${catName}</h1>
-        <p>استعرض صفحة قسم ${catName}، وتعرّف على الفئات والمنتجات المسجلة وتفاصيلها.</p>
+        <p>${showSubcategoriesOnly ? `اختر أحد الأقسام الفرعية في قسم ${catName} لاستعراض مواده ومنتجاته.` : `استعرض صفحة قسم ${catName}، وتعرّف على الفئات والمنتجات المسجلة وتفاصيلها.`}</p>
       </div>
       <div class="category-badge-count">
-        ${categoryTools.length} منتج متوفر
+        ${showSubcategoriesOnly ? `${subcategories.length} قسم فرعي` : `${categoryTools.length} منتج متوفر`}
       </div>
     </div>
 
     ${categoryDescription ? `<div class="cat-desc-box"><p class="cat-desc-text clamped" id="catDescText">${escapeHtml(categoryDescription)}</p><button type="button" class="cat-desc-more" onclick="toggleCatDesc()">عرض المزيد ▾</button></div>` : ''}
 
+    ${showSubcategoriesOnly ? `
+    <section id="main-category-subcategories" aria-labelledby="main-category-subcategories-title">
+      <h2 id="main-category-subcategories-title" style="font-size:17px;font-weight:800;color:#0f172a;margin:24px 0 6px;">الأقسام الفرعية</h2>
+      <div class="sub-categories-grid">${subcategoriesHtml}</div>
+    </section>
+    ` : `
     <!-- Category Chips -->
     <div class="categories-chips-wrap">
       <a href="/products/" class="category-chip">🏪 كافة الأقسام والمنتجات</a>
@@ -1433,6 +1456,7 @@ ${JSON.stringify(jsonLdObj, null, 2)}
     <div class="products-grid-container">
       ${productsGridHtml || '<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:28px;">لا توجد منتجات مسجلة في هذا القسم حالياً.</p>'}
     </div>
+    `}
 
   </main>
 
@@ -2216,7 +2240,7 @@ async function main() {
       fs.mkdirSync(catFolder, { recursive: true });
     }
 
-    const catHtml = generateCategoryHtml(cat, cat.tools, activeCategories);
+    const catHtml = generateCategoryHtml(cat, cat.tools, activeCategories, categoryPages);
     const targetFile = path.join(catFolder, 'index.html');
     fs.writeFileSync(targetFile, catHtml, 'utf8');
     catCount++;
