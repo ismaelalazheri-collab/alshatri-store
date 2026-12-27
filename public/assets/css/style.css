@@ -2184,6 +2184,43 @@ button {
   pointer-events: none;
 }
 
+@media (max-width: 600px) {
+  .flutter-company-info-card .social-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 14px;
+    color: #60758a;
+    background: transparent;
+    border: 1px solid rgba(1, 65, 126, 0.18);
+    box-shadow: none;
+  }
+
+  .flutter-company-info-card .social-icon-btn:hover {
+    transform: none;
+    color: #01417E;
+    background: rgba(1, 65, 126, 0.06);
+    box-shadow: none;
+  }
+
+  .flutter-categories-scroll-row .flutter-category-item-card {
+    flex: 0 0 min(130px, calc((100vw - 60px) / 3));
+    height: auto;
+    aspect-ratio: 130 / 165;
+    padding: 8px 5px;
+  }
+
+  .flutter-categories-scroll-row .cat-circle-img-box {
+    width: clamp(34px, calc((100vw - 240px) / 3), 50px);
+    height: clamp(34px, calc((100vw - 240px) / 3), 50px);
+    margin-bottom: 8px;
+  }
+
+  .flutter-categories-scroll-row .cat-title-text {
+    font-size: clamp(11px, 3vw, 12px);
+  }
+}
+
 /* 8. Product Cards (ToolRecentlyAddedCard & ToolAddToCartButton in Flutter) */
 .flutter-products-scroll-row {
   display: flex;
