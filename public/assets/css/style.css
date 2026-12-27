@@ -2032,6 +2032,9 @@ button {
 .social-icon-btn.whatsapp  { background: rgba(37, 211, 102, 0.14); color: #25D366; border: 1.5px solid rgba(37, 211, 102, 0.35); }
 .social-icon-btn.whatsapp:hover { background: #25D366; color: #fff; }
 
+.social-icon-btn.snapchat  { background: rgba(255, 252, 0, 0.18); color: #5c5a00; border: 1.5px solid rgba(0, 0, 0, 0.2); }
+.social-icon-btn.snapchat:hover { background: #FFFC00; color: #111; }
+
 .social-icon-btn.phone     { background: rgba(1, 65, 126, 0.12); color: #01417E; border: 1.5px solid rgba(1, 65, 126, 0.3); }
 .social-icon-btn.phone:hover { background: #01417E; color: #fff; }
 
@@ -2185,6 +2188,17 @@ button {
 }
 
 @media (max-width: 600px) {
+  .flutter-company-info-card {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .flutter-company-info-card p {
+    width: 100%;
+    max-width: none;
+    font-size: clamp(10px, 3vw, 13px);
+  }
+
   .flutter-company-info-card .social-icon-btn {
     width: 32px;
     height: 32px;
