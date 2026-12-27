@@ -35,7 +35,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
 
   const DEFAULT_ADMIN_PASSCODE = 'shatiri2026';
-  let categoryDescriptions = {};
 
   // Get the active admin passcode (custom or default)
   function getAdminPasscode() {
@@ -56,6 +55,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   let editingCatId = null;
   let editingSlideId = null;
   let activeOrderForAction = null;
+  let lastHomeBackPressAt = 0;
+  const HOME_BACK_CONFIRM_WINDOW_MS = 2000;
+
+  function initializeHomeBackGuard() {
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (path !== '/' || window.location.hash) return;
+    if (history.state && history.state.shatiriHomeBackGuard) return;
+    try {
+      history.pushState({ ...(history.state || {}), shatiriHomeBackGuard: true }, '', window.location.href);
+    } catch (e) {}
+  }
 
   // ==========================================
   // MODAL & BROWSER/WEBVIEW BACK BUTTON NAVIGATION
@@ -85,6 +95,24 @@ document.addEventListener('DOMContentLoaded', async () => {
       openModals.forEach(m => m.classList.remove('open'));
       return;
     }
+
+    const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (state.currentView === 'home' && currentPath === '/' && !window.location.hash) {
+      const now = Date.now();
+      if (lastHomeBackPressAt && now - lastHomeBackPressAt <= HOME_BACK_CONFIRM_WINDOW_MS) {
+        lastHomeBackPressAt = 0;
+        try { history.back(); } catch (e) {}
+        return;
+      }
+
+      lastHomeBackPressAt = now;
+      try {
+        history.pushState({ ...(history.state || {}), shatiriHomeBackGuard: true }, '', window.location.href);
+      } catch (e) {}
+      showToast('اضغط زر الرجوع مرة ثانية خلال ثانيتين للخروج', 'info');
+      return;
+    }
+    lastHomeBackPressAt = 0;
 
     // 2. Handle category sub-navigation states (mainCategory / subCategory)
     const st = e && e.state;
@@ -199,7 +227,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   window.switchView = switchView;
   window.toggleCatDesc = function () {
     const text = document.getElementById('catDescText');
-    const button = document.getElementById('catDescMoreBtn');
+    const button = document.querySelector('.cat-desc-more');
     if (!text || !button) return;
     const clamped = text.classList.toggle('clamped');
     button.textContent = clamped ? 'عرض المزيد ▾' : 'عرض أقل ▴';
@@ -215,12 +243,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initAdminSearchAndFilters();
   window.addEventListener('popstate', handlePopState);
   window.addEventListener('hashchange', checkUrlForAdmin);
-  try {
-    const descResponse = await fetch('/data/category-descriptions.json', { cache: 'no-cache' });
-    if (descResponse.ok) categoryDescriptions = await descResponse.json();
-  } catch (e) {
-    console.warn('Category descriptions could not be loaded:', e);
-  }
+  initializeHomeBackGuard();
   await loadInitialData();
   handleUrlRouting(false);
 
@@ -571,6 +594,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function switchView(viewName, pushHistory = true) {
     if (!viewName) return;
+    if (viewName !== 'home') lastHomeBackPressAt = 0;
 
     // Close open modals when switching views
     document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
@@ -594,6 +618,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     state.currentView = viewName;
+    if (viewName === 'home') initializeHomeBackGuard();
 
     // Toggle View Containers
     document.querySelectorAll('.app-view').forEach(view => {
@@ -675,15 +700,16 @@ document.addEventListener('DOMContentLoaded', async () => {
       `;
       mainCats.forEach(cat => {
         tabsHtml += `
-          <div class="home-tab-chip ${state.activeMainCategory && state.activeMainCategory.id === cat.id ? 'active' : ''}" data-cat-id="${escapeHtml(cat.id)}" data-cat-name="${escapeHtml(cat.name)}">
+          <a href="/categories?mainCatId=${encodeURIComponent(cat.id)}" class="home-tab-chip ${state.activeMainCategory && state.activeMainCategory.id === cat.id ? 'active' : ''}" data-cat-id="${escapeHtml(cat.id)}" data-cat-name="${escapeHtml(cat.name)}" style="text-decoration:none;color:inherit;">
             ${escapeHtml(cat.name)}
-          </div>
+          </a>
         `;
       });
       tabBar.innerHTML = tabsHtml;
 
-      tabBar.querySelectorAll('.home-tab-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
+      tabBar.querySelectorAll('.home-tab-chip[data-cat-name="all"]').forEach(chip => {
+        chip.addEventListener('click', (event) => {
+          event.preventDefault();
           const catId = chip.getAttribute('data-cat-id');
           if (!catId || chip.getAttribute('data-cat-name') === 'all') {
             resetCategoryHierarchy();
@@ -706,7 +732,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     mainCats.forEach(cat => {
       const img = cat.image || 'assets/images/tools.png';
       html += `
-        <a href="/category/${encodeURIComponent(cat.id)}/" class="flutter-category-item-card" data-cat-id="${escapeHtml(cat.id)}" data-cat-name="${escapeHtml(cat.name)}" aria-label="فتح قسم ${escapeHtml(cat.name)}" style="text-decoration:none;color:inherit;">
+        <a href="/categories?mainCatId=${encodeURIComponent(cat.id)}" class="flutter-category-item-card" data-cat-id="${escapeHtml(cat.id)}" data-cat-name="${escapeHtml(cat.name)}" style="text-decoration:none;color:inherit;">
           <img src="${escapeHtml(img)}" class="cat-circle-img-box" alt="${escapeHtml(cat.name)}" onerror="this.src='assets/images/tools.png'" />
           <span class="cat-title-text">${escapeHtml(cat.name)}</span>
           <div class="cat-corner-bubble"></div>
@@ -716,18 +742,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     container.innerHTML = html;
 
-    container.querySelectorAll('.flutter-category-item-card').forEach(card => {
-      card.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
-        e.preventDefault();
-        const catId = card.getAttribute('data-cat-id');
-        const cat = state.categories.find(c => c.id === catId);
-        if (cat) {
-          switchView('categories');
-          openMainCategory(cat);
-        }
-      });
-    });
   }
 
   // ==========================================
@@ -769,28 +783,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     state.companies.forEach(comp => {
       const img = comp.image || 'assets/images/logo.png';
       const count = state.tools.filter(t => isToolMatchingCompany(t, comp)).length;
+      const cardTag = count > 0 ? 'a' : 'div';
+      const cardHref = count > 0 ? ` href="/company/${encodeURIComponent(comp.id)}/"` : '';
       html += `
-        <a href="/company/${encodeURIComponent(comp.id || comp.name)}/" class="company-brand-card" data-comp-id="${escapeHtml(comp.id)}" data-comp-name="${escapeHtml(comp.name)}" aria-label="عرض منتجات ${escapeHtml(comp.name)}" style="text-decoration:none;color:inherit;">
+        <${cardTag}${cardHref} class="company-brand-card" data-comp-id="${escapeHtml(comp.id)}" data-comp-name="${escapeHtml(comp.name)}" style="text-decoration:none;color:inherit;">
           <div class="company-brand-card-img-wrap">
             <img src="${escapeHtml(img)}" class="company-brand-card-img" alt="${escapeHtml(comp.name)}" loading="lazy" onerror="this.src='assets/images/logo.png'" />
           </div>
           <span class="company-brand-card-name" title="${escapeHtml(comp.name)}">${escapeHtml(comp.name)}</span>
-          <span class="company-brand-card-count">${count > 0 ? (count + ' منتج') : 'تصفح المواد'}</span>
-        </a>
+          <span class="company-brand-card-count">${count > 0 ? (count + ' منتج') : 'قريبًا'}</span>
+        </${cardTag}>
       `;
     });
 
     container.innerHTML = html;
 
-    container.querySelectorAll('.company-brand-card').forEach(card => {
-      card.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
-        e.preventDefault();
-        const compId = card.getAttribute('data-comp-id');
-        const compName = card.getAttribute('data-comp-name');
-        openCompanyPage(compId || compName, true);
-      });
-    });
   }
 
   function renderAllCompaniesPage(searchQuery = '') {
@@ -816,43 +823,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     let html = '';
     filtered.forEach(comp => {
       const img = comp.image || '/assets/images/logo.png';
+      const productCount = state.tools.filter(t => isToolMatchingCompany(t, comp)).length;
+      const cardTag = productCount > 0 ? 'a' : 'div';
+      const cardHref = productCount > 0 ? ` href="/company/${encodeURIComponent(comp.id)}/"` : '';
       html += `
-        <a href="/company/${encodeURIComponent(comp.id || comp.name)}/" class="all-company-card" data-comp-id="${escapeHtml(comp.id)}" data-comp-name="${escapeHtml(comp.name)}" aria-label="عرض منتجات ${escapeHtml(comp.name)}" style="text-decoration:none;color:inherit;">
+        <${cardTag}${cardHref} class="all-company-card" data-comp-id="${escapeHtml(comp.id)}" data-comp-name="${escapeHtml(comp.name)}" aria-label="عرض منتجات ${escapeHtml(comp.name)}" style="text-decoration:none;">
           <span class="all-company-card-image-wrap">
             <img src="${escapeHtml(img)}" class="all-company-card-image" alt="${escapeHtml(comp.name)}" loading="lazy" onerror="this.onerror=null;this.src='/assets/images/logo.png'" />
           </span>
           <span class="all-company-card-name">${escapeHtml(comp.name)}</span>
-        </a>
+        </${cardTag}>
       `;
     });
 
     grid.innerHTML = html;
 
-    grid.querySelectorAll('.all-company-card').forEach(card => {
-      card.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
-        e.preventDefault();
-        const compId = card.getAttribute('data-comp-id');
-        const compName = card.getAttribute('data-comp-name');
-        openCompanyPage(compId || compName, true);
-      });
-    });
   }
 
   const homeCompaniesMoreBtn = document.getElementById('homeCompaniesMoreBtn');
-  if (homeCompaniesMoreBtn) {
-    homeCompaniesMoreBtn.addEventListener('click', () => {
-      switchView('companies', true);
-    });
-  }
-
-  const homeCategoriesMoreBtn = document.getElementById('homeCategoriesMoreBtn');
-  if (homeCategoriesMoreBtn) {
-    homeCategoriesMoreBtn.addEventListener('click', () => {
-      switchView('categories', true);
-      resetCategoryHierarchy();
-    });
-  }
+  if (homeCompaniesMoreBtn) homeCompaniesMoreBtn.setAttribute('href', '/company/');
 
   const companiesBackHomeLink = document.getElementById('companiesBackHomeLink');
   if (companiesBackHomeLink) {
@@ -930,8 +919,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (pushHistory) {
       try {
-        const cleanSlug = comp ? comp.id : encodeURIComponent(companyIdentifier);
-        history.pushState({ view: 'company', companyId: compId }, '', `/company/${cleanSlug}`);
+        const cleanSlug = comp ? encodeURIComponent(comp.id) : encodeURIComponent(companyIdentifier);
+        history.pushState({ view: 'company', companyId: compId }, '', `/company/${cleanSlug}/`);
       } catch (e) {}
     }
 
@@ -1253,6 +1242,77 @@ document.addEventListener('DOMContentLoaded', async () => {
   // ==========================================
   // HIERARCHICAL CATALOG VIEW (Main Categories & Subcategories)
   // ==========================================
+  function categoryShareUrl(mainCat, subCat = null) {
+    const category = subCat || mainCat;
+    if (!category || !category.id) return 'https://alshatri.online/category/';
+    return `https://alshatri.online/category/${encodeURIComponent(category.id)}/`;
+  }
+
+  function showCategoryShareFeedback(card, message) {
+    const feedback = card && card.querySelector('.category-card-share-feedback');
+    if (!feedback) return;
+    feedback.textContent = message;
+    clearTimeout(feedback._shareTimer);
+    feedback._shareTimer = setTimeout(() => { feedback.textContent = ''; }, 2600);
+  }
+
+  async function shareCategoryCardLink(url, title, card) {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text: `رابط ${title}`, url });
+        return;
+      } catch (error) {
+        if (error && error.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const field = document.createElement('textarea');
+        field.value = url;
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand('copy');
+        field.remove();
+        if (!copied) throw new Error('Clipboard unavailable');
+      }
+      showCategoryShareFeedback(card, 'تم نسخ رابط القسم');
+    } catch (_) {
+      window.prompt('انسخ رابط القسم:', url);
+      showCategoryShareFeedback(card, 'انسخ الرابط من النافذة');
+    }
+  }
+
+  function bindCategoryCardSharing(card, url, title) {
+    const shareButton = card.querySelector('[data-category-card-share]');
+    if (shareButton) {
+      shareButton.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        shareCategoryCardLink(url, title, card);
+      });
+    }
+
+    let pressTimer = null;
+    card.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' || event.target.closest('[data-category-card-share]')) return;
+      card._categoryLongPressHandled = false;
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(() => {
+        card._categoryLongPressHandled = true;
+        shareCategoryCardLink(url, title, card);
+      }, 550);
+    }, { passive: false });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => {
+      card.addEventListener(type, () => clearTimeout(pressTimer), { passive: true });
+    });
+    card.addEventListener('contextmenu', event => event.preventDefault());
+  }
+
   function renderMainCategoriesGrid() {
     const grid = document.getElementById('mainCategoriesGrid');
     if (!grid) return;
@@ -1265,9 +1325,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       const subs = getSubCategories(cat.id);
       const subCount = subs.length;
       const badgeText = subCount > 0 ? `${subCount} أقسام فرعية` : 'تصفح المواد';
+      const shareUrl = categoryShareUrl(cat);
 
       html += `
-        <a href="/category/${encodeURIComponent(cat.id)}/" class="main-cat-card" data-cat-id="${escapeHtml(cat.id)}" style="text-decoration:none;color:inherit;">
+        <div class="main-cat-card" data-cat-id="${escapeHtml(cat.id)}">
           <img src="${escapeHtml(img)}" class="main-cat-img" alt="${escapeHtml(cat.name)}" onerror="this.src='assets/images/tools.png'" />
           <div class="main-cat-info">
             <div class="main-cat-title">${escapeHtml(cat.name)}</div>
@@ -1277,18 +1338,24 @@ document.addEventListener('DOMContentLoaded', async () => {
             </span>
           </div>
           <i class="fa-solid fa-chevron-left main-cat-arrow"></i>
-        </a>
+          <span class="category-card-share-feedback" role="status" aria-live="polite"></span>
+        </div>
       `;
     });
 
     grid.innerHTML = html;
 
     grid.querySelectorAll('.main-cat-card').forEach(card => {
-      card.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-        e.preventDefault();
-        const catId = card.getAttribute('data-cat-id');
-        const cat = state.categories.find(c => c.id === catId);
+      const catId = card.getAttribute('data-cat-id');
+      const cat = state.categories.find(c => c.id === catId);
+      if (cat) bindCategoryCardSharing(card, categoryShareUrl(cat), cat.name);
+      card.addEventListener('click', event => {
+        if (event.target.closest('[data-category-card-share]')) return;
+        if (card._categoryLongPressHandled) {
+          card._categoryLongPressHandled = false;
+          event.preventDefault();
+          return;
+        }
         if (cat) openMainCategory(cat);
       });
     });
@@ -1301,7 +1368,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Push a history entry so the phone back button returns to the categories root
     if (pushHist) {
       try {
-        history.pushState({ view: 'categories', mainCatId: mainCat.id }, '', '/categories');
+        history.pushState({ view: 'categories', mainCatId: mainCat.id }, '', `/categories?mainCatId=${encodeURIComponent(mainCat.id)}`);
       } catch (e) {}
     }
 
@@ -1330,31 +1397,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     const titleEl = document.getElementById('currentMainCatTitle');
     if (titleEl) titleEl.textContent = `الأقسام الفرعية لـ "${mainCat.name}"`;
 
-    // Main-category descriptions are shared by the app and generated category pages.
-    const __descBox = document.getElementById('catDescBox');
-    const __descText = document.getElementById('catDescText');
-    const __descBtn = document.getElementById('catDescMoreBtn');
-    if (__descBox && __descText) {
-      const __d = categoryDescriptions[mainCat.id] || '';
-      if (__d) {
-        __descText.textContent = __d;
-        __descText.classList.add('clamped');
-        if (__descBtn) __descBtn.textContent = 'عرض المزيد ▾';
-        __descBox.style.display = 'block';
-      } else {
-        __descBox.style.display = 'none';
-      }
+    const subGrid = document.getElementById('subCategoriesGrid');
+    const selectedSubSummary = document.getElementById('selectedSubCategorySummary');
+    if (subGrid) subGrid.style.display = 'grid';
+    if (selectedSubSummary) {
+      selectedSubSummary.style.display = 'none';
+      selectedSubSummary.innerHTML = '';
     }
 
     // 3. Render Subcategories
     renderSubCategoriesGrid(mainCat);
-
-    // Start at the subcategory level; show products only after a subcategory
-    // is chosen or the customer explicitly asks to view all materials.
-    const mainProductsSection = document.getElementById('mainCategoryProductsSection');
-    if (mainProductsSection) {
-      mainProductsSection.style.display = getSubCategories(mainCat.id).length > 0 ? 'none' : 'block';
-    }
 
     // 4. Update Pills to show subcategories of this main category
     const subCats = getSubCategories(mainCat.id);
@@ -1391,23 +1443,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     subCats.forEach(sub => {
       const img = sub.image || mainCat.image || 'assets/images/tools.png';
       const isActive = state.activeSubCategory && state.activeSubCategory.id === sub.id;
+      const shareUrl = categoryShareUrl(mainCat, sub);
 
       html += `
-        <a href="/category/${encodeURIComponent(sub.id)}/" class="sub-cat-card ${isActive ? 'active' : ''}" data-sub-id="${escapeHtml(sub.id)}" style="text-decoration:none;color:inherit;">
+        <div class="sub-cat-card ${isActive ? 'active' : ''}" data-sub-id="${escapeHtml(sub.id)}">
           <img src="${escapeHtml(img)}" class="sub-cat-img" alt="${escapeHtml(sub.name)}" onerror="this.src='assets/images/tools.png'" />
           <div class="sub-cat-title">${escapeHtml(sub.name)}</div>
-        </a>
+          <span class="category-card-share-feedback" role="status" aria-live="polite"></span>
+        </div>
       `;
     });
 
     grid.innerHTML = html;
 
     grid.querySelectorAll('.sub-cat-card').forEach(card => {
-      card.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-        e.preventDefault();
-        const subId = card.getAttribute('data-sub-id');
-        const sub = state.categories.find(c => c.id === subId);
+      const subId = card.getAttribute('data-sub-id');
+      const sub = state.categories.find(c => c.id === subId);
+      if (sub) bindCategoryCardSharing(card, categoryShareUrl(mainCat, sub), sub.name);
+      card.addEventListener('click', event => {
+        if (event.target.closest('[data-category-card-share]')) return;
+        if (card._categoryLongPressHandled) {
+          card._categoryLongPressHandled = false;
+          event.preventDefault();
+          return;
+        }
         if (sub) openSubCategory(sub);
       });
     });
@@ -1421,7 +1480,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       try {
         history.pushState(
           { view: 'categories', mainCatId: state.activeMainCategory.id, subCatId: subCat.id },
-          '', '/categories'
+          '', `/categories?mainCatId=${encodeURIComponent(state.activeMainCategory.id)}&subCatId=${encodeURIComponent(subCat.id)}`
         );
       } catch (e) {}
     }
@@ -1440,10 +1499,31 @@ document.addEventListener('DOMContentLoaded', async () => {
       subLabel.textContent = subCat.name;
     }
 
+    // Shared subcategory URLs land on one compact category card followed by its products.
+    // Normal in-app taps keep the full sibling grid visible.
+    const subGrid = document.getElementById('subCategoriesGrid');
+    const selectedSubSummary = document.getElementById('selectedSubCategorySummary');
+    if (!pushHist && state.activeMainCategory && selectedSubSummary && subGrid) {
+      const image = subCat.image || state.activeMainCategory.image || 'assets/images/tools.png';
+      selectedSubSummary.innerHTML = `
+        <img src="${escapeHtml(image)}" alt="${escapeHtml(subCat.name)}" onerror="this.src='assets/images/tools.png'" />
+        <div class="selected-subcategory-copy">
+          <span>القسم المختار</span>
+          <strong>${escapeHtml(subCat.name)}</strong>
+        </div>
+        <span class="category-card-share-feedback" role="status" aria-live="polite"></span>
+      `;
+      selectedSubSummary.style.display = 'flex';
+      subGrid.style.display = 'none';
+      bindCategoryCardSharing(selectedSubSummary, categoryShareUrl(state.activeMainCategory, subCat), subCat.name);
+    } else if (selectedSubSummary) {
+      selectedSubSummary.style.display = 'none';
+      selectedSubSummary.innerHTML = '';
+      if (subGrid) subGrid.style.display = 'grid';
+    }
+
     // Filter by this subcategory
     state.activeCategory = subCat.name;
-    const mainProductsSection = document.getElementById('mainCategoryProductsSection');
-    if (mainProductsSection) mainProductsSection.style.display = 'block';
     const headerTitle = document.getElementById('catalogHeaderTitle');
     if (headerTitle) headerTitle.textContent = `مواد: ${subCat.name}`;
 
@@ -1455,14 +1535,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     applyFiltersAndSort();
 
-    // Scroll to products
-    const productsGrid = document.getElementById('catalogProductsGrid');
-    if (productsGrid) productsGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // On a shared subcategory link, keep its compact card in view before the products.
+    const landingCard = selectedSubSummary && selectedSubSummary.style.display !== 'none'
+      ? selectedSubSummary
+      : document.getElementById('catalogProductsGrid');
+    if (landingCard) landingCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function resetCategoryHierarchy() {
     state.activeMainCategory = null;
     state.activeSubCategory = null;
+    if ((window.location.pathname.replace(/\/$/, '') || '/') === '/categories') {
+      try { history.replaceState({ view: 'categories' }, '', '/categories'); } catch (e) {}
+    }
 
     // Reset Breadcrumbs
     const sep = document.getElementById('breadcrumbSeparator');
@@ -1480,10 +1565,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Show Main, Hide Sub
     const mainSec = document.getElementById('mainCategoriesSection');
     const subSec = document.getElementById('subCategoriesSection');
-    const mainProductsSection = document.getElementById('mainCategoryProductsSection');
     if (mainSec) mainSec.style.display = 'block';
     if (subSec) subSec.style.display = 'none';
-    if (mainProductsSection) mainProductsSection.style.display = 'block';
+    const subGrid = document.getElementById('subCategoriesGrid');
+    const selectedSubSummary = document.getElementById('selectedSubCategorySummary');
+    if (subGrid) subGrid.style.display = 'grid';
+    if (selectedSubSummary) {
+      selectedSubSummary.style.display = 'none';
+      selectedSubSummary.innerHTML = '';
+    }
 
     // Reset Title and Pills
     const headerTitle = document.getElementById('catalogHeaderTitle');
@@ -1558,8 +1648,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (viewAllBtn) {
       viewAllBtn.addEventListener('click', () => {
         if (state.activeMainCategory) {
-          const mainProductsSection = document.getElementById('mainCategoryProductsSection');
-          if (mainProductsSection) mainProductsSection.style.display = 'block';
           state.activeSubCategory = null;
           state.activeCategory = '__main_all__';
           const subSep = document.getElementById('breadcrumbSubSeparator');

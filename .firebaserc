@@ -1,5 +1,21 @@
 {
   "projects": {
     "default": "alshatiri-store-2026"
-  }
+  },
+  "targets": {
+    "alshatiri-store-2026": {
+      "hosting": {
+        "shatiri-sa": [
+          "shatiri-sa"
+        ],
+        "shatiri": [
+          "shatiri"
+        ],
+        "alshatiri-store-2026": [
+          "alshatiri-store-2026"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }

@@ -4,16 +4,38 @@
   <!-- Homepage -->
   <url>
     <loc>https://alshatri.online/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <!-- All Products Directory -->
   <url>
     <loc>https://alshatri.online/products/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url><loc>https://alshatri.online/category/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alshatri.online/company/</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://alshatri.online/category/CgdwzqSfZrqbHdQkj7t0/</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768432391281?alt=media&amp;token=8ff942ef-979c-4dcf-ae3e-9481156e940c</image:loc>
+      <image:title>كهرباء </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/r3gs7AkI9xJTO9kjD9w9/</loc>
+    <lastmod>2026-10-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768521770542?alt=media&amp;token=2471d31b-12f6-4b1c-b1a8-f3a9a849a51e</image:loc>
+      <image:title>سباكة</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/HfYK48wDLg1wgDTveVW7/</loc>
@@ -26,10 +48,24 @@
     </image:image>
   </url>
   <url>
-    <loc>https://alshatri.online/category/WgkrhHZLfVHmxVwhTTrD/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://alshatri.online/category/hJzGzKaaJHqTa5ZfWL8u/</loc>
+    <lastmod>2026-01-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769550866651?alt=media&amp;token=601ae62f-a78a-4b42-8e3c-bfc40b8a5bb4</image:loc>
+      <image:title>عوازل</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/WgkrhHZLfVHmxVwhTTrD/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1775830471731?alt=media&amp;token=eca8d8cc-6a2a-4a14-9640-3490bcb08526</image:loc>
+      <image:title>شريط ليد لي زينه</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/xvev8srJdo74BdTwVUBN/</loc>
@@ -39,6 +75,16 @@
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770561398156?alt=media&amp;token=c6415991-5efe-4e01-abad-5ce7360f3bd1</image:loc>
       <image:title>اناره جداريه داخليه وخارجيه </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/ZWJFs5WRGpKprkJ7FjYE/</loc>
+    <lastmod>2026-10-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770037534725?alt=media&amp;token=120f7174-3b78-478a-81fd-627cbac8a2c4</image:loc>
+      <image:title>عدد وأدوات</image:title>
     </image:image>
   </url>
   <url>
@@ -53,9 +99,33 @@
   </url>
   <url>
     <loc>https://alshatri.online/category/WgwEO90evxfb4F3re04u/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1766435223909?alt=media&amp;token=c95350d2-9bdf-4016-8562-373a5f61588e</image:loc>
+      <image:title>أفياش ومفاتيح</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/Gn933GOVLBnfhlT9DLgX/</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768521728348?alt=media&amp;token=8ebc08e4-bab5-4efe-9d5a-a27880efa66c</image:loc>
+      <image:title>مواد ومستلزمات البلاط </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/62UOP2739kf6RAludT8h/</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769550506726?alt=media&amp;token=8755d137-57b9-41fc-878b-1df0085b30ed</image:loc>
+      <image:title>مواد مستلزمات مرحلة بناء العظم</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/i770LAyR1bDizy6nTKHW/</loc>
@@ -69,27 +139,43 @@
   </url>
   <url>
     <loc>https://alshatri.online/category/c035FC1DN1bNFvwfMmOY/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769203740793?alt=media&amp;token=ee078a51-c68a-4f48-8a4f-b4c54444a785</image:loc>
+      <image:title>صفايات بلاط</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/KhYxCezVISGRfcDeI3gs/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1766260466425?alt=media&amp;token=84c64a0f-2bc3-48e6-829f-d0c865471608</image:loc>
+      <image:title>شطافات</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/4R0DXZ7PPRFHBTwseZHU/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1766701313636?alt=media&amp;token=99935fec-f4ad-4b7d-9181-572b09ea0a75</image:loc>
+      <image:title>مراوح شفط</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/ZOk0Mlxv32FWHxLeefLx/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1776547931281?alt=media&amp;token=3ecd7393-4085-41d2-b545-01723b6c3227</image:loc>
+      <image:title>كراسي حمام </image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/kYSFkofxiJvxQwN7kfoI/</loc>
@@ -108,7 +194,17 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1776606849972?alt=media&amp;token=c0c116cf-c7b8-4a35-b407-e08086f39c86</image:loc>
-      <image:title>م��اسل + مرايا </image:title>
+      <image:title>مغاسل + مرايا </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/7FGpCU6o2XD5IoSuas8A/</loc>
+    <lastmod>2026-01-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1767791714754?alt=media&amp;token=b02351fa-68ea-4545-a313-14feb85b4200</image:loc>
+      <image:title>أسلاك كهرباء </image:title>
     </image:image>
   </url>
   <url>
@@ -123,9 +219,53 @@
   </url>
   <url>
     <loc>https://alshatri.online/category/Ku2p5w4efPZY9Pzv3RZy/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1767787494071?alt=media&amp;token=9f2c84fc-5c50-4627-8971-920e4965cd3d</image:loc>
+      <image:title>سبوت لايت كشافات اناره</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/RVN7JpwePatoflbRoVVW/</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768521790478?alt=media&amp;token=58590060-cf86-4afa-b61b-e4de6db8ef79</image:loc>
+      <image:title>قسم اللياسه </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/h6O0Qm3blWWoBnawTs0v/</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768432431313?alt=media&amp;token=4eafb0ba-04f8-416e-88fd-943782eb9366</image:loc>
+      <image:title>مواد إصلاح ومعالجه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/k5Vrf5opyd37o9QB46eh/</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768521748211?alt=media&amp;token=931b4d89-71b3-4ab1-84df-f46590d55c35</image:loc>
+      <image:title>دهانات</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/v3w4l4xH8bAiFb48Jz8g/</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768521810451?alt=media&amp;token=eac8652a-9841-47b0-aa9a-2b7747a19622</image:loc>
+      <image:title>جبس بورد واسمنت بورد</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/1278EQacW9kjLsWLB2Bf/</loc>
@@ -178,6 +318,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://alshatri.online/category/uNhT3jhUkIzmrrMr4zka/</loc>
+    <lastmod>2026-01-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768432521632?alt=media&amp;token=2aba5bcc-d86e-4bd6-93b8-dd3b5bfbeac7</image:loc>
+      <image:title>ايبوكسيات </image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://alshatri.online/category/77aLHPApHQHdGZ2gNl4S/</loc>
     <lastmod>2026-01-17</lastmod>
     <changefreq>weekly</changefreq>
@@ -198,13 +348,13 @@
     </image:image>
   </url>
   <url>
-    <loc>https://alshatri.online/category/7FGpCU6o2XD5IoSuas8A/</loc>
-    <lastmod>2026-01-07</lastmod>
+    <loc>https://alshatri.online/category/6ecf0170-0080-11f1-8581-43e3720328fd/</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1767791714754?alt=media&amp;token=b02351fa-68ea-4545-a313-14feb85b4200</image:loc>
-      <image:title>أسلاك كهرباء </image:title>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770068704008?alt=media&amp;token=20dba123-49bb-4ee2-a30c-7e4e0c149cd1</image:loc>
+      <image:title>طبالين كهرباء + قواطع</image:title>
     </image:image>
   </url>
   <url>
@@ -239,15 +389,23 @@
   </url>
   <url>
     <loc>https://alshatri.online/category/4UnP5lCLr1R7aQwvMf4R/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1766260285476?alt=media&amp;token=c9d4e012-4362-4161-bc47-efa366ad732c</image:loc>
+      <image:title>شبك وزوايا</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/KLGMjOF8yaPBPT7B6tzZ/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768551526129?alt=media&amp;token=fe47ba10-c910-4c80-88b1-9c51044eb13a</image:loc>
+      <image:title>عزل خزانات </image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/2jc9kKiH9NxYx7LtpP3f/</loc>
@@ -281,9 +439,13 @@
   </url>
   <url>
     <loc>https://alshatri.online/category/F6JcHCFsVyM9V0Zh4NmB/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768232785540?alt=media&amp;token=ec78181d-9a6f-4bb8-8869-f20c57adb66e</image:loc>
+      <image:title>ايبوكسي ارضيات </image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/buvevwDUMfsiuetgAibi/</loc>
@@ -426,16 +588,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://alshatri.online/category/k5Vrf5opyd37o9QB46eh/</loc>
-    <lastmod>2026-01-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768521748211?alt=media&amp;token=931b4d89-71b3-4ab1-84df-f46590d55c35</image:loc>
-      <image:title>دهانات</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://alshatri.online/category/lPhO0UANoKnzEqRRkBK9/</loc>
     <lastmod>2026-01-17</lastmod>
     <changefreq>weekly</changefreq>
@@ -457,9 +609,23 @@
   </url>
   <url>
     <loc>https://alshatri.online/category/aCvTRmiKutcSBVbCo2te/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770237674034?alt=media&amp;token=996b1247-98bc-4fb2-aa48-7ec7867b755c</image:loc>
+      <image:title>وتر ستوب</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/1dbd6240-e1e0-11f0-bca8-d5b98daf2232/</loc>
+    <lastmod>2025-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1766701313636?alt=media&amp;token=99935fec-f4ad-4b7d-9181-572b09ea0a75</image:loc>
+      <image:title>مراوح شفط</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/DCPy7ppK9W11AdEOMBhc/</loc>
@@ -513,21 +679,33 @@
   </url>
   <url>
     <loc>https://alshatri.online/category/VdEnL099cFk2aJFBBlhw/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769900010780?alt=media&amp;token=4e4b27b0-e0fb-4331-9c6d-5f9d6b523980</image:loc>
+      <image:title>أساس ايبوكسي </image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/FP7QKR99PYcmLH8A0lbm/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770060530429?alt=media&amp;token=d88bcc21-2fa1-4802-a931-89b362fb53d7</image:loc>
+      <image:title>ألياف قطن و فايبر جلاس</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/uCmC3vRQTL0yjnvQucmg/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770558955690?alt=media&amp;token=fe3f1e65-e74c-4d2a-a5f7-ca33ec944d2d</image:loc>
+      <image:title>ملحقات جبسم بورد</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/da20c440-efcd-11f0-9c52-53c4841acf52/</loc>
@@ -561,42 +739,52 @@
   </url>
   <url>
     <loc>https://alshatri.online/category/Vnw0zMy6vmO8PsH1cMMZ/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://alshatri.online/category/3UinD5i7MlA5csh76p1V/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://alshatri.online/category/b0GTJUuE4bP1txa0Pr66/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://alshatri.online/category/bK12cGkhmCVO9tCEkgkW/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://alshatri.online/category/0Yy35vSJgqksjRRGqvA1/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://alshatri.online/category/62UOP2739kf6RAludT8h/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769550506726?alt=media&amp;token=8755d137-57b9-41fc-878b-1df0085b30ed</image:loc>
-      <image:title>مواد مستلزمات مرحلة بناء العظم</image:title>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769552120156?alt=media&amp;token=e6facc1f-5ef1-433c-815a-be9c73e98e3d</image:loc>
+      <image:title>تزريع الحديد وتثبيتها </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/3UinD5i7MlA5csh76p1V/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770068704008?alt=media&amp;token=20dba123-49bb-4ee2-a30c-7e4e0c149cd1</image:loc>
+      <image:title>طبالين كهرباء + قواطع</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/b0GTJUuE4bP1txa0Pr66/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1784845141824?alt=media&amp;token=ee38f6d0-d82c-4fbd-ab6e-5f53dd03e03b</image:loc>
+      <image:title>اغطية خزان </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/bK12cGkhmCVO9tCEkgkW/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770414158429?alt=media&amp;token=6f5d8bf9-ff55-4b57-97c9-d02bd257b9ad</image:loc>
+      <image:title>معدات عمال</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/category/0Yy35vSJgqksjRRGqvA1/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770677061712?alt=media&amp;token=6bed62e0-b84b-471a-b272-82b52b2644f2</image:loc>
+      <image:title>عازل حجر</image:title>
     </image:image>
   </url>
   <url>
@@ -651,21 +839,343 @@
   </url>
   <url>
     <loc>https://alshatri.online/category/YUeZh8mycmv9lIQRX7bV/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768744860194?alt=media&amp;token=a9d66aff-6459-44d5-923e-8c969828c71b</image:loc>
+      <image:title>منتجات المشاريع ٢</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/yO97gk5jNtPYOj5mGQIw/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770296782950?alt=media&amp;token=5909c656-e4a3-4f7c-97a0-c390bcfe38e6</image:loc>
+      <image:title>سيفونات وملحقاته</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/category/a9jWEdgEF7B7cW7mhFEW/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1766260400849?alt=media&amp;token=997437bf-ee2d-4c39-b841-ce2a819a839a</image:loc>
+      <image:title>اكسسوارات حمام</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/0zbnvAwHcmghuXv3Io5R/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769609232727?alt=media&amp;token=971d922d-6c4a-45c8-89a3-24431c100d73</image:loc>
+      <image:title>الخزف السعودي </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/8044e220-f960-11f0-aa7a-69b271f4697b/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769285331267?alt=media&amp;token=796aaaee-2f1f-4099-a91a-fa5d611991c2</image:loc>
+      <image:title>اوسكو</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/816uEdfvB8c4tbv9sVDH/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769609249869?alt=media&amp;token=2ce2199a-c709-45ab-b0c3-49c695de1c42</image:loc>
+      <image:title>شركة بيتومات السعودية</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/8hhFTfIwSYTkZNcWPr0J/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769609241747?alt=media&amp;token=ef6ec1fa-b5ca-4a6e-85ea-47db5f444553</image:loc>
+      <image:title>شركة قوس قزح لمنتجات البيتومين</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/31fe1460-ffaf-11f0-b5ad-d12851976d1b/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769978837158?alt=media&amp;token=24aca2e6-62ab-47ae-91e3-d06500c93ac3</image:loc>
+      <image:title>كواليتي خلاطات مياه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/FJNJVocE660KlZOr5tdB/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769609259827?alt=media&amp;token=b58e6447-1239-4b0a-aa09-5381c78664b7</image:loc>
+      <image:title>شركة دي سي بي</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/FmFLDVX6DNsciud2Lim7/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1767215039994?alt=media&amp;token=5f1447c0-3870-433d-91e2-d3e5b474a1e1</image:loc>
+      <image:title>ويبر الفرنسيه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/GscTeyujP47y2dtY2gln/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769611889197?alt=media&amp;token=9702fae5-21de-47e7-805f-b718f34cbbf3</image:loc>
+      <image:title>مصنع انقئ </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/50af4500-eafb-11f0-8508-1995e2ed85a3/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1767702555984?alt=media&amp;token=bbdf0a6b-81fd-4de6-94a4-027fddcaba48</image:loc>
+      <image:title>مصنع الخياط للمنتجات الاسمنتيه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/65d1f230-ef2d-11f0-a637-2156416a217f/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768163870932?alt=media&amp;token=f501f2c4-7821-45cc-8c62-a6a49af5c549</image:loc>
+      <image:title>شركة بيل كيم</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/c813c230-f193-11f0-b766-65d6b27b2627/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768427746772?alt=media&amp;token=ed0fe456-74ad-4b93-a263-a7c392dc26bb</image:loc>
+      <image:title>سي آي سي CIC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/N3owxgIuEL7kIb8R1tLr/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769609289204?alt=media&amp;token=e9786ae2-7f15-461f-a94e-1dcb45b74d42</image:loc>
+      <image:title>دهانات ساب SAB</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/PRBthcJPY3A78zA4gi2e/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769609317442?alt=media&amp;token=ebe775f9-f571-428b-96d4-ca9188e8303d</image:loc>
+      <image:title>شركة سابت لصناعة البيتومين</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/SvBxTEcbfBhsmPq7Uy1D/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769611847689?alt=media&amp;token=8122ce9c-2be8-4cc5-904c-c3e6c43ece63</image:loc>
+      <image:title>أفياش ومفاتيح وهج</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/UI6XK18MnMNShGTCSV7m/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769609358989?alt=media&amp;token=01c8ee6e-bf88-4521-9b86-6c0bba3ecbee</image:loc>
+      <image:title>شركة هنكل الالمانية</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/UWgvohtfJx0NDDOIRkYW/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769609370536?alt=media&amp;token=0e7c2739-3c94-4663-9aab-515794a24f8f</image:loc>
+      <image:title>دادكو للبتروكيميائيات</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/ZJP5z4CxxQUALBJN6fjD/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769609415140?alt=media&amp;token=17bcdef2-dbab-46da-8f5d-a97b495022dd</image:loc>
+      <image:title>شركة الفنار للكهرباء </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/f5c70320-e5bf-11f0-92c8-a3850b1529fc/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1767127307346?alt=media&amp;token=31ba6d52-b966-45e2-876c-548407e09a65</image:loc>
+      <image:title>دهانات الجزيرة </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/ZwRE1Emvyf2r2DXmPi7I/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769609402440?alt=media&amp;token=93512d95-4055-4a0b-a04c-25d8a444b75d</image:loc>
+      <image:title>شركة فيتونيت السعودية </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/dBwjMlKyzhXVRbdEN88T/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769609390353?alt=media&amp;token=cc1416f4-912a-4033-b940-e5051c909638</image:loc>
+      <image:title>شركة سيكا السويسرية </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/fsmrFU1PnHpMY2HylagE/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1777631775484?alt=media&amp;token=5ebdacdd-5d2c-4fa4-a454-fe910a8b91ba</image:loc>
+      <image:title>الطيار للصناعات البلاستيكية </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/fuveBdmeBPFy3fqadKVn/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769609577840?alt=media&amp;token=38a9f18a-7af1-4689-a126-82241b9071dd</image:loc>
+      <image:title>اهرام المدينه </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/c98d8310-f587-11f0-9496-0107a757557c/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768862399939?alt=media&amp;token=88121117-36ea-4607-9b76-8fee5412682d</image:loc>
+      <image:title>شركة خالد سعد للادوات الصحيه </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/kWt4WE0rnOaxnXV93qH4/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769609426705?alt=media&amp;token=c9cf7a19-2fce-4dfb-8de1-3ea0cd6a430d</image:loc>
+      <image:title>رويال لزوايا الديكور</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/lR9tsz1P6ypAr3LzNmDI/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769611904592?alt=media&amp;token=21914f27-ca8a-4df1-b4cc-0630b021a58c</image:loc>
+      <image:title>دهانات ناشونال</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/5de0f420-fbc8-11f0-874f-8f7465f4c714/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769549843555?alt=media&amp;token=30a4a916-29b7-40ec-a822-f4005ff4be34</image:loc>
+      <image:title>دهانات فليكس</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/pNEbdZRYf7CniSAY5tqI/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769611917203?alt=media&amp;token=89f5c0ef-ffa4-42fc-971c-e697f6cadd29</image:loc>
+      <image:title> بيتوبيور </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/954f5260-e004-11f0-9324-f7723afd801b/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1766497073798?alt=media&amp;token=23680cc0-fb1d-4213-a48e-a3afb8c4b791</image:loc>
+      <image:title>دهانات سي فور C4</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/rMg1PI6itfH6fIUqoorP/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769611931955?alt=media&amp;token=049fd3ae-3c34-4aa6-81e7-97574c8886e1</image:loc>
+      <image:title>شركة مابي الايطالية</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/95801c30-dddc-11f0-8e5a-67247b9f3c95/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1766259991923?alt=media&amp;token=b6cebe6a-e090-4273-a9a4-4228eb8b953a</image:loc>
+      <image:title>شركة الخليج العربي للصناعات </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/company/e56bd4d0-fef4-11f0-985c-edad9f95559a/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769898822301?alt=media&amp;token=e41a047b-ec1b-4245-b6df-cd2f789e7f06</image:loc>
+      <image:title>شركة الفوسام المحدودة </image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://alshatri.online/tool/08fdkvev80dQSWSuKL3F/</loc>
@@ -714,7 +1224,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1775523819404?alt=media&amp;token=8c4b931a-6aba-4b49-b5dd-4add68072017</image:loc>
-      <image:title>��يش ارضي دفن مزدوج ثلاثي USB +</image:title>
+      <image:title>فيش ارضي دفن مزدوج ثلاثي USB +</image:title>
     </image:image>
   </url>
   <url>
@@ -1054,7 +1564,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1775902424544?alt=media&amp;token=0e0c8835-d8b3-44a9-81db-c77474c31e1a</image:loc>
-      <image:title>إضاءة مخفية جبس بورد ستريب لاي</image:title>
+      <image:title>إضاءة مخفية جبس بو��د ستريب لاي</image:title>
     </image:image>
   </url>
   <url>
@@ -1149,7 +1659,7 @@
   </url>
   <url>
     <loc>https://alshatri.online/tool/3TMs0038sCyVYK3NJOfZ/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -1235,6 +1745,16 @@
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770587654795?alt=media&amp;token=b42a3ea5-714f-47be-a416-0c64bd5154b1</image:loc>
       <image:title>خلاط مغسله ايطالي Deaz</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/tool/3xZmh18CsqWmKXSgcrCp/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798067028066_1000032104_1000032104_0.jpg?alt=media&amp;token=9860197f-85b3-48d1-83df-5d556fb29136</image:loc>
+      <image:title>الفنار قاطع بالعلبة 3 فاز دفن داخل الجدار</image:title>
     </image:image>
   </url>
   <url>
@@ -1334,7 +1854,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769635101278?alt=media&amp;token=9f97c6ce-7300-4c4b-8e33-664025383179</image:loc>
-      <image:title>زاوية المنيوم مدور لامع الوان</image:title>
+      <image:title>زاوية المنيوم ��دور لامع الوان</image:title>
     </image:image>
   </url>
   <url>
@@ -1485,6 +2005,16 @@
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1771022336195?alt=media&amp;token=ce3e8183-214f-4855-9422-de2a2a8def25</image:loc>
       <image:title>عازل حراري الجفالي5سم بوليستر</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/tool/5MiJ7S7ZpKWljvhyoeEH/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1797977087925_masdar_%D8%B1%D9%8A%D8%A7%D8%B6_%D9%83%D9%8A%D8%A8%D9%84_%D8%A3%D8%B1%D8%B6%D9%8A_%D9%85%D9%83%D8%B4%D9%88%D9%81.jpg?alt=media&amp;token=f802837a-a637-4237-979c-0363ae2f6bff</image:loc>
+      <image:title>كيبل أرضي مكشوف رياض 10 ملي</image:title>
     </image:image>
   </url>
   <url>
@@ -1664,7 +2194,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1775908895759?alt=media&amp;token=f642acf2-1260-4b8a-8fb6-5cf51554ee3e</image:loc>
-      <image:title>إضاءة مخفية جبس بورد ستريب لاي</image:title>
+      <image:title>إضاءة مخفية جبس بورد ستر��ب لاي</image:title>
     </image:image>
   </url>
   <url>
@@ -2068,6 +2598,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://alshatri.online/tool/BUubA6VgHBMp8ICL2Jzd/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798066974757_1000032079_1000036543_0.jpg?alt=media&amp;token=af31d995-6522-4a5c-b28e-0c2768caba9f</image:loc>
+      <image:title>الفنار قاطع حساس فرعي كبس</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://alshatri.online/tool/BbnMHLH8ghKf1dD57J0a/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -2118,6 +2658,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://alshatri.online/tool/ByduceuBrgqFEs1J946u/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798067629727_fanar_phone_white_margin.jpg?alt=media&amp;token=a943f264-8432-486b-b131-a2434d5bc9a7</image:loc>
+      <image:title>سلك تلفون الفنار</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://alshatri.online/tool/C3t3AGIiJOimgJTBGwzU/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -2125,6 +2675,16 @@
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770712578173?alt=media&amp;token=f5348fda-1992-41a3-8efc-c065472acc61</image:loc>
       <image:title>معجون جبس بورد </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/tool/CFMcIyaypBdkaWbaZwVo/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://api.masdaronline.com/medias/515Wx515H-A651000060725-1200Wx1200H-0.jpg?context=bWFzdGVyfGltYWdlc3w0MTQ5OHxpbWFnZS9qcGVnfGFEWXdMMmcwTkM4eE5UVXhNamcxTVRnM016Z3lNaTgxTVRWWGVEVXhOVWhmUVRZMU1UQXdNREEyTURjeU5TMHhNakF3VjNneE1qQXdTQzB3TG1wd1p3fGQwYzNmZGJjYThlZmI3ODA0MjQ3NWJhYWZhMjE0NTEwNTI2NDdlMGRiYjhlM2JhMDA4MTg4NjY2ZDRhM2EzYjc</image:loc>
+      <image:title>راي مروحة شفط جداري بلاستيك 25×25 سم – VF-AC8</image:title>
     </image:image>
   </url>
   <url>
@@ -2144,7 +2704,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1777571803624?alt=media&amp;token=98e5ba74-9919-487d-a989-d5e640d326e0</image:loc>
-      <image:title>كرسي افرانجي مربع مستطيل ابيض</image:title>
+      <image:title>كرسي افرانجي مر��ع مستطيل ابيض</image:title>
     </image:image>
   </url>
   <url>
@@ -2214,7 +2774,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768946478382?alt=media&amp;token=f965949c-2c5b-4ab3-a14c-3507456db6a8</image:loc>
-      <image:title>مفتاح مكيف 45 امبير T1</image:title>
+      <image:title>مفتاح م��يف 45 امبير T1</image:title>
     </image:image>
   </url>
   <url>
@@ -2709,6 +3269,16 @@ JSA</image:title>
     </image:image>
   </url>
   <url>
+    <loc>https://alshatri.online/tool/HfhzRrLy0qAqFFVs4ktp/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1797977057563_masdar_%D8%B1%D9%8A%D8%A7%D8%B6_%D8%B3%D9%84%D9%83_%D9%85%D8%B1%D9%86_%D9%85%D8%A8%D8%B1%D9%88%D9%85.jpg?alt=media&amp;token=45540026-e230-499b-a7dc-d92578a69dd4</image:loc>
+      <image:title>سلك مرن مبروم رياض بالمتر</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://alshatri.online/tool/Hj8K3xWnv58akvA52D7K/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -3159,6 +3729,16 @@ JSA</image:title>
     </image:image>
   </url>
   <url>
+    <loc>https://alshatri.online/tool/LYiW7Vd1jTM1GS0fkts7/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798067204185_riyadh_userphoto_white.jpg?alt=media&amp;token=7e068a94-5cff-453d-9912-387646fa6a13</image:loc>
+      <image:title>سلك مفرد رياض 500 قدم</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://alshatri.online/tool/LbSr90LrKjxASu5suIip/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -3320,12 +3900,12 @@ JSA</image:title>
   </url>
   <url>
     <loc>https://alshatri.online/tool/MkAaqKhcx8xYKMYTmovb/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1768425917717?alt=media&amp;token=21481631-f2d1-406c-b437-efc3b09c7495</image:loc>
-      <image:title>سلك مفرد الفنار 2.5مل ٥٠٠ قدم </image:title>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798067616310_fanar_500_white_margin.jpg?alt=media&amp;token=72d79081-67bb-4384-b554-0ad289ef38c4</image:loc>
+      <image:title>سلك مفرد الفنار 500 قدم</image:title>
     </image:image>
   </url>
   <url>
@@ -3745,7 +4325,17 @@ JSA</image:title>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769293217816?alt=media&amp;token=e5a6a6f0-2bee-4a49-ab85-7be5a8718366</image:loc>
-      <image:title>دهان برايمر بيتوميرينبو ١٨لتر </image:title>
+      <image:title>دهان برايمر ب��توميرينبو ١٨لتر </image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/tool/PFGo6hKFz1wJbWYBLk4Z/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798067097403_1000058675_A651000046065_0.jpg?alt=media&amp;token=2b790330-9809-4b21-9ba3-e7d0908e51bd</image:loc>
+      <image:title>شنايدر قاطع حماية ضد التسريب الأرضى RCBO مفرد 20 أمبير A9D11820</image:title>
     </image:image>
   </url>
   <url>
@@ -4189,6 +4779,16 @@ JSA</image:title>
     </image:image>
   </url>
   <url>
+    <loc>https://alshatri.online/tool/SGgiX2EOCSPCXuBBIylq/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798067080587_1000045716_A651000045714_0.jpg?alt=media&amp;token=bfac3e2c-3914-4b62-ae2e-164f60951abd</image:loc>
+      <image:title>شنايدر قاطع فرعى إيزي 9 MCB مفرد 20 أمبير 6 كيلو أمبير EZ9F56120</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://alshatri.online/tool/SI3UA1zTeXBz0mvj80pu/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -4236,6 +4836,16 @@ JSA</image:title>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770978620446?alt=media&amp;token=807bf46f-431e-46f7-88de-30f5c3d8ee0c</image:loc>
       <image:title>ديسك كوب تيربو كسر حرف مقاسات</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/tool/STJHz90bbXF9e5hqhqvZ/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1797977044519_masdar_%D8%B1%D9%8A%D8%A7%D8%B6_%D8%B3%D9%84%D9%83_%D9%85%D8%B1%D9%86_%D9%85%D8%A8%D8%B1%D9%88%D9%85.jpg?alt=media&amp;token=1dd5b867-5be4-45d0-81d4-c4a92eb995e3</image:loc>
+      <image:title>سلك مرن مبروم رياض 100 ياردة - 91 متر</image:title>
     </image:image>
   </url>
   <url>
@@ -4449,6 +5059,16 @@ JSA</image:title>
     </image:image>
   </url>
   <url>
+    <loc>https://alshatri.online/tool/UN6D4sU9UhLp6Oc5LxOZ/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798067599728_1000044540_A651000044528_0_padded.jpg?alt=media&amp;token=e139aa9d-1cd7-403b-83c0-dd515dbc90cb</image:loc>
+      <image:title>شنايدر لوحة توزيع ريسبو</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://alshatri.online/tool/UWubfhHD5NY9E3Acb2vQ/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -4556,6 +5176,16 @@ JSA</image:title>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2Ffans_exhaust_optimized%2F2010460560324067791.webp?alt=media&amp;token=652f2f33-4663-4427-9cd5-986c592bc8ad</image:loc>
       <image:title>غطاء إطار ديكوري أبيض لمراوح الشفط – خيارات المقاس</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/tool/VDj3i6NxdZCXq5LrkVpz/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798067047240_1000039968_A651000044401_0.jpg?alt=media&amp;token=4a7c370c-7352-4af2-9fa0-db73ad5418c0</image:loc>
+      <image:title>الفنار بسبار شامبر قاطع رئيسي</image:title>
     </image:image>
   </url>
   <url>
@@ -4765,7 +5395,7 @@ JSA</image:title>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769033730251?alt=media&amp;token=6182bd89-1281-4687-8904-4da944f5cd47</image:loc>
-      <image:title>ابليك جداري اربعه اتجاهات اصفر</image:title>
+      <image:title>ابليك جداري اربعه اتجاهات ��صفر</image:title>
     </image:image>
   </url>
   <url>
@@ -5450,11 +6080,11 @@ JSA</image:title>
   </url>
   <url>
     <loc>https://alshatri.online/tool/bFvWiwBjuoPYs0ohCklu/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770669049767?alt=media&amp;token=5b7fad2f-44cd-448b-a8ad-6666d21e99c8</image:loc>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798066652525_jeddah-wire-focused.jpg?alt=media&amp;token=01a435ee-1aa6-431f-b94c-fcd297f2e90f</image:loc>
       <image:title>سلك مفرد جدة 500قدم </image:title>
     </image:image>
   </url>
@@ -5609,6 +6239,16 @@ JSA</image:title>
     </image:image>
   </url>
   <url>
+    <loc>https://alshatri.online/tool/cM2NXycDWVReUlLA00Rf/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798067599725_1000032056_A651000032074_0_padded.jpg?alt=media&amp;token=72360c56-cd9f-4923-8c86-917783d71279</image:loc>
+      <image:title>الفنار لوحة توزيع ريسان MCCB دفن داخل الجدار</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://alshatri.online/tool/cP1FxbfSlvWSJME0XVFv/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -5686,6 +6326,16 @@ JSA</image:title>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1767776792268?alt=media&amp;token=426af8c1-c019-4424-8db5-0f4e8190e5de</image:loc>
       <image:title>1-4454</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/tool/dEVB2qUOqHENkmNcopXa/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1797977095223_masdar_%D8%B1%D9%8A%D8%A7%D8%B6_%D9%83%D9%8A%D8%A8%D9%84_%D9%85%D8%B9%D8%B2%D9%88%D9%84_%D8%BA%D9%8A%D8%B1_%D9%85%D8%B3%D9%84%D8%AD.jpg?alt=media&amp;token=01a52769-c8b6-4e4f-961a-7fb0dac479b6</image:loc>
+      <image:title>كيبل معزول غير مسلح رياض</image:title>
     </image:image>
   </url>
   <url>
@@ -5780,7 +6430,7 @@ JSA</image:title>
   </url>
   <url>
     <loc>https://alshatri.online/tool/dwlbiGyb6C50oD30EYyj/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -5806,6 +6456,16 @@ JSA</image:title>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1767778032578?alt=media&amp;token=162d25f3-be1f-40f1-873c-d83e7c638567</image:loc>
       <image:title>7204-W</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/tool/eIDgVWpSnvOMWyHH5rhC/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798067111601_1000061019_A651000061138_0.jpg?alt=media&amp;token=f2cbf8e1-fb9d-4fce-b901-1839b2f19757</image:loc>
+      <image:title>شنايدر قاطع أيسوليتور ثلاثي 35 أمبير WHT35</image:title>
     </image:image>
   </url>
   <url>
@@ -6019,6 +6679,16 @@ JSA</image:title>
     </image:image>
   </url>
   <url>
+    <loc>https://alshatri.online/tool/gFtJiDQA1D92DmruBdgj/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798067124813_1000061506_1000061506_0.jpg?alt=media&amp;token=060f31ef-ccd0-4051-82fd-31e2a282fa88</image:loc>
+      <image:title>شنايدر قاطع حماية ضد التسريب الأرضى RCBO مفرد 20 أمبير A9D10820</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://alshatri.online/tool/gNwdDSFaABBtALIXilja/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -6036,6 +6706,16 @@ JSA</image:title>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2Fdownlights%2F254c5a7d376e2b9a.webp?alt=media&amp;token=fb7e7276-4cfd-4e43-8397-e18ad4ce7907</image:loc>
       <image:title>سبوت لايت كامل مستطيل – خيارات اللون والمقاس</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/tool/gVrhZmeOAe16p5DyauHt/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://api.masdaronline.com/medias/515Wx515H-1000061358-1200Wx1200H-0.jpg?context=bWFzdGVyfGltYWdlc3w1NDkyN3xpbWFnZS9qcGVnfGFHUmxMMmd4TkM4eE5UUTVNekkzTWpRek5qYzJOaTgxTVRWWGVEVXhOVWhmTVRBd01EQTJNVE0xT0MweE1qQXdWM2d4TWpBd1NDMHdMbXB3Wnd8MjAxMDQ1YjFlMjBlZGM2NDM1YjU0MjQ0ZjYxOGFhZmM1NDNlNTc5YzcwY2Q1YWY5NWI5NTk4ZTM3MjlhNmQ0Yg</image:loc>
+      <image:title>راي مروحة شفط سقفية مربع بلاستيك 25×25 سم – VF-BD10153</image:title>
     </image:image>
   </url>
   <url>
@@ -6287,12 +6967,6 @@ JSA</image:title>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1775909197410?alt=media&amp;token=0531cc83-3ebb-446c-b890-933caba01a86</image:loc>
       <image:title>إضاءة مخفية جبس بورد ستريب لاي</image:title>
     </image:image>
-  </url>
-  <url>
-    <loc>https://alshatri.online/tool/iPbjtlMZoxUVcqLDi5Pj/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://alshatri.online/tool/iPgSyFAU8cUqa4mzJi1m/</loc>
@@ -6695,6 +7369,16 @@ JSA</image:title>
     </image:image>
   </url>
   <url>
+    <loc>https://alshatri.online/tool/lFSTY2q8vUJ4goTXuInG/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1797977107995_masdar_%D8%B1%D9%8A%D8%A7%D8%B6_%D9%83%D9%8A%D8%A8%D9%84_%D9%85%D9%81%D8%B1%D8%AF_%D9%85%D8%B9%D8%B2%D9%88%D9%84.jpg?alt=media&amp;token=509e7b7b-b8ac-411b-be86-80c5a23de49d</image:loc>
+      <image:title>كيبل مفرد معزول رياض</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://alshatri.online/tool/lG7lTa6XLcbX4gX95bFI/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -6713,6 +7397,12 @@ JSA</image:title>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770292747313?alt=media&amp;token=c4353a03-d8f6-4f6f-bebe-a45478459b75</image:loc>
       <image:title>ألياف قطن جرام 3×100</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/tool/lT4RjwVH2SjS8LDAQmng/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://alshatri.online/tool/lXmoOfTOnoMe9zStpxmC/</loc>
@@ -7255,16 +7945,6 @@ JSA</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://alshatri.online/tool/p4BVhwL3fYP4tWTscs6J/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://api.masdaronline.com//medias/515Wx515H-1000024504-1200Wx1200H-0.jpg?context=bWFzdGVyfGltYWdlc3wyNTQyNjJ8aW1hZ2UvanBlZ3xhRFk1TDJneU5TOHhORGcxTnpnMk9ERXhOVGs1T0M4MU1UVlhlRFV4TlVoZk1UQXdNREF5TkRVd05DMHhNakF3VjNneE1qQXdTQzB3TG1wd1p3fDM2MjdiNGI4ZWIwOWRlYTExZDk2YjY1MDU5ZWMzYWEyNWU0MmJhMmRhN2I5ZWYxYjZiMTVmYzFlODBjNTlmMWQ</image:loc>
-      <image:title>سلك مفرد الرياض THHN رقم 16 (1.5 ملم²) 450/750 فولت، أزرق، 500 قدم (152.4 متر)</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://alshatri.online/tool/p6rFVn6n2FXj0vnNbSwd/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
@@ -7502,6 +8182,16 @@ JSA</image:title>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1769330779395?alt=media&amp;token=ea56a7ef-e258-4989-89eb-d19bbc4fb0b5</image:loc>
       <image:title>تحويلة M14-Hex</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/tool/rDFETqw2AUMKWdKl5wQq/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1797977029879_masdar_%D8%A8%D9%8A%D9%84%D8%AF%D9%86_%D8%B3%D9%84%D9%83_%D8%B4%D8%A8%D9%83%D8%A9_%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1.jpg?alt=media&amp;token=db49b58e-b347-497b-8352-404072b59958</image:loc>
+      <image:title>سلك شبكة كمبيوتر بيلدن Cat6</image:title>
     </image:image>
   </url>
   <url>
@@ -7862,6 +8552,16 @@ JSA</image:title>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1775909501547?alt=media&amp;token=8b26179b-aec9-414c-be10-e46a596de679</image:loc>
       <image:title>إضاءة مخفية جبس بورد ستريب لاي</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/tool/tgWPEeI7gquVqZoWX4o0/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1798322664253_fanar_300_label_300.jpg?alt=media&amp;token=33359562-7f49-40b6-a0d1-5fbc1c96158b</image:loc>
+      <image:title>سلك مفرد الفنار 300 قدم</image:title>
     </image:image>
   </url>
   <url>
@@ -8242,6 +8942,16 @@ JSA</image:title>
     <image:image>
       <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1770846778745?alt=media&amp;token=bcf8744b-66f3-4221-923c-cf459c21d1a7</image:loc>
       <image:title>بزبوز واقف</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://alshatri.online/tool/wNgZSfit5KgkbUliXGoq/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://firebasestorage.googleapis.com/v0/b/building-equipment.firebasestorage.app/o/images%2F1797977005044_masdar_%D8%A7%D9%84%D9%81%D9%86%D8%A7%D8%B1_%D8%B3%D9%84%D9%83_%D8%AF%D8%B4_RG6.jpg?alt=media&amp;token=04be1135-6d27-4fb2-a656-02fb7ac072a6</image:loc>
+      <image:title>سلك دش الفنار RG6</image:title>
     </image:image>
   </url>
   <url>

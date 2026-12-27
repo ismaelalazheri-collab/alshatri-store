@@ -153,16 +153,7 @@
     ]
   }
   </script>
-<style>
-/* Alshatri category description: 2 lines + عرض المزيد */
-.cat-desc-box{margin-top:8px;background:#f4f9ff;border:1px solid #dbeafe;border-radius:12px;padding:10px 12px}
-.cat-desc-text{font-size:14px;line-height:1.85;color:#33465a}
-.cat-desc-text.clamped{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cat-desc-more{margin-top:6px;background:none;border:none;color:#0b5cad;font-size:13px;font-weight:800;cursor:pointer;padding:2px 0}
-
-/* Allow long-press link preview/copy on mobile (links & images) */
-a, img { -webkit-touch-callout: default; }
-</style></head>
+</head>
 <body>
 
   <!-- Flutter Native Style Curved Hero App Bar (HomeAppBar & BaseAppBarClipper) -->
@@ -323,7 +314,7 @@ a, img { -webkit-touch-callout: default; }
       <!-- 6. Categories Section (CategoriesSection in Flutter) -->
       <div class="show-more-header">
         <h3>الأقسام</h3>
-        <button type="button" id="homeCategoriesMoreBtn" class="show-more-btn" style="background: none; border: none; cursor: pointer; font-family: inherit; color: inherit;">عرض المزيد ❯</button>
+        <a href="/categories" class="show-more-btn" style="text-decoration: none; color: inherit;">عرض المزيد ❯</a>
       </div>
       <div class="flutter-categories-scroll-row" id="homeCategoriesSlider">
         <!-- Injected via JS: Cards matching Flutter _buildCategoryCard -->
@@ -332,7 +323,7 @@ a, img { -webkit-touch-callout: default; }
       <!-- 7. Companies Section (HomeCompaniesSection in Flutter - Horizontal Carousel) -->
       <div class="show-more-header">
         <h3>الشركات والعلامات التجارية</h3>
-        <button type="button" id="homeCompaniesMoreBtn" class="show-more-btn" style="background: none; border: none; cursor: pointer; font-family: inherit;">عرض المزيد ❯</button>
+        <a href="/company/" id="homeCompaniesMoreBtn" class="show-more-btn" style="text-decoration: none; color: inherit;">عرض المزيد ❯</a>
       </div>
       <div class="companies-brand-scroll-row" id="homeCompaniesScroll">
         <!-- Injected via JS: Square/Rectangular Brand Cards moving left and right -->
@@ -427,23 +418,19 @@ a, img { -webkit-touch-callout: default; }
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
           <div>
             <h3 id="currentMainCatTitle" style="font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 4px;">الأقسام الفرعية</h3>
-            <div id="catDescBox" class="cat-desc-box" style="display:none;">
-            <p id="catDescText" class="cat-desc-text clamped"></p>
-            <button type="button" id="catDescMoreBtn" class="cat-desc-more" onclick="toggleCatDesc()">عرض المزيد ▾</button>
-          </div>
-          <p style="font-size: 13px; color: var(--text-muted); margin: 0;">اختر القسم الفرعي لتصفح المواد والمستلزمات الخاصة به</p>
+            <p style="font-size: 13px; color: var(--text-muted); margin: 0;">اختر القسم الفرعي لتصفح المواد والمستلزمات الخاصة به</p>
           </div>
           <button id="viewAllInMainCatBtn" class="btn-primary" style="font-size: 13px; padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px;">
             <i class="fa-solid fa-boxes-stacked"></i>
             <span>عرض كل مواد هذا القسم</span>
           </button>
         </div>
+        <div id="selectedSubCategorySummary" class="selected-subcategory-card" style="display: none;"></div>
         <div id="subCategoriesGrid" class="sub-categories-grid">
           <!-- Injected via JS -->
         </div>
       </div>
 
-      <div id="mainCategoryProductsSection">
       <!-- 3. Controls, Search & Filter -->
       <div class="catalog-controls" style="background: #fff; padding: 16px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); margin-bottom: 20px;">
         <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
@@ -476,7 +463,6 @@ a, img { -webkit-touch-callout: default; }
       <!-- Products Grid -->
       <div class="products-grid" id="catalogProductsGrid" style="margin-bottom: 50px;">
         <!-- Injected via JS -->
-      </div>
       </div>
     </div>
   </main>
@@ -705,10 +691,18 @@ a, img { -webkit-touch-callout: default; }
           <div class="tile-trailing">❯</div>
         </div>
 
-        <div class="list-tile-setting" onclick="document.querySelector('[data-view=orders]').click();">
+        <div class="list-tile-setting" onclick="document.getElementById('refundPolicyModal').classList.add('open');">
           <div class="tile-leading">
-            <div class="tile-icon-box">📄</div>
-            <div class="tile-title">سجل طلباتي ومشترياتي</div>
+            <div class="tile-icon-box">↩️</div>
+            <div class="tile-title">سياسة الاسترجاع والاستبدال</div>
+          </div>
+          <div class="tile-trailing">❯</div>
+        </div>
+
+        <div class="list-tile-setting" onclick="document.getElementById('shippingPolicyModal').classList.add('open');">
+          <div class="tile-leading">
+            <div class="tile-icon-box">🚚</div>
+            <div class="tile-title">سياسة الشحن والتوصيل</div>
           </div>
           <div class="tile-trailing">❯</div>
         </div>
@@ -1906,6 +1900,96 @@ a, img { -webkit-touch-callout: default; }
     </div>
   </div>
 
+  <!-- 9.1 Refund & Return Policy Modal (content matches the app policy) -->
+  <div class="modal-backdrop" id="refundPolicyModal">
+    <div class="modal-box" style="max-width: 640px; max-height: 84vh; overflow-y: auto; padding: 24px;">
+      <span class="modal-close">✕</span>
+      <h3 style="font-size: 20px; font-weight: 800; color: var(--primary); margin: 0 0 8px;">سياسة الإسترجاع والاستبدال</h3>
+      <p style="font-size: 13px; line-height: 1.8; color: var(--text-muted); margin: 0 0 20px;">نحرص في شركة علي الشاطري التجارية جده على رضا عملائنا، ولذلك نقدم سياسة إرجاع ومرتجعات واضحة وعادلة.</p>
+
+      <section style="margin-bottom: 18px;">
+        <h4 style="font-size: 15px; color: var(--primary); margin: 0 0 7px;">الشروط والأحكام</h4>
+        <ul style="font-size: 13px; line-height: 1.9; color: var(--text-main); margin: 0; padding-right: 20px;">
+          <li>يمكن للعملاء إرجاع المنتجات خلال الفترة المحددة بموجب هذه السياسة.</li>
+          <li>يجب أن تكون المنتجات في حالتها الأصلية وغير مستخدمة.</li>
+          <li>يجب الاحتفاظ بالإيصال أو الفاتورة الأصلية.</li>
+          <li>المنتجات المخصصة أو المصنوعة حسب الطلب غير قابلة للإرجاع إلا في حالة وجود عيب في الصنع.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom: 18px;">
+        <h4 style="font-size: 15px; color: var(--primary); margin: 0 0 7px;">فترة الإسترجاع</h4>
+        <ul style="font-size: 13px; line-height: 1.9; color: var(--text-main); margin: 0; padding-right: 20px;">
+          <li>يمكن إرجاع المنتجات خلال 14 يومًا من تاريخ الشراء.</li>
+          <li>في حالة وجود عيب في المنتج، يمكن الإرجاع خلال 30 يومًا.</li>
+          <li>يجب التواصل معنا خلال فترة الإرجاع المحددة.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom: 18px;">
+        <h4 style="font-size: 15px; color: var(--primary); margin: 0 0 7px;">شروط الإسترجاع</h4>
+        <ul style="font-size: 13px; line-height: 1.9; color: var(--text-main); margin: 0; padding-right: 20px;">
+          <li>يجب أن تكون المنتجات في حالتها الأصلية مع جميع الملحقات والتغليف.</li>
+          <li>يجب ألا تكون المنتجات مستخدمة أو تالفة بسبب سوء الاستخدام.</li>
+          <li>يجب تقديم إثبات الشراء (فاتورة أو إيصال).</li>
+          <li>المنتجات التالفة أو الناقصة الأجزاء غير قابلة للإرجاع.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom: 18px;">
+        <h4 style="font-size: 15px; color: var(--primary); margin: 0 0 7px;">طريقة الإسترجاع</h4>
+        <ol style="font-size: 13px; line-height: 1.9; color: var(--text-main); margin: 0; padding-right: 20px;">
+          <li>اتصل بنا عبر الهاتف أو البريد الإلكتروني لإبلاغنا برغبتك في الإرجاع.</li>
+          <li>سنقوم بفحص طلب الإرجاع والتحقق من شروطه.</li>
+          <li>في حالة الموافقة على الإرجاع، سيتم استرجاع المنتج من نفس المكان الذي تم التسليم فيه أو من متجرنا.</li>
+          <li>بعد استلام المنتج والتحقق من حالته، سيتم استرداد المبلغ خلال 7-14 يوم عمل.</li>
+        </ol>
+      </section>
+
+      <section style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; font-size: 13px; line-height: 1.9; color: var(--text-main);">
+        <h4 style="font-size: 15px; color: var(--primary); margin: 0 0 6px;">للمزيد من المعلومات أو الاستفسارات:</h4>
+        <div>الهاتف: 966507629045</div>
+        <div>البريد الإلكتروني: T5556667700@gmail.com</div>
+        <div>الواتساب: +966573166318</div>
+      </section>
+
+      <p style="text-align: center; font-size: 14px; font-weight: 700; color: var(--primary); margin: 18px 0 0;">شكرًا لثقتكم بنا</p>
+    </div>
+  </div>
+
+  <!-- 9.2 Shipping Policy Modal -->
+  <div class="modal-backdrop" id="shippingPolicyModal">
+    <div class="modal-box" style="max-width: 640px; max-height: 84vh; overflow-y: auto; padding: 24px;">
+      <span class="modal-close">✕</span>
+      <h3 style="font-size: 20px; font-weight: 800; color: var(--primary); margin: 0 0 8px;">سياسة الشحن والتوصيل</h3>
+      <p style="font-size: 13px; line-height: 1.8; color: var(--text-muted); margin: 0 0 20px;">نسعى في شركة علي الشاطري التجارية إلى إيصال طلباتكم بسرعة وأمان إلى الموقع المتفق عليه.</p>
+
+      <section style="margin-bottom: 18px;">
+        <h4 style="font-size: 15px; color: var(--primary); margin: 0 0 7px;">رسوم التوصيل</h4>
+        <ul style="font-size: 13px; line-height: 1.9; color: var(--text-main); margin: 0; padding-right: 20px;">
+          <li><strong>التوصيل مجاني داخل مدينة جدة.</strong></li>
+          <li><strong>التوصيل مجاني في بعض مناطق المملكة</strong> حسب موقع العميل وتوفر خدمة التوصيل.</li>
+          <li>يتم تأكيد نطاق التوصيل المجاني عند تسجيل الطلب أو عبر التواصل مع خدمة العملاء.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom: 18px;">
+        <h4 style="font-size: 15px; color: var(--primary); margin: 0 0 7px;">مدة التوصيل</h4>
+        <ul style="font-size: 13px; line-height: 1.9; color: var(--text-main); margin: 0; padding-right: 20px;">
+          <li><strong>مدة التوصيل المتوقعة من 6 ساعات إلى 8 ساعات</strong> داخل نطاق الخدمة.</li>
+          <li>قد تختلف المدة بحسب موقع التسليم، وتوفر المنتجات، وحالة الطرق والظروف التشغيلية.</li>
+          <li>يتم التواصل مع العميل لتأكيد العنوان ووقت التسليم المناسب.</li>
+        </ul>
+      </section>
+
+      <section style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; font-size: 13px; line-height: 1.9; color: var(--text-main);">
+        <h4 style="font-size: 15px; color: var(--primary); margin: 0 0 6px;">للاستفسار عن التوصيل:</h4>
+        <div>الواتساب: +966573166318</div>
+        <div>الهاتف: 966507629045</div>
+      </section>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
 
@@ -1953,7 +2037,8 @@ a, img { -webkit-touch-callout: default; }
             <li><a href="/products/">📦 دليل كافة المنتجات (767 منتج)</a></li>
             <li><a href="#" onclick="document.querySelector('[data-view=categories]').click(); return false;">🗂️ الأقسام والمنتجات</a></li>
             <li><a href="#" onclick="document.querySelector('[data-view=cart]').click(); return false;">🛒 سلة التسوق</a></li>
-            <li><a href="#" onclick="document.querySelector('[data-view=orders]').click(); return false;">📦 تتبع طلباتي</a></li>
+            <li><a href="#" onclick="document.getElementById('refundPolicyModal').classList.add('open'); return false;">↩️ سياسة الاسترجاع والاستبدال</a></li>
+            <li><a href="#" onclick="document.getElementById('shippingPolicyModal').classList.add('open'); return false;">🚚 سياسة الشحن والتوصيل</a></li>
             <li><a href="#" onclick="document.getElementById('companyInfoModal').classList.add('open'); return false;">🏢 عن الشركة</a></li>
             <li><a href="#" onclick="document.getElementById('privacyModal').classList.add('open'); return false;">📄 سياسة الخصوصية</a></li>
           </ul>
@@ -2037,6 +2122,6 @@ a, img { -webkit-touch-callout: default; }
   <script src="/assets/js/firebase-config.js?v=10.1"></script>
   <script src="/assets/js/api.js?v=9.5"></script>
   <script src="/assets/js/cart.js?v=10.0"></script>
-  <script src="/assets/js/app.js?v=11.0"></script>
+  <script src="/assets/js/app.js?v=11.1"></script>
 </body>
 </html>

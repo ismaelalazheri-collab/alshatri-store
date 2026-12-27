@@ -104,18 +104,16 @@
   function injectSmartBackButton() {
     var bc = document.querySelector('.breadcrumbs');
     if (bc && !document.getElementById('smartProductBackBtn')) {
+      var safeBackLink = document.querySelector('.app-bar-back');
       var btn = document.createElement('a');
       btn.id = 'smartProductBackBtn';
-      btn.href = 'javascript:void(0)';
+      btn.href = safeBackLink ? safeBackLink.href : '/';
       btn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;color:#01417E;font-size:12.5px;font-weight:700;text-decoration:none;margin-left:10px;cursor:pointer;transition:all 0.15s ease;';
       btn.innerHTML = '← رجوع';
       btn.onclick = function(e) {
         e.preventDefault();
-        if (window.history.length > 1) {
-          window.history.back();
-        } else {
-          window.location.href = '/';
-        }
+        if (safeBackLink) safeBackLink.click();
+        else window.location.href = btn.href;
       };
       bc.insertBefore(btn, bc.firstChild);
     }
