@@ -1812,6 +1812,16 @@ button {
   }
 }
 
+/* On phones, match the app's edge-to-edge carousel without changing other content. */
+@media (max-width: 767px) {
+  .flutter-slider-card {
+    width: calc(100% + 32px);
+    margin-inline: -16px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
 .flutter-slider-slides {
   position: relative;
   width: 100%;
