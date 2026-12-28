@@ -83,10 +83,26 @@ class AdminOrdersView extends StatelessWidget {
                   );
                 }
 
+                final showLoadMore = state.hasMore || state.isLoadingMore;
                 return ListView.builder(
                   padding: EdgeInsets.all(defaultPadding.w),
-                  itemCount: state.orders.length,
+                  itemCount: state.orders.length + (showLoadMore ? 1 : 0),
                   itemBuilder: (context, index) {
+                    if (index == state.orders.length) {
+                      if (state.isLoadingMore) {
+                        return const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                          child: Center(child: CircularProgressIndicator()),
+                        );
+                      }
+                      return Padding(
+                        padding: EdgeInsets.symmetric(vertical: 12.h),
+                        child: OutlinedButton(
+                          onPressed: () => context.read<AdminOrdersCubit>().loadMoreOrders(),
+                          child: const Text('تحميل المزيد'),
+                        ),
+                      );
+                    }
                     return AdminOrderCard(order: state.orders[index]);
                   },
                 );
@@ -100,4 +116,3 @@ class AdminOrdersView extends StatelessWidget {
     );
   }
 }
-

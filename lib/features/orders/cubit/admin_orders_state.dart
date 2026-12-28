@@ -8,8 +8,14 @@ final class AdminOrdersLoading extends AdminOrdersState {}
 
 final class AdminOrdersLoaded extends AdminOrdersState {
   final List<OrderModel> orders;
+  final bool hasMore;
+  final bool isLoadingMore;
 
-  AdminOrdersLoaded(this.orders);
+  AdminOrdersLoaded(
+    this.orders, {
+    this.hasMore = false,
+    this.isLoadingMore = false,
+  });
 }
 
 final class AdminOrdersError extends AdminOrdersState {
@@ -23,4 +29,3 @@ final class AdminOrdersSuccess extends AdminOrdersState {
 
   AdminOrdersSuccess(this.message);
 }
-
