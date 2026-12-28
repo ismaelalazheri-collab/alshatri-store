@@ -99,7 +99,7 @@ class AdminOrdersView extends StatelessWidget {
                         padding: EdgeInsets.symmetric(vertical: 12.h),
                         child: OutlinedButton(
                           onPressed: () => context.read<AdminOrdersCubit>().loadMoreOrders(),
-                          child: const Text('تحميل المزيد'),
+                          child: const Text('عرض المزيد'),
                         ),
                       );
                     }

@@ -17,7 +17,7 @@ class AdminOrdersCubit extends Cubit<AdminOrdersState> {
   final FirebaseAuth auth;
   final UserHelper userHelper;
   final NotificationService notificationService;
-  static const int _pageSize = 10;
+  static const int _pageSize = 5;
 
   final List<OrderModel> _orders = <OrderModel>[];
   DocumentSnapshot<Map<String, dynamic>>? _lastDocument;

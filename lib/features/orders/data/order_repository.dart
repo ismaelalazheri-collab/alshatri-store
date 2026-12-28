@@ -10,7 +10,7 @@ abstract class BaseOrderRepository {
   Future<Response<String, String>> addOrder(OrderModel order);
   Stream<List<OrderModel>> getUserOrders(String userId);
   Future<Response<String, OrderPage>> getOrdersPage({
-    int limit = 10,
+    int limit = 5,
     DocumentSnapshot<Map<String, dynamic>>? startAfter,
   });
   Future<Response<String, OrderModel>> getOrder(String orderId);
@@ -76,11 +76,11 @@ class OrderRepositoryImpl extends BaseOrderRepository {
 
   @override
   Future<Response<String, OrderPage>> getOrdersPage({
-    int limit = 10,
+    int limit = 5,
     DocumentSnapshot<Map<String, dynamic>>? startAfter,
   }) async {
     try {
-      final safeLimit = limit < 1 ? 10 : limit;
+      final safeLimit = limit < 1 ? 5 : limit;
       Query<Map<String, dynamic>> query = fireStore
           .collection(_ordersCollection)
           .orderBy('timestamp', descending: true)
