@@ -11,6 +11,7 @@
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
+const { POLICY_PATHS, generatePolicyPages } = require('./generate-policy-pages');
 
 const PROJECT_ID = 'building-equipment';
 const BASE_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
@@ -2214,7 +2215,10 @@ function generateSitemapXml(tools, activeCategories, companies = []) {
     <priority>0.9</priority>
   </url>
   <url><loc>${DOMAIN}/category/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>${DOMAIN}/company/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`;
+  <url><loc>${DOMAIN}/company/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <!-- Customer Policies -->
+  <url><loc>${DOMAIN}${POLICY_PATHS.return}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>${DOMAIN}${POLICY_PATHS.shipping}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>`;
 
   // Category pages
   for (const cat of activeCategories) {
@@ -2468,7 +2472,12 @@ async function main() {
   fs.writeFileSync(productsTargetFile, productsHtml, 'utf8');
   console.log(`✅ Generated public/products/index.html with all ${tools.length} products!`);
 
-  // 4. Generate Updated Sitemap
+  // 4. Generate crawlable customer policy pages
+  console.log('📄 Generating independent return and shipping policy pages...');
+  generatePolicyPages();
+  console.log(`✅ Generated ${POLICY_PATHS.return} and ${POLICY_PATHS.shipping}`);
+
+  // 5. Generate Updated Sitemap
   console.log(`📄 Generating updated sitemap.xml with Google Image extensions...`);
   const sitemapXml = generateSitemapXml(tools, activeCategories, indexableCompanies);
   fs.writeFileSync(SITEMAP_PATH, sitemapXml, 'utf8');
@@ -2488,7 +2497,7 @@ async function main() {
   fs.writeFileSync(path.join(dataDir, 'catalog.json'), JSON.stringify(catalogData), 'utf8');
   console.log(`✅ Generated public/data/catalog.json with all ${tools.length} products for instant store loading!`);
 
-  const totalSitemapUrls = 4 + activeCategories.length + indexableCompanies.length + tools.length;
+  const totalSitemapUrls = 6 + activeCategories.length + indexableCompanies.length + tools.length;
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
   console.log(`\n🎉 Full Pre-rendering completed successfully in ${elapsed}s!`);
   console.log(`   • Products pre-rendered: ${toolCount}`);
