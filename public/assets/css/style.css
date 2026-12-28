@@ -2220,20 +2220,21 @@ button {
     box-shadow: none;
   }
 
-  .flutter-categories-scroll-row .flutter-category-item-card {
-    flex: 0 0 min(130px, calc((100vw - 60px) / 3));
-    height: auto;
-    aspect-ratio: 130 / 165;
+  #homeCategoriesSlider .flutter-category-item-card {
+    flex: 0 0 32.7103vw;
+    width: 32.7103vw;
+    height: 19.4384vh;
+    height: 19.4384lvh;
     padding: 8px 5px;
   }
 
-  .flutter-categories-scroll-row .cat-circle-img-box {
+  #homeCategoriesSlider .cat-circle-img-box {
     width: clamp(34px, calc((100vw - 240px) / 3), 50px);
     height: clamp(34px, calc((100vw - 240px) / 3), 50px);
     margin-bottom: 8px;
   }
 
-  .flutter-categories-scroll-row .cat-title-text {
+  #homeCategoriesSlider .cat-title-text {
     font-size: clamp(11px, 3vw, 12px);
   }
 }
