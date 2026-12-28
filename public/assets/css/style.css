@@ -2047,6 +2047,9 @@ button {
 .social-icon-btn.facebook  { background: rgba(24, 119, 242, 0.14); color: #1877F2; border: 1.5px solid rgba(24, 119, 242, 0.35); }
 .social-icon-btn.facebook:hover { background: #1877F2; color: #fff; }
 
+.social-icon-btn.x-twitter { background: rgba(0, 0, 0, 0.08); color: #111; border: 1.5px solid rgba(0, 0, 0, 0.22); }
+.social-icon-btn.x-twitter:hover { background: #111; color: #fff; }
+
 .flutter-social-icon-btn {
   width: 44px;
   height: 44px;
@@ -2196,7 +2199,7 @@ button {
   .flutter-company-info-card p {
     width: 100%;
     max-width: none;
-    font-size: clamp(10px, 3vw, 13px);
+    font-size: clamp(9px, 2.7vw, 13px);
   }
 
   .flutter-company-info-card .social-icon-btn {
@@ -2232,6 +2235,17 @@ button {
 
   .flutter-categories-scroll-row .cat-title-text {
     font-size: clamp(11px, 3vw, 12px);
+  }
+}
+
+@media (max-width: 340px) {
+  .flutter-company-info-card {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .flutter-company-info-card p {
+    font-size: 9px;
   }
 }
 
