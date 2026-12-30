@@ -409,9 +409,10 @@
 
   async function addTool(toolData) {
     const keywords = buildSearchKeywords(toolData.name);
+    const description = String(toolData.description ?? toolData.location ?? '').trim();
     const docPayload = {
       name: toolData.name || '',
-      description: toolData.description || '',
+      description,
       price: parseFloat(toolData.price || 0),
       costPrice: toolData.costPrice != null && toolData.costPrice !== '' ? parseFloat(toolData.costPrice) : null,
       images: Array.isArray(toolData.images) ? toolData.images : (toolData.image ? [toolData.image] : []),
@@ -419,7 +420,7 @@
       extraCategories: Array.isArray(toolData.extraCategories) ? toolData.extraCategories : [],
       companyName: toolData.companyName || '',
       bestSeller: parseInt(toolData.bestSeller || 0, 10),
-      location: toolData.location || toolData.description || 'جدة',
+      location: description || 'جدة',
       currencyType: 'sar',
       order: parseInt(toolData.order || 1, 10),
       ownerId: toolData.ownerId || 'mRVxBBKLaZVFsGb3Ne5ykZYJEWr1',
@@ -533,6 +534,7 @@
     const keywords = buildSearchKeywords(toolData.name);
     const numericPrice = parseLocalizedNumber(toolData.price);
     const numericCost = toolData.costPrice != null && toolData.costPrice !== '' ? parseLocalizedNumber(toolData.costPrice) : null;
+    const description = String(toolData.description ?? toolData.location ?? '').trim();
 
     let subToolsList = Array.isArray(toolData.subTools) ? toolData.subTools : [];
     if (subToolsList.length > 0) {
@@ -545,7 +547,7 @@
 
     const docPayload = {
       name: toolData.name || '',
-      description: toolData.description || '',
+      description,
       price: numericPrice,
       costPrice: numericCost,
       images: Array.isArray(toolData.images) && toolData.images.length > 0 ? toolData.images : (toolData.image ? [toolData.image] : []),
@@ -553,7 +555,7 @@
       extraCategories: Array.isArray(toolData.extraCategories) ? toolData.extraCategories : [],
       companyName: toolData.companyName || '',
       bestSeller: parseInt(toolData.bestSeller || 0, 10),
-      location: toolData.location || toolData.description || 'جدة',
+      location: description || 'جدة',
       currencyType: toolData.currencyType || 'sar',
       order: parseInt(toolData.order || 1, 10),
       ownerId: toolData.ownerId || 'mRVxBBKLaZVFsGb3Ne5ykZYJEWr1',
