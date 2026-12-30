@@ -409,29 +409,6 @@ class _ToolDetailsViewState extends State<ToolDetailsView> {
         Text('تفاصيل الأداة', style: context.textTheme.titleLarge),
         Text(buildingTool.location),
         SizedBox(height: 15.h),
-        if (buildingTool.description.trim().isNotEmpty) ...[
-          Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(defaultPadding.w),
-            decoration: BoxDecoration(
-              color: context.themeData.cardColor,
-              borderRadius: BorderRadius.circular(defaultBorderRadius.r),
-              border: Border.all(color: context.themeData.dividerColor),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('وصف المنتج', style: context.textTheme.titleMedium),
-                SizedBox(height: 8.h),
-                SelectableText(
-                  buildingTool.description.trim(),
-                  style: context.textTheme.bodyMedium?.copyWith(height: 1.7),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(height: 15.h),
-        ],
 
         // Color selector if colors are available
         if (buildingTool.colors != null && buildingTool.colors!.isNotEmpty) ...[

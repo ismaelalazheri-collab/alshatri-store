@@ -9,7 +9,6 @@ class ToolModel {
   final int quality;
   final String? id;
   final String name;
-  final String description;
   final List<String> images;
   final String ownerId;
   final String location;
@@ -31,7 +30,6 @@ class ToolModel {
     required this.price,
     this.costPrice,
     required this.name,
-    this.description = '',
     required this.images,
     this.quality = 0,
     this.bestSeller = 0,
@@ -52,7 +50,6 @@ class ToolModel {
       if (costPrice != null) 'costPrice': costPrice,
       'images': images,
       'name': name,
-      'description': description,
       'ownerId': ownerId,
       'location': location,
       'bestSeller': bestSeller,
@@ -97,7 +94,6 @@ class ToolModel {
                 : (map['costPrice'] as num).toDouble())
           : null,
       name: name,
-      description: map['description'] as String? ?? '',
       images: List<String>.from(map['images'] as List<dynamic>),
       location: map['location'] as String,
       ownerId: map['ownerId'] as String,
@@ -139,7 +135,6 @@ class ToolModel {
     int? quality,
     String? id,
     String? name,
-    String? description,
     List<String>? images,
     String? ownerId,
     String? location,
@@ -165,7 +160,6 @@ class ToolModel {
       costPrice: costPrice ?? this.costPrice,
       id: id ?? this.id,
       name: newName,
-      description: description ?? this.description,
       images: images ?? this.images,
       bestSeller: bestSeller ?? this.bestSeller,
       quality: quality ?? this.quality,
