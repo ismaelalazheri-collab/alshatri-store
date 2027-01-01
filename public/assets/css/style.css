@@ -1798,18 +1798,17 @@ button {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  height: 205px;
+  height: 195px;
   box-shadow: 0 6px 20px rgba(1, 65, 126, 0.15);
   margin-bottom: 20px;
   background: #01417E;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: pan-y;
 }
 
 @media (min-width: 601px) {
   .flutter-slider-card {
-    height: 270px;
+    height: 250px;
   }
 }
 
@@ -1853,16 +1852,6 @@ button {
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-/* Subtle motion on each newly selected image, matching the app's lively hero. */
-.flutter-slide.active img {
-  animation: flutterHeroImageIn 2.5s ease-out both;
-}
-
-@keyframes flutterHeroImageIn {
-  from { transform: scale(1.045); }
-  to { transform: scale(1); }
 }
 
 .flutter-slider-overlay {
@@ -2049,9 +2038,6 @@ button {
 .social-icon-btn.phone     { background: rgba(1, 65, 126, 0.12); color: #01417E; border: 1.5px solid rgba(1, 65, 126, 0.3); }
 .social-icon-btn.phone:hover { background: #01417E; color: #fff; }
 
-.social-icon-btn.email     { background: rgba(100, 116, 139, 0.14); color: #475569; border: 1.5px solid rgba(100, 116, 139, 0.3); }
-.social-icon-btn.email:hover { background: #475569; color: #fff; }
-
 .social-icon-btn.instagram { background: rgba(225, 48, 108, 0.14); color: #E1306C; border: 1.5px solid rgba(225, 48, 108, 0.35); }
 .social-icon-btn.instagram:hover { background: #E1306C; color: #fff; }
 
@@ -2088,50 +2074,14 @@ button {
 /* 6. Quote Request Banner (HomeImageSlider showTitles in Flutter) */
 .flutter-quote-banner {
   border-radius: 20px;
-  background: #012b55;
+  background: linear-gradient(135deg, #012b55 0%, #01417E 100%);
   color: #fff;
-  min-height: 224px;
-  padding: 30px 20px 26px;
+  padding: 24px 20px;
   text-align: center;
   position: relative;
   overflow: hidden;
   margin-bottom: 24px;
   box-shadow: 0 4px 16px rgba(1, 65, 126, 0.16);
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.flutter-quote-banner::before,
-.flutter-quote-banner::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.flutter-quote-banner::before {
-  z-index: -2;
-  background: url('/assets/images/home_slide3.jpeg') center / cover no-repeat;
-  transform: scale(1.06);
-  animation: quoteBannerImageMotion 14s ease-in-out infinite alternate;
-}
-
-.flutter-quote-banner::after {
-  z-index: -1;
-  background: linear-gradient(135deg, rgba(1, 43, 85, 0.9), rgba(1, 65, 126, 0.68));
-}
-
-.flutter-quote-banner > * {
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes quoteBannerImageMotion {
-  from { transform: scale(1.06) translate3d(0, 0, 0); }
-  to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
 }
 
 .flutter-quote-banner h3 {
@@ -2168,30 +2118,6 @@ button {
   background: #1eb956;
   color: #fff;
   transform: scale(1.03);
-}
-
-.flutter-quote-float-whatsapp {
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #25D366;
-  color: #fff;
-  font-size: 25px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), 0 0 0 4px rgba(255,255,255,0.16);
-  transition: var(--transition);
-  z-index: 2;
-}
-
-.flutter-quote-float-whatsapp:hover {
-  color: #fff;
-  background: #1eb956;
-  transform: scale(1.08) translateY(-2px);
 }
 
 /* 7. Category Horizontal Cards (_buildCategoryCard in Flutter) */
@@ -2292,22 +2218,6 @@ button {
     color: #01417E;
     background: rgba(1, 65, 126, 0.06);
     box-shadow: none;
-  }
-
-  .flutter-quote-banner {
-    width: calc(100% + 32px);
-    margin-inline: -16px;
-    border-radius: 0;
-    min-height: 232px;
-    padding: 30px 42px 28px;
-  }
-
-  .flutter-quote-float-whatsapp {
-    right: 14px;
-    bottom: 14px;
-    width: 44px;
-    height: 44px;
-    font-size: 22px;
   }
 
   #homeCategoriesSlider .flutter-category-item-card {
